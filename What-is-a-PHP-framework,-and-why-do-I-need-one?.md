@@ -25,7 +25,9 @@ Adding Structure
 ----------------
 
 PHP on its own can get very messy when dealing with large projects. Splitting up your code into multiple files and including them when needed has been one method of tidying up the code, and ever since PHP5, object oriented style features have been offered by the language, meaning the benefits of object oriented programming can be used to keep code tidy.
+
 MVC Architecture
+================
 
 One very popular method for adding structure to web applications is by isolating the application’s architecture in separate areas, most notably into the MVC architecture. According to [Trygve M. H. Reenskaug](http://heim.ifi.uio.no/~trygver/), the MVC paradigm was first described in the 1970s - Yes, the concept is very useful for writing highly maintainable and expandable code... but it was first described in the 1970s. Many modern PHP frameworks have adopted MVC architecture as a standard... but it was first described in the 1970s.
 
