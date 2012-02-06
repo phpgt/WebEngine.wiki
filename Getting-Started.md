@@ -10,6 +10,19 @@ Quick start - install Lighttpd, PHP, MySQL:
 
 `sudo apt-get install lighttpd php5-cgi php5-mysql mysql-server mysql-client`
 
+Go ahead and edit `/etc/lighttpd/lighttpd.conf`:
+
+* Enable `mod_rewrite` and `mod_fastcgi`
+* Change the document root directory (I recommend `/home/your_user/Web`)
+* Add the fastcgi server details (below)
+
+`
+fastcgi.server = ( ".php" => ((
+   "bin-path" => "/usr/bin/php-cgi",
+   "socket" => "/tmp/php.socket"
+)))
+`
+
 Installing PHP.Gt
 =================
 blah
