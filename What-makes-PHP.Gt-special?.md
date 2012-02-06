@@ -8,7 +8,15 @@ The firs thing to know about PHP.Gt is that it isn't trying to create anything r
 
 Utilising web technologies
 --------------------------
-blah
+The core technologies that run websites and web applications have been around for decades. HTML, SQL, PHP, JavaScript and CSS make up most of what is pumped out by your web server. They are all very fitting and capable at what they do, yet it is very uncommon to see them used to their full potential. Usually, HTML and SQL always creep their way into PHP, along with styling being put in JavaScript and JavaScript making its way into HTML.
+
+PHP.Gt decouples the core web technologies from each other, generating a much cleaner and more extensible codebase for each project it powers. Within every PHP.Gt application, you will find:
+
+* HTML - all HTML that is output, from anywhere in the application, is stored in HTML files, and will never be found in PHP or anywhere else.
+* SQL - every possible database action is split into its own self-contained SQL statement, which is stored in its own appropriately-named SQL file.
+* JavaScript - enhancing client-side code is split over multiple files for code maintainability, and compiled into one script, speeding up the application and hiding your code from prying eyes.
+* CSS - much like JavaScript usage within PHP.Gt, style sheets are split over multiple files and compiled into one when necessary.
+* PHP - Each page request's logic is performed in its own PHP file, where the appropriate dependencies are injected just at the right point, ensuring access to the SQL and HTML needed to make the page come to life.
 
 Abstraction Layers
 ------------------
