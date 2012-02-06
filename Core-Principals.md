@@ -1,5 +1,3 @@
-Core principals
-===============
 The first thing to know about PHP.Gt is that it isn't trying to create anything revolutionary. Its three main purposes are:
 
 1. To utilise web technologies in their desired purpose, to their fullest potential.
