@@ -20,7 +20,8 @@ Go ahead and edit `/etc/lighttpd/lighttpd.conf`:
 fastcgi.server = ( ".php" => ((
     "bin-path" => "/usr/bin/php-cgi",
     "socket" => "/tmp/php.socket"
-)))```
+)))
+```
 
 Installing PHP.Gt
 =================
