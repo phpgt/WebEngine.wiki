@@ -29,18 +29,3 @@ With these three layers of abstraction, PHP.Gt's principals can be applied to al
 Development efficiency
 ----------------------
 blah
-
-History
-=======
-
-Gt Framework
-------------
-blah
-
-Versions
---------
-blah
-
-Templating Engine
------------------
-blah
