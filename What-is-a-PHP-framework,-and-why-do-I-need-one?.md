@@ -41,7 +41,7 @@ One could argue that *any* piece of software adheres to MVC architecture. This i
 Through my development life with PHP, I have noted **6 vital areas in web projects** that makes logical sense to split up in order to add structure:
 
 1. Database code. Pre-written SQL statements, rather than a load of SQL inside your PHP.
-2. Database Abstraction Layer - To manipulate the database code.
+2. Database Abstraction Layer - To provide access to the database code, with optional data manipulation.
 3. Page Code - Where the individual logic for each page lies.
 4. Page View - Where the HTML (and only HTML) lies for each page.
 5. Page Tool - Where common, re-usable chunks of logic lie.
