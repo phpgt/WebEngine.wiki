@@ -18,11 +18,13 @@ PHP.Gt decouples the core web technologies from each other, generating a much cl
 
 Abstraction Layers
 ------------------
-The main three abstraction layers that are exposed by PHP.Gt are:
+There are three main abstraction layers that are exposed by PHP.Gt:
 
 * API (Application Programming Interface) - an abstraction layer that provides data access and manipulation, that can be accessed from within your Page Code and automatically provided as a JSON or XML webservice where necessary.
-* DOM (Document Object Model) - a unified method of manipulating the elements of HTML, and accessing templated elements from PHP or JavaScript, where necessary.
-* sgt
+* DOM (Document Object Model) - a unified method of manipulating the elements of the page's HTML, and accessing templated elements from PHP or JavaScript, where necessary.
+* Page Tools - shared, reusable web elements that can be easily dropped into any page to provide extensible functionality, typically common paradigms such as blogs, picture galleries and forums.
+
+With these three layers of abstraction, PHP.Gt's principals can be applied to almost any model of web application. For some examples of how easily typical web applications can be created using PHP.Gt, [check out the example applications on the PHP.Gt website.](http://PhpGt.com/Examples.html) 
 
 Development efficiency
 ----------------------
