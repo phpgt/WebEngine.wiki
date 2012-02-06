@@ -14,7 +14,8 @@ Go ahead and edit `/etc/lighttpd/lighttpd.conf`:
 
 * Enable `mod_rewrite` and `mod_fastcgi`
 * Change the document root directory (I recommend `/home/your_user/Web`)
-* Add the fastcgi server details (below)
+* Add `Index.php` as an index filename (note the upper case 'I')
+* Add the fastcgi server details:
 
 ```shell
 fastcgi.server = ( ".php" => ((
@@ -22,6 +23,10 @@ fastcgi.server = ( ".php" => ((
     "socket" => "/tmp/php.socket"
 )))
 ```
+
+Your web server needs write permissions to the document root directory. You can achieve this by adding the web server's user to the same usergroup as your Unix user: `sudo usermod -G your_user www-data`.
+
+Test the setup by adding an `Index.php` in your document root directory
 
 Installing PHP.Gt
 =================
