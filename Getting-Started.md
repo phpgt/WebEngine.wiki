@@ -16,10 +16,10 @@ Go ahead and edit `/etc/lighttpd/lighttpd.conf`:
 * Change the document root directory (I recommend `/home/your_user/Web`)
 * Add the fastcgi server details (below)
 
-`fastcgi.server = ( ".php" => ((`
-`    "bin-path" => "/usr/bin/php-cgi",`
-`    "socket" => "/tmp/php.socket"`
-`)))`
+```fastcgi.server = ( ".php" => ((
+    "bin-path" => "/usr/bin/php-cgi",
+    "socket" => "/tmp/php.socket"
+)))```
 
 Installing PHP.Gt
 =================
