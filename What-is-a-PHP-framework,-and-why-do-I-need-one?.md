@@ -5,7 +5,7 @@ Many people judge PHP as a “bad” language because of what it offers as in it
 **A framework is a codebase that offers a logical structure for building an application to a certain specification in a certain language.** Frameworks may be incredibly complicated and cover every aspect of any application - being fairly large in size and complexity, or small and tailored to fit a specific situation - being tightly programmed, smaller and simpler. Big or small, developers make their own choice on what framework to use depending on what they will be using it for, whether it will do everything they need for their project, and whether it can be used over future projects successfully. Individual frameworks shouldn't ever be directly compared; “AcmeFramework is so much better/worse than FrameworkX”. That is as meaningless as and argument saying “PCs are so much better/worse than Macs”.
 
 What is a website?
-------------------
+==================
 
 One of the trends that I've observed over the last few years is the thought that to make a good interactive website or web application that's powered by PHP, you need to have a powerful framework to get you there. But when you actually consider what ingredients actually go into the development of a website or web application, you start to question the need for what frameworks offer you at all.
 
@@ -22,12 +22,12 @@ Plus some goodies to make your experience nicer:
 So where is PHP in the list? PHP actually shouldn't be seen as a single component in website construction; it is the mortar that holds the whole structure together. As soon as I started thinking like this, the purpose of a PHP framework became much more clear to me:
 
 Adding Structure
-----------------
+================
 
 PHP on its own can get very messy when dealing with large projects. Splitting up your code into multiple files and including them when needed has been one method of tidying up the code, and ever since PHP5, object oriented style features have been offered by the language, meaning the benefits of object oriented programming can be used to keep code tidy.
 
 MVC Architecture
-================
+----------------
 
 One very popular method for adding structure to web applications is by isolating the application’s architecture in separate areas, most notably into the MVC architecture. According to [Trygve M. H. Reenskaug](http://heim.ifi.uio.no/~trygver/), the MVC paradigm was first described in the 1970s - Yes, the concept is very useful for writing highly maintainable and expandable code... but it was first described in the 1970s. Many modern PHP frameworks have adopted MVC architecture as a standard... but it was first described in the 1970s.
 
@@ -52,7 +52,7 @@ Ensuring that web projects have these six vital areas of code means that you are
 [Read more about why paying respect to web technologies is important here.](http://g105b.com/ComingSoon).
 
 Don’t Repeat Yourself
----------------------
+=====================
 
 The final concept that I believe a good PHP framework should undertake is “Don’t Repeat Yourself” (DRY). This doesn’t just mean to try and avoid duplicating code, it is much deeper than that. Dave Thomas, the co-author of [The Pragmatic Programmer](http://pragprog.com/the-pragmatic-programmer) has described it better than I ever could:
 
@@ -61,7 +61,7 @@ The final concept that I believe a good PHP framework should undertake is “Don
 Taking this concept within your framework of choice is a good start - having a framework that adheres to this principal powering your own DRY code will give you an efficient toolset to work with, and you’ll be on the right track from the start of your project to getting to your **critical-efficiency**.
 
 Conclusion
-----------
+==========
 
 The PHP framework concept seems utterly daunting when first being introduced to it seeing as [there are so many](http://en.wikipedia.org/wiki/Comparison_of_web_application_frameworks#PHP), all claiming to be the "best", and all attempting many revolutionary ideas (whether any of them actually succeed in being revolutionary is another topic).
 
