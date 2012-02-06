@@ -7,6 +7,7 @@ Before PHP.Gt reaches version 1 public release, it will only be fully tested on 
 PHP.Gt is contained within its own directory which sits along-side all the projects powered by it. A recommended directory to use as your web-root is /home/your_user/Web, but can be set to any other directory of your choice. Note that your user *and* the user running the web server will need permissions to read/write to this directory.
 
 Quick start - install Lighttpd, PHP, MySQL:
+
 `sudo apt-get install lighttpd php5-cgi php5-mysql mysql-server mysql-client`
 
 Installing PHP.Gt
