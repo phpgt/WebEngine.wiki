@@ -1,4 +1,4 @@
-# Welcome to the php.gt wiki!
+# Welcome to the PHP.Gt wiki!
 
 **PHP.Gt is an application development toolkit that is lightweight and super-easy to get started developing feature-rich applications**
 
