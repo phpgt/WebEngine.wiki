@@ -51,3 +51,26 @@ Some examples of matches or non-matches:
 * `/Directory/Picture.jpg` - Non-match
 * `/Blog/2011/April/05/Its+my+birthday.html?Comments=Show` - Match
 * `/MyData.json?Method=Delete` - Match
+
+## Example webserver configuration
+
+### Lighttpd
+
+```
+server.document-root        = "/home/Username/Webroot/"
+url.rewrite-once = ("^/([^\.]*)(?:\.(htm(?:l?)|json|xml))?(?:\?(.*))?$" => 
+                    "Index.php?url=$1&ext=$2&$3&$4")
+
+$HTTP["host"] =~ "^(www\.)?example\.dev$" {
+    server.document-root += "Example/www"
+}
+else $HTTP["host"] =~ "^(www\.)?mywebsite\.dev$" {
+    server.document-root += "MyWebsite/www"
+}
+```
+
+### Apache
+
+```
+# Conf goes here please.
+```
