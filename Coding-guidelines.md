@@ -27,3 +27,24 @@ Syntax: `<INDEXTYPE>_<fieldName>__<secondFieldName>`
 ### Foreign Key Constraints
 Syntax: `FK_<ThisTableName>__<OtherTableName>__<OptionalDescription>`
   * Foreign key constraint names must be unique across a database, so they start with the FK_ prefix and are formed from the two table names (separated by two underscores) and suffixed with an optional description.  For example: `FK_User__UserDetails__EmailAddressConstraint`
+
+### SQL filenames
+Files are grouped into directories for each table collection, and there are three types of file:
+* Action scripts - a verb describing the action or outcome affecting the database.
+* Creation scripts - A numerically ordered set of deployment scripts for creating the tables.
+* Insertion scripts - A numerically ordered set of data insert scripts.
+
+Action scripts are all pascal cased, for example `GetByID`, `Create`, and are contained within the table collection of what they return. For example, `GetByID` within the `User` table collection will get a user by ID. Action scripts that refer to two tables, such as getting all 'sales' of a particular 'user' should be put into the table collection `Sale`, as that is what they are returning.
+
+Creation scripts start with an underscore, followed by CreateTable, a hyphen, the numerical order of creation, and then another optional hyphen and description. 
+
+Insertion scripts start with an underscore, followed by InsertData, a hyphen, the numerical order of insertion, and then another optional hyphen and description. 
+
+For example, scripts will be run in this order:
+
+```
+_CreateTable-001-UserType.sql
+_CreateTable-002-User.sql
+_InsertData-001-UserType.sql
+_InsertData-002-User.sql
+```
