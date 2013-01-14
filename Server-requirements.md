@@ -57,10 +57,14 @@ Some examples of matches or non-matches:
 ### Lighttpd
 
 ```
+# Set a base webroot to add to per application.
 server.document-root        = "/home/Username/Webroot/"
+
+# The rewrite rule will work over all applications.
 url.rewrite-once = ("^/([^\.]*)(?:\.(htm(?:l?)|json|xml))?(?:\?(.*))?$" => 
                     "Index.php?url=$1&ext=$2&$3&$4")
 
+# Virtual hosts:
 $HTTP["host"] =~ "^(www\.)?example\.dev$" {
     server.document-root += "Example/www"
 }
