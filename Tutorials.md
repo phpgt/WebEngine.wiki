@@ -11,3 +11,6 @@ As a bonus section, there is an extended tutorial showing how to use JavaScript 
 
 ## Building a blog
 This tutorial introduces the concept of *template elements* within your PageViews by treating certain HTML elements as templates, outputting them with injected content. Also, you will learn how to use *DOM manipulation* techniques to correctly modify the outputted content in your pages.
+
+## Database tables
+In this tutorial, the concepts of the *database API* and *auto-deployment* will be explained. Database tables will be designed using MySQL workbench, and an application called "Bookface" will be created which allows images to be uploaded and anonymously rated. You will also be introduced to the *User PageTool* to anonymously track visitors.
