@@ -24,6 +24,6 @@ Syntax: `<INDEXTYPE>_<fieldName>__<secondFieldName>`
   * Index names should be formed from the type of index (e.g. UNIQUE or INDEX) followed by an underscore followed by the name of the column being indexed.  For example: `UNIQUE_emailAddress`
   * If the index applies to two columns, separate them with two underscores.  For example: `INDEX_emailAddress__telephone`
 
-## Foreign Key Constraints
+### Foreign Key Constraints
 Syntax: `FK_<ThisTableName>__<OtherTableName>__<OptionalDescription>`
   * Foreign key constraint names must be unique across a database, so they start with the FK_ prefix and are formed from the two table names (separated by two underscores) and suffixed with an optional description.  For example: `FK_User__UserDetails__EmailAddressConstraint`
