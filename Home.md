@@ -1,4 +1,4 @@
-## A lightweight application development toolkit aimed at automating deployment, streamlining development and respecting web technologies.
+### A lightweight application development toolkit aimed at automating deployment, streamlining development and respecting web technologies.
 
 ![Tools](http://php.gt/Asset/Img/Tools.png)
 
