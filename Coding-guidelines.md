@@ -28,7 +28,10 @@ Syntax: `<INDEXTYPE>_<fieldName>__<secondFieldName>`
 Syntax: `FK_<ThisTableName>__<OtherTableName>__<OptionalDescription>`
   * Foreign key constraint names must be unique across a database, so they start with the FK_ prefix and are formed from the two table names (separated by two underscores) and suffixed with an optional description.  For example: `FK_User__UserDetails__EmailAddressConstraint`
 
-### SQL filenames
+### Filenames
+
+#### SQL
+
 Files are grouped into directories for each table collection, and there are three types of file:
 * Action scripts - a verb describing the action or outcome affecting the database.
 * Creation scripts - A numerically ordered set of deployment scripts for creating the tables.
