@@ -1,8 +1,8 @@
 ## Introduction
-* Intended use of PHP.Gt.
-* Server requirements.
-* Installation.
-* Upgrading to a new version.
+* [Intended use of PHP.Gt.](intened-use)
+* [Server requirements](server-requirements).
+* [Installation](installation).
+* [Upgrading to a new version](upgrading).
 
 ## Getting started
 * Creation of projects and files.
