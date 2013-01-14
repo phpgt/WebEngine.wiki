@@ -57,7 +57,6 @@
 * Modular client side files.
 
 ## PageTool reference
-* Core PageTools.
 * Analytics.
 * Blog.
 * Content.
