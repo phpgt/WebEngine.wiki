@@ -56,7 +56,7 @@
 * Using external libraries.
 * Modular client side files.
 
-## PageTool reference
+## Core PageTool reference
 * Analytics.
 * Blog.
 * Content.
