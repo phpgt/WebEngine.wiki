@@ -14,3 +14,18 @@ This tutorial introduces the concept of *template elements* within your PageView
 
 ## Database tables
 In this tutorial, the concepts of the *database API* and *auto-deployment* will be explained. Database tables will be designed using MySQL workbench, and an application called "Bookface" will be created which allows images to be uploaded and anonymously rated. You will also be introduced to the *User PageTool* to anonymously track visitors.
+
+## Authentication
+In this tutorial, the previous content management tutorial will be expanded by adding *user authentication* so that only logged in users can edit the content. You will learn how to *authenticate users using OAuth, using Google Accounts* as the provider.
+
+## Caching and HTTP
+In this tutorial, the *Http class* will be used to connect to the *Vimeo API*, retrieving information about videos and embedding videos on the page. *The results of querying the API will be cached* for optimisation.
+
+## Unit testing
+In this tutorial, the concept of *unit testing your applications* will be explained, and you will learn how they are used to *automatically deploy your application* to the cloud.
+
+## Starting out with PHP.Gt Cloud
+This tutorial introduces the *PHP.Gt Cloud control panel* which can be used to *host your code repositories* and *serve your applications* to the internet.
+
+## Automatically deploying applications
+This tutorial shows how *unit tests* and *Git tags* can be used to push new versions of code to live webservers through the *PHP.Gt Cloud control panel*, and how you can *revert changes* on servers, and *migrate between database versions*.
