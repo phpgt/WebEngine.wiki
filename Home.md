@@ -8,7 +8,7 @@ PHP.Gt provides a super-simple approach to application development. It allows yo
 
 Every single element within a PHP.Gt application is broken down into the smallest, simplest, most manageable representation possible.
 
-### Getting started
+## Getting started
 
 To get started developing PHP.Gt applications, it is recommended to read the 8 simple tutorials which show how to create simple applications while teaching the concepts of PHP.Gt.
 
