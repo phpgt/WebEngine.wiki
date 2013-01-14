@@ -66,7 +66,7 @@
 * User.
 
 ## Further reading
-* [Coding guidelines].
+* [[Coding guidelines]].
 * Writing secure applications.
 * Working on a project as a team.
 * Contributing to PHP.Gt.
