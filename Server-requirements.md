@@ -72,9 +72,30 @@ else $HTTP["host"] =~ "^(www\.)?mywebsite\.dev$" {
     server.document-root += "MyWebsite/www"
 }
 ```
-
 ### Apache
-
 ```
-# Conf goes here please.
+# Required modules:
+# - mod_rewrite (for url rewrites/ RewriteRule, RewriteCond)
+<VirtualHost *:80>
+
+	AddDefaultCharset utf-8
+	DocumentRoot /home/Username/Webroot/www
+
+	# Redirect everything to PHP.Gt  #################################################################
+	RewriteEngine On
+	RewriteRule ^/([^\.]*)(?:\.(html|json|xml))?(\?|$)  /Index.php?url=$1&ext=$2  [QSA,L]
+
+	<Directory /home/Username/Webroot/www>
+		# Note: you can remove Indexes (file directory listings) if not required
+		Options MultiViews Includes FollowSymLinks ExecCGI Indexes
+		
+		Order allow,deny
+		Allow from all
+	</Directory>
+
+	# Logging #################################################################################
+	ErrorLog  ${APACHE_LOG_DIR}/php.gt.error.log
+	LogLevel warn 
+	CustomLog  ${APACHE_LOG_DIR}/php.gt.access.log combined
+</VirtualHost>
 ```
