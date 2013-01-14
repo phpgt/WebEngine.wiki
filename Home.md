@@ -14,5 +14,5 @@ To get started developing PHP.Gt applications, it is recommended to read the 8 s
 
 When you are familiar with PHP.Gt concepts, continue onto the documentation for more in-depth details.
 
-* Tutorials.
-* Documentation.
+* [[Tutorials]].
+* [[Documentation]].
