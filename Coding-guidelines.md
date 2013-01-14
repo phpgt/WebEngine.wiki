@@ -3,16 +3,16 @@ Note:
   * PascalCase: Words are concatenated together, with each new word using a capital letter.
   * camelCase: Words are concatenated together, with each word using a capital letter EXCEPT for the first word.
 In acronyms of two or fewer letters (such as ID or IO), both letters are capitalised.  For example:
-  * both PascalCase and camelCase: `IDForUser`.
+  * both PascalCase and camelCase: `IDForUser`
 In acronyms of three or more letters (such as HTML), only the first letter would be capitalised (subject to the camelCase rule of having a lowercase letter for the first word).  For example: 
   * PascalCase: HtmlElement
   * camelCase: htmlElement
 
 ### Table Names
 Syntax: `<TableCollectionName>_<TableName>
-  * Tables should be names using PascalCase, in singular rather than plural.  For example, a table listing Company Types would be called `CompanyType`.  
-  * If the table is part of a Table Collection and is not the main table within the collection, the table's name should be prefixed by the name of the table collection.  So for example, if the Company Type table was part of the Company table collection, its name would be `Company_CompanyType`.  
-  * The name of the main table in the collection should match the name of the table collection (or rather the other way around - the table collection should be named after the main table) and so does not need to prefixed.  So the Company table would simply be called `Company`.
+  * Tables should be names using PascalCase, in singular rather than plural.  For example, a table listing Company Types would be called `CompanyType`
+  * If the table is part of a Table Collection and is not the main table within the collection, the table's name should be prefixed by the name of the table collection.  So for example, if the Company Type table was part of the Company table collection, its name would be `Company_CompanyType`
+  * The name of the main table in the collection should match the name of the table collection (or rather the other way around - the table collection should be named after the main table) and so does not need to prefixed.  So the Company table would simply be called `Company`
 
 ### Column Names
 Syntax: <fieldName>
