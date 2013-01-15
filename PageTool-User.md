@@ -41,13 +41,21 @@ At some point you will want to allow users to register and log in, so that their
 ```
 ```php
 <?php
-  
-  if($tool["User"]->auth($_REQUEST["Authenticate"])) {
-    // authentication successful!
-    $user = $tool["User"]->checkAuth();
-  } else
-    // authentication failed
-    $this->redirectToLoginFailed();
-  }
-?>
+// Check if user has clicked login or logout button.
+if(isset($_REQUEST["Authenticate"])) {
+    $tool["User"]->auth($_REQUEST);
+}
+else if(isset($_REQUEST["Logout"])) {
+    $tool["User"]->unAuth();
+}
+
+// Check if user is authenticated or not.
+if($user = $tool["User"]->checkAuth()) {
+    // Successful authentication.
+    $this->displayMessage($user->username . " is logged in!");
+}
+else {
+    // There is no user authenticated.
+    $this->displayLoginForm();
+}
 ```
