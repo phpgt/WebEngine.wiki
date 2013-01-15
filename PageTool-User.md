@@ -1,1 +1,38 @@
-wsfd
+## Introduction
+The User pagetool provides easy access to a powerful authentication and user persistence system in PHP.Gt.  You can begin using it immediately - like all other PageTools its database tables will be deployed as they are used.
+There are two ways to access to the $user object.  The one you use will depend on your requirement.
+
+### Unauthenticated OR Authenticated access using `getUser()`
+```php
+$user = $tool["User"]->getUser();
+```
+The User PageTool will load the user object from the database, or if one doesn't exist already for this client's cookies (whether or not they are authenticated), a new one will be created, and cookies set so that it will be returned from subsequent calls to the `getUser()` method.
+
+This easy on-ramp means you can provide your users with immediate access to your application, without needing them to create an account etc, but with the benefit of their application data persistable to an identifiable user in the database.  
+
+### Authenticated-only access
+```php
+$user = $tool["User"]->checkAuth();
+
+if($user) {
+  // The user is already logged-in.  You have access to their user object and the persisted fields
+  $this->displayMessage($user->username . " is logged in!");
+} else {
+  // The user is not logged-in - send them to the login page
+  $this->redirectToLogin();
+}
+```
+The `checkAuth()` method is 'stronger' than the `getUser()` method - if the user is not authenticated, a null $user object will be returned (remember, `getUser()` would have created a new one for you).
+
+### Handling logins
+At some point you will want to allow users to register and log in, so that their data will be accessible after their cookies expire (or are deleted).  PHP.Gt makes this very straightforward.  The PageCode that handles your login form needs to check to see which authentication mechanism they have chosen (currently, only Google OpenAuth is supported), and call the User PageTool:
+
+```html
+<!-- login form -->
+<form>
+  <button name="Authenticate" value="Google">Login Using Google</Login>
+</form>
+```
+```php
+  if($_REQUEST["Authenticate"]
+```
