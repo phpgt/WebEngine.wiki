@@ -21,7 +21,8 @@ $user = $tool["User"]->checkAuth();
 if($user) {
   // The user is already logged-in.  You have access to their user object and the persisted fields
   $this->displayMessage($user->username . " is logged in!");
-} else {
+} 
+else {
   // The user is not logged-in - send them to the login page
   $this->redirectToLogin();
 }
