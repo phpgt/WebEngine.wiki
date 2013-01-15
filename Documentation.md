@@ -63,7 +63,7 @@
 * Facebook.
 * Navigation.
 * PayPal.
-* User.
+* [User](pagetool-user).
 
 ## Further reading
 * [[Coding guidelines]].
