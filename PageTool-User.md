@@ -2,6 +2,8 @@
 The User pagetool provides easy access to a powerful authentication and user persistence system in PHP.Gt.  You can begin using it immediately - like all other PageTools its database tables will be deployed as they are used.
 There are two ways to access to the $user object.  The one you use will depend on your requirement.
 
+NOTE: The $tool object (through which the PageTools are accessed) is passed-in to the `go()` function on an object that `extends PageCode` so you will need to access the `$user` PageTool from there or pass a reference to it to anywhere else you wish to access it.
+
 ### Unauthenticated OR Authenticated access using `getUser()`
 ```php
 <?php
@@ -39,7 +41,13 @@ At some point you will want to allow users to register and log in, so that their
 ```
 ```php
 <?php
-  if($_REQUEST["Authenticate"]
-
+  
+  if($tool["User"]->auth($_REQUEST["Authenticate"])) {
+    // authentication successful!
+    $user = checkAuth();
+  } else
+    // authentication failed
+    $this->redirectToLoginFailed();
+  }
 ?>
 ```
