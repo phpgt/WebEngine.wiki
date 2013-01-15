@@ -44,7 +44,7 @@ At some point you will want to allow users to register and log in, so that their
   
   if($tool["User"]->auth($_REQUEST["Authenticate"])) {
     // authentication successful!
-    $user = checkAuth();
+    $user = $tool["User"]->checkAuth();
   } else
     // authentication failed
     $this->redirectToLoginFailed();
