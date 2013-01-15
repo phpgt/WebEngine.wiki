@@ -8,7 +8,6 @@ NOTE: The $tool object (through which the PageTools are accessed) is passed-in t
 ```php
 <?php
 $user = $tool["User"]->getUser();
-?>
 ```
 The User PageTool will load the user object from the database, or if one doesn't exist already for this client's cookies (whether or not they are authenticated), a new one will be created, and cookies set so that it will be returned from subsequent calls to the `getUser()` method.
 
@@ -26,7 +25,6 @@ if($user) {
   // The user is not logged-in - send them to the login page
   $this->redirectToLogin();
 }
-?>
 ```
 The `checkAuth()` method is 'stronger' than the `getUser()` method - if the user is not authenticated, a null $user object will be returned (remember, `getUser()` would have created a new one for you).
 
@@ -36,14 +34,15 @@ At some point you will want to allow users to register and log in, so that their
 ```html
 <!-- login form -->
 <form>
-  <button name="Authenticate" value="Google">Login Using Google</Login>
+  <button name="Login" value="Google">Login Using Google</button>
+  <button name="Logout">Log out</button>
 </form>
 ```
 ```php
 <?php
 // Check if user has clicked login or logout button.
-if(isset($_REQUEST["Authenticate"])) {
-    $tool["User"]->auth($_REQUEST);
+if(isset($_REQUEST["Login"])) {
+    $tool["User"]->auth($_REQUEST["Login"]);
 }
 else if(isset($_REQUEST["Logout"])) {
     $tool["User"]->unAuth();
