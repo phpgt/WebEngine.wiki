@@ -5,11 +5,11 @@
 * [Upgrading to a new version](upgrading).
 
 ## Getting started
-* Creation of projects and files.
-* Exploring the directory structure.
-* Manipulating the DOM.
-* Accessing the API system.
-* From request to response.
+* [Creation of projects and files](projects-and-files).
+* [Exploring the directory structure](directory-structure).
+* [Manipulating the DOM](dom-manipulation).
+* [Accessing the API system](api-system).
+* [From request to response](request-response).
 * Hello, World!
 * Hello, You!
 * A more advanced example.
