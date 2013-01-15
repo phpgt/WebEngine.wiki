@@ -4,7 +4,9 @@ There are two ways to access to the $user object.  The one you use will depend o
 
 ### Unauthenticated OR Authenticated access using `getUser()`
 ```php
+<?php
 $user = $tool["User"]->getUser();
+?>
 ```
 The User PageTool will load the user object from the database, or if one doesn't exist already for this client's cookies (whether or not they are authenticated), a new one will be created, and cookies set so that it will be returned from subsequent calls to the `getUser()` method.
 
@@ -12,6 +14,7 @@ This easy on-ramp means you can provide your users with immediate access to your
 
 ### Authenticated-only access
 ```php
+<?php
 $user = $tool["User"]->checkAuth();
 
 if($user) {
@@ -21,6 +24,7 @@ if($user) {
   // The user is not logged-in - send them to the login page
   $this->redirectToLogin();
 }
+?>
 ```
 The `checkAuth()` method is 'stronger' than the `getUser()` method - if the user is not authenticated, a null $user object will be returned (remember, `getUser()` would have created a new one for you).
 
@@ -34,5 +38,8 @@ At some point you will want to allow users to register and log in, so that their
 </form>
 ```
 ```php
+<?php
   if($_REQUEST["Authenticate"]
+
+?>
 ```
