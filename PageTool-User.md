@@ -30,7 +30,7 @@ if($user) {
 ```
 The `checkAuth()` method is 'stronger' than the `getUser()` method - if the user is not authenticated, a null $user object will be returned (remember, `getUser()` would have created a new one for you).
 
-### Handling logins
+### Handling Login and Logout
 At some point you will want to allow users to register and log in, so that their data will be accessible after their cookies expire (or are deleted).  PHP.Gt makes this very straightforward.  The PageCode that handles your login form needs to check to see which authentication mechanism they have chosen (currently, only Google OpenAuth is supported), and call the User PageTool:
 
 ```html
