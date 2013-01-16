@@ -6,7 +6,7 @@
 
 ## Getting started
 * [Creation of projects and files](projects-and-files).
-* [Exploring the directory structure](directory-structure).
+* Exploring the directory structure
 * Manipulating the DOM.
 * Accessing the API system.
 * From request to response.
