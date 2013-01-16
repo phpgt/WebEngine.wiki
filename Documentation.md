@@ -41,7 +41,7 @@
 ## Database driven applications
 * Automatic deployment.
 * Core tables.
-* Creating custom tables.
+* [Creating custom tables](db-custom-tables).
 * Basic interaction (CRUD).
 
 ## Enhancing APIs
