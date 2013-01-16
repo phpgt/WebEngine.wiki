@@ -7,9 +7,9 @@
 ## Getting started
 * [Creation of projects and files](projects-and-files).
 * [Exploring the directory structure](directory-structure).
-* [Manipulating the DOM](dom-manipulation).
-* [Accessing the API system](api-system).
-* [From request to response](request-response).
+* Manipulating the DOM.
+* Accessing the API system.
+* From request to response.
 * Hello, World!
 * Hello, You!
 * A more advanced example.
@@ -18,7 +18,6 @@
 * URL structure.
 * HTML headers and footers.
 * Common PageCode.
-* SQL files.
 
 ## Pages within an application
 * The concept of pages.
@@ -39,6 +38,7 @@
 * Advanced usage.
 
 ## Database driven applications
+* Table Collections.
 * Automatic deployment.
 * Core tables.
 * [Creating custom tables](db-custom-tables).
