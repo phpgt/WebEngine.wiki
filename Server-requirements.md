@@ -18,7 +18,7 @@ All webserver and workstation setup can be performed automatically by using the 
 
 One of the webserver's main jobs is to tunnel all requests of your application through PHP.Gt's bootstrap script. This script makes sure the webserver is behaving correctly, builds up a collection of necessary data, and instantiates the codebase and your application.
 
-Each application is served from a separate domain. For explanatory purposes, let's call this domain "example.com". A rule on the webserver should rewrite any HTML, XML, JSON or directory requests to your application's Index.php file. Once this is done, your application will pass the requests back to the PHP.Gt shared codebase.
+Each application is served from a separate domain. For explanatory purposes, let's call this domain "example.com". A rule on the webserver should rewrite any HTML, XML, JSON or directory requests to your application's `Go.php` file. Once this is done, your application will pass the requests back to the PHP.Gt shared codebase.
 
 A regular expression can be used to catched the required rule on the URL part of the URI:
 
@@ -62,7 +62,7 @@ server.document-root        = "/home/Username/Webroot/"
 
 # The rewrite rule will work over all applications.
 url.rewrite-once = ("^/([^\.]*)(?:\.(htm(?:l?)|json|xml))?(?:\?(.*))?$" => 
-                    "Index.php?url=$1&ext=$2&$3&$4")
+                    "Go.php?url=$1&ext=$2&$3&$4")
 
 # Virtual hosts:
 $HTTP["host"] =~ "^(www\.)?example\.dev$" {
@@ -83,7 +83,7 @@ else $HTTP["host"] =~ "^(www\.)?mywebsite\.dev$" {
 
 	# Redirect everything to PHP.Gt  #################################################################
 	RewriteEngine On
-	RewriteRule ^/([^\.]*)(?:\.(html|json|xml))?(\?|$)  /Index.php?url=$1&ext=$2  [QSA,L]
+	RewriteRule ^/([^\.]*)(?:\.(html|json|xml))?(\?|$)  /Go.php?url=$1&ext=$2  [QSA,L]
 
 	<Directory /home/Username/Webroot/www>
 		# Note: you can remove Indexes (file directory listings) if not required
