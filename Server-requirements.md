@@ -71,6 +71,12 @@ $HTTP["host"] =~ "^(www\.)?example\.dev$" {
 else $HTTP["host"] =~ "^(www\.)?mywebsite\.dev$" {
     server.document-root += "MyWebsite/www"
 }
+
+# Non PHP.Gt applications will need the rewrite rule disbling:
+else $HTTP["host"] =~ "^(www\.)?myblog\.wordpress\.dev$" {
+    server.document-root += "MyBlog"
+    url.rewrite-once = 0
+}
 ```
 ### Apache
 ```
