@@ -7,17 +7,20 @@ You can also select from a `DomElementCollection` (and the selection will be app
 
 ### Accessing the DOM via CSS selectors
 Syntax:  `$dom->css("css selector string");`
+
 Alternative Syntax: `$dom["css selector string");`
+
 Most of the CSS standard selection mechanisms are supported, with the notable exception of `:nth-child` and similar pseudo-selectors.
 
 ### Accessing the DOM via XPath
 Syntax: `$dom->xpath("xpathSel/ectorString");`
+
 All valid XPath expressions are supported (they are passed-through to the [PHP DomXPath](http://www.php.net/manual/en/domxpath.query.php) method);
 Querying using xpath has a benefit over CSS selection when applied to a `DomElementCollection` or `DomEl` fragment, in that you can access parents (or even the whole DOM), rather than being restricted to accessing within the current fragment.  For example, 
 ```php
 $domFragment->xpath("..");
 ```
-would return the `$domFragment`s parent element rather than only looking inside the `$domFragment`.  The query is run in the context of the $domFragment though - so 
+would return the `$domFragment`s parent element rather than only looking inside the `$domFragment`.  The query is run in the context of the $domFragment though, so:
 ```php
 $domFragment->xpath("//a");
 ```
