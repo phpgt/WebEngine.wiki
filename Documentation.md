@@ -51,8 +51,8 @@
 
 ## Client-side development
 * Automatic compilation.
-* GT.js JavaScript library.
-* GT.css user interface library.
+* [Gt.js JavaScript library](gtjs).
+* Gt.css user interface library.
 * Using external libraries.
 * Modular client side files.
 
