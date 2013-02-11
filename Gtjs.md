@@ -1,0 +1,1 @@
+Bundled with PHP.Gt is a client-side JavaScript library built to complement the server-side development. 
