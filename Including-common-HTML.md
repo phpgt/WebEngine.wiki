@@ -41,7 +41,7 @@ The actual content, specific to the home page, is this:
 
 Each page's markup becomes incredibly simple and easy to maintain when the leading and trailing common html is extracted.
 
-Any content *above* the page's markup can be placed into a `_Header.html` file, and any content *below* the page's markup can be placed into a `_Footer.html` file, and placed into the same directory as the pages. _Header and _Footer files are totally optional, but will be included automatically if they exist in the correct location.
+Any content **above** the page's markup can be placed into a `_Header.html` file, and any content **below** the page's markup can be placed into a `_Footer.html` file, and placed into the same directory as the pages. _Header and _Footer files are totally optional, but will be included automatically if they exist in the correct location.
 
 The content of the _Header and _Footer files does not need to be complete, valid HTML - for instance, it will be very common that in the _Header file, certain tags will be left unclosed (such as `<html>` and `<body>`, so they can be closed within the _Footer file.
 
@@ -49,7 +49,7 @@ The content of the _Header and _Footer files does not need to be complete, valid
 
 The way _Header and _Footer files are loaded is PHP.Gt will look in the current requested PageView directory for either/both _Header and _Footer files, and if none are found, will continue searching up the directory structure until the root PageView directory is found. This means that the same _Header and _Footer file can be used across the whole directory structure by placing a single instance of each file within the root PageView directory.
 
-If at any point down the directory hierarchy a _Header or _Footer is found, the *deepest* file will be preferred. As an example, look at this directory structure:
+If at any point down the directory hierarchy a _Header or _Footer is found, the **deepest** file will be preferred. As an example, look at this directory structure:
 
 ```
 - PageView                     # The root PageView directory.
