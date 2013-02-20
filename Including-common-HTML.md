@@ -62,3 +62,17 @@ If at any point down the directory hierarchy a _Header or _Footer is found, the 
 - - _Footer.html               # Base footer is used across all pages apart from PageWithinSubdir.
 - - Page.html
 ```
+
+## Using @include to include other files' contents
+
+Within any HTML PageView, the following syntax can be used to include text from an external file, usually still within the PageView directory tree.
+
+```
+@include(/Path/To/File.inc)
+```
+
+The whole text, staring from the `@` character and ending on the `)` character will be directly replaced with the contents of the referenced file.
+
+The filepath can be relative to the currently requested PageView directory, or absolute to the root PageView directory. It is also possible to use the `..` mechanism to traverse through directories if required.
+
+Note that there is no semicolon and no quotes required.
