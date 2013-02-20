@@ -52,13 +52,13 @@ The way _Header and _Footer files are loaded is PHP.Gt will look in the current 
 If at any point down the directory hierarchy a _Header or _Footer is found, the *deepest* file will be preferred. As an example, look at this directory structure:
 
 ```
-- PageView
+- PageView                     # The root PageView directory.
 - - Directory
 - - - SubDirectory
-- - - - _Footer.html
-- - - - PageWithinSubdir.html
+- - - - _Footer.html           # Provides an overridden footer for PageWithinSubdir.
+- - - - PageWithinSubdir.html  # Uses header from PageView root.
 - - - PageWithinDir.html
-- - _Header.html
-- - _Footer.html
+- - _Header.html               # Base header is used across all pages.
+- - _Footer.html               # Base footer is used across all pages apart from PageWithinSubdir.
 - - Page.html
 ```
