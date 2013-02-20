@@ -16,7 +16,7 @@
 
 ## Structure of files, directories and URLs.
 * URL structure.
-* [HTML headers and footers](html-headers-and-footers).
+* [Including common HTML (headers & footers)](including-common-html).
 * Common PageCode.
 
 ## Pages within an application
