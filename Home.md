@@ -1,7 +1,5 @@
 ### A lightweight application development toolkit aimed at automating deployment, streamlining development and respecting web technologies.
 
-![Tools](http://php.gt/Asset/Img/Tools.png)
-
 PHP frameworks offer many features, and often come with a steep learning curve. The motivation behind PHP.Gt is the belief that what a framework can offer can be achieved by **eliminating code rather than adding more**.
 
 PHP.Gt provides a super-simple approach to application development. It allows you to write flexible code, meaning it can be easily adapted to new or revised circumstances.
