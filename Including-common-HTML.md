@@ -43,7 +43,7 @@ Each page's markup becomes incredibly simple and easy to maintain when the leadi
 
 Any content **above** the page's markup can be placed into a `_Header.html` file, and any content **below** the page's markup can be placed into a `_Footer.html` file, and placed into the same directory as the pages. _Header and _Footer files are totally optional, but will be included automatically if they exist in the correct location.
 
-The content of the _Header and _Footer files does not need to be complete, valid HTML - for instance, it will be very common that in the _Header file, certain tags will be left unclosed (such as `<html>` and `<body>`, so they can be closed within the _Footer file.
+The content of the _Header and _Footer files does not need to be complete, valid HTML - for instance, it will be very common that in the _Header file, certain tags will be left unclosed (such as `<html>` and `<body>`, so they can be closed within the _Footer file, or within the PageView itself.
 
 ## Sub-directories and _Header and _Footer files
 
