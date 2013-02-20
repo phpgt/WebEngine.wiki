@@ -30,3 +30,28 @@ A simple website's home page could look like this, for example:
 </html>
 ```
 
+The above page example has a fair amount of markup that will be used across all pages of the site. The markup in question is the doctype declaration, head section, header and footer elements, and closing body and html tags.
+
+The actual content, specific to the home page, is this:
+
+```html
+<h1>Welcome to my website!</h1>
+<p>Click the links in the list above.</p>
+```
+
+Each page's markup becomes incredibly simple and easy to maintain when the leading and trailing common html is extracted.
+
+Any content *above* the page's markup can be placed into a `_Header.html` file, and any content *below* the page's markup can be placed into a `_Footer.html` file, and placed into the same directory as the pages. _Header and _Footer files are totally optional, but will be included automatically if they exist in the correct location.
+
+The content of the _Header and _Footer files does not need to be complete, valid HTML - for instance, it will be very common that in the _Header file, certain tags will be left unclosed (such as `<html>` and `<body>`, so they can be closed within the _Footer file.
+
+## Sub-directories and _Header and _Footer files
+
+The way _Header and _Footer files are loaded is PHP.Gt will look in the current requested PageView directory for either/both _Header and _Footer files, and if none are found, will continue searching up the directory structure until the root PageView directory is found. This means that the same _Header and _Footer file can be used across the whole directory structure by placing a single instance of each file within the root PageView directory.
+
+If at any point down the directory hierarchy a _Header or _Footer is found, the *deepest* file will be preferred. As an example, look at this directory structure:
+
+```
+PageView
+ 
+```
