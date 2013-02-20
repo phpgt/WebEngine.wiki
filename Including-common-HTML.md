@@ -47,7 +47,7 @@ The content of the _Header and _Footer files does not need to be complete, valid
 
 ## Sub-directories and _Header and _Footer files
 
-The way _Header and _Footer files are loaded is PHP.Gt will look in the current requested PageView directory for either/both _Header and _Footer files, and if none are found, will continue searching up the directory structure until the root PageView directory is found. This means that the same _Header and _Footer file can be used across the whole directory structure by placing a single instance of each file within the root PageView directory.
+PHP.Gt will look in the current requested PageView directory for either/both _Header and _Footer files, and if none is found, will continue searching up the directory structure until the root PageView directory is found. This means that the same _Header and _Footer file can be used across the whole directory structure by placing a single instance of each file within the root PageView directory.
 
 If at any point down the directory hierarchy a _Header or _Footer is found, the **deepest** file will be preferred. As an example, look at this directory structure:
 
@@ -73,6 +73,6 @@ Within any HTML PageView, the following syntax can be used to include text from 
 
 The whole text, staring from the `@` character and ending on the `)` character will be directly replaced with the contents of the referenced file.
 
-The filepath can be relative to the currently requested PageView directory, or absolute to the root PageView directory. It is also possible to use the `..` mechanism to traverse through directories if required.
+The filepath can be relative to the currently requested PageView directory, or absolute to the root PageView directory. It is also possible to use the `..` mechanism to traverse through directories if required, subject to the constraints of your webserver.
 
 Note that there is no semicolon and no quotes required.
