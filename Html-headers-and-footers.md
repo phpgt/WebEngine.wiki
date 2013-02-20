@@ -52,6 +52,13 @@ The way _Header and _Footer files are loaded is PHP.Gt will look in the current 
 If at any point down the directory hierarchy a _Header or _Footer is found, the *deepest* file will be preferred. As an example, look at this directory structure:
 
 ```
-PageView
- 
+- PageView
+- - Directory
+- - - SubDirectory
+- - - - _Footer.html
+- - - - PageWithinSubdir.html
+- - - PageWithinDir.html
+- - _Header.html
+- - _Footer.html
+- - Page.html
 ```
