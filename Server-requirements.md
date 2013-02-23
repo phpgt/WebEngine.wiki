@@ -105,3 +105,7 @@ else $HTTP["host"] =~ "^(www\.)?myblog\.wordpress\.dev$" {
 	CustomLog  ${APACHE_LOG_DIR}/php.gt.access.log combined
 </VirtualHost>
 ```
+
+[Next page - Installation](installation)
+
+[Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
