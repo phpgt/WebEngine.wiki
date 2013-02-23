@@ -2,6 +2,6 @@ PHP.Gt is not another PHP framework. [There are enough already](http://wikipedia
 
 The concept behind PHP.Gt is to offer a development environment that promotes productivity by utilising and leveraging existing web technologies to their full potential; *doing more, while writing less code*. This is offered in a lightweight (micro) codebase that gives incredible speed in terms of execution time as well as development performance.
 
-The tools provided by PHP.Gt are intended to exploit your team's expertise to the maximum by *increasing development agility*. A separation of concerns throughout the codebase means that there is no overlap between the database, the code, and the design.
+The tools provided by PHP.Gt are intended to exploit your team's expertise to the maximum by *increasing development agility*. A separation of concerns throughout the codebase means that there is no overlap between the database, the code, the page, and the design.
 
 [Next page - Server requirements](server-requirements)
