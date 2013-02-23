@@ -15,3 +15,5 @@ Syntax: `/Database/<TableCollectionName>/_Create-<xxx>-<TableName>.sql`
 
 ### Script contents
   * Scripts will be run inside the Gt_<AppName> database, so for portability should NOT contain the Schema name if it can be avoided (i.e. `CREATE TABLE 'MyTable'` instead of `CREATE TABLE 'AppName'.'MyTable'`)
+
+[Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
