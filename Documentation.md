@@ -18,6 +18,7 @@
 * URL structure.
 * [Including common HTML (headers & footers)](including-common-html).
 * Common PageCode.
+* [Dynamic HTML (common across multiple pages and directories)](dynamic-html).
 
 ## Pages within an application
 * The concept of pages.
