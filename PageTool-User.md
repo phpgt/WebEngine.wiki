@@ -59,3 +59,5 @@ else {
     $this->displayLoginForm();
 }
 ```
+
+[Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
