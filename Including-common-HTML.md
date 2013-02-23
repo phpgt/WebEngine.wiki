@@ -76,3 +76,5 @@ The whole text, staring from the `@` character and ending on the `)` character w
 The filepath can be relative to the currently requested PageView directory, or absolute to the root PageView directory. It is also possible to use the `..` mechanism to traverse through directories if required, subject to the constraints of your webserver.
 
 Note that no semicolon or quotes are required.
+
+[Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
