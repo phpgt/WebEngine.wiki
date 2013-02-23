@@ -25,3 +25,5 @@ would return the `$domFragment`s parent element rather than only looking inside 
 $domFragment->xpath("//a");
 ```
 will return all `a` children of the fragment, rather than all `a`s in the whole dom.
+
+[Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
