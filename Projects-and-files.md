@@ -40,3 +40,5 @@ ApplicationRoot
 - Style        # CSS or SCSS files for clientside styling.
 - Test         # PHPUnit tests.
 ```
+
+[Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
