@@ -5,3 +5,5 @@ The concept behind PHP.Gt is to offer a development environment that promotes pr
 The tools provided by PHP.Gt are intended to exploit your team's expertise to the maximum by *increasing development agility*. A separation of concerns throughout the codebase means that there is no overlap between the database, the code, the page, and the design.
 
 [Next page - Server requirements](server-requirements)
+
+[Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
