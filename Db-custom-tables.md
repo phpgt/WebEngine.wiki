@@ -1,5 +1,5 @@
 ## Creating Custom Database Tables
-PHP.Gt will automatically run all \_Create scripts for a particular table collection when the table collection is first accessed (e.g. `$api["Company"]->getAllCompanies();`), so long as the conventions are followed.
+PHP.Gt will automatically run all \_Create scripts for a particular table collection when the table collection is first accessed (e.g. `$api["Company"]->getAll();`), so long as the conventions are followed.
 
 If there is no mysql user named Gt_<AppName>, PHP.Gt will prompt you for the mysql root password when you first access a page and will give you the option to either create the user and the schema, or provide you with the script to do so yourself.  
 
