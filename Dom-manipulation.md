@@ -7,7 +7,7 @@ You can also select from a `DomElementCollection` (and the selection will be app
 
 ### Accessing the DOM via CSS selectors
   * Syntax:  `$dom->css("css selector string");`
-  * Shorthand: `$dom["css selector string"];`
+  * Shorthand: `$dom["css selector string"]; // Note the use of square brackets.`
 
 Most of the CSS standard selection mechanisms are supported, with the notable exception of `:nth-child` and similar pseudo-selectors.
 
