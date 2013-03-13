@@ -14,8 +14,8 @@ PHP.Gt/create-app YourAppName
 
 There two scripts that you can use straight away:
 
-* create-app [YourAppName] - Creates the framework for a blank application in the current directory (by default this is placed in a sibling directory to PHP.Gt.
 * setup - Performs an initial setup on your system, installing all required software such as PHP, MySQL and a webserver.
+* create-app [YourAppName] - Creates the framework for a blank application in the current directory (by default this is placed in a sibling directory to PHP.Gt.
 
 [Next page - Upgrading to a new version](upgrading)
 
