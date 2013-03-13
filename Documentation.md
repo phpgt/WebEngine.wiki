@@ -7,7 +7,7 @@
 ## Getting started
 * [Creation of projects and files](projects-and-files).
 * [Manipulating the DOM](dom-manipulation).
-* Accessing the API system.
+* [Accessing the API system](api-access).
 * From request to response.
 * Hello, World!
 * Hello, You!
