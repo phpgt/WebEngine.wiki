@@ -1,4 +1,4 @@
-PHP.Gt is not another PHP framework. [There are enough already](http://wikipedia.org/wiki/Comparison_of_web_application_frameworks#PHP_2)! PHP.Gt offers an alternative solution for people who have made the decision that they dont want / need a traditional framework. This alternative solution is a set of tools designed to help developers get what's needed done, fast.
+PHP.Gt is not another PHP framework. [There are enough already](http://wikipedia.org/wiki/Comparison_of_web_application_frameworks#PHP_2)! **PHP.Gt offers an alternative solution for people who have made the decision that they don't want / need a traditional framework**. This alternative solution is a set of tools designed to help developers get what's needed done, fast.
 
 The concept behind PHP.Gt is to offer a development environment that promotes productivity by utilising and leveraging existing web technologies to their full potential; *doing more, while writing less code*. This is offered in a lightweight (micro) codebase that gives incredible speed in terms of execution time as well as development performance.
 
