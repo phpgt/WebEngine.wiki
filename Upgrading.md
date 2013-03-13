@@ -2,7 +2,11 @@ PHP.Gt is hosted on Github, so upgrading is as simple as pulling a version of th
 
 If you want to be always on the bleeding edge of features and bug-fixes, you can simply clone the master branch at the latest commit point, but that wouldn't be advised. **Things have been known to break**.
 
-It is recommended that you only use the latest stable version. Version numbers are specified in [git tags](http://git-scm.com/book/en/Git-Basics-Tagging) given in the following format:
+It is recommended that you only use the latest stable version. For a list of all version releases, view the [PHP.Gt tag list](https://github.com/g105b/PHP.Gt/tags).
+
+Version numbers
+===============
+Version numbers are specified in [git tags](http://git-scm.com/book/en/Git-Basics-Tagging) given in the following format:
 
 > vRelease.Beta.Alpha
 
