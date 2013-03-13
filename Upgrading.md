@@ -28,6 +28,6 @@ Between beta versions, only pre-defined areas of the codebase can become unstabl
 
 **Public versions** are finalised, finished and fully tested collections of beta updates. Public versions can only increment when there are **no known bugs** - future releases should not be fixes of public versions, but new features or improvements. 
 
-[Next page - Creation of projects and files](https://github.com/g105b/PHP.Gt/wiki/projects-and-files).
+[Next page - Creation of projects and files](https://github.com/g105b/PHP.Gt/wiki/projects-and-files)
 
 [Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
