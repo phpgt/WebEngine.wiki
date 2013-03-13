@@ -6,4 +6,8 @@ The API is a layer on top of the DAL (database access layer), intended to:
 
 Within PageCode and PageTool classes, the $api object is available for you to query the database or other data source. The $api object acts as an associative array to what is referred to as **Table Collections**.
 
-A table collection is one or more SQL tables that are heavily dependant on each other, or fit into a specific category. For example, a Table Collection "Shop" - used to provide e-commerce functionality to a website - will consist of the following tables: Shop_Item, Shop_Category, Shop_Customer, etc.
+A Table Collection is one or more SQL tables that are heavily dependant on each other, or fit into a specific category. For example, a Table Collection "Shop" - used to provide e-commerce functionality to a website - may consist of the following tables: Shop_Item, Shop_Category, Shop_Customer, etc.
+
+// TODO: Complete docs.
+
+[Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
