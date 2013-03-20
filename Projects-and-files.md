@@ -1,4 +1,4 @@
-Once PHP.Gt has been installed on a workstation, applications can be created within sibling directories to the PHP.Gt directory. The only required file is `Index.php`, which simply loads the PHP.Gt bootstrap file.
+Once PHP.Gt has been installed on a workstation, applications can be created within sibling directories to the PHP.Gt directory. The only required file is `Go.php`, which simply loads the PHP.Gt bootstrap file.
 
 ```
 - Webroot
@@ -6,12 +6,12 @@ Once PHP.Gt has been installed on a workstation, applications can be created wit
 - - - # Framework Files
 - - YourApplication
 - - - www
-- - - - Index.php
+- - - - Go.php
 ```
 
-The contents of Index.php is a single line of PHP code that loads PHP.Gt, at which point the request is handed over to the framework and your application comes to life.
+The contents of `Go.php` is a single line of PHP code that loads PHP.Gt, at which point the request is handed over to the framework and your application comes to life.
 
-Contents of Index.php:
+Contents of `Go.php`:
 ```php
 <?php
 require("../../PHP.Gt/Framework/Bootstrap.php");
