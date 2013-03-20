@@ -114,3 +114,25 @@ public function go($api, $dom, $template, $tool) {
 ```
 
 Refreshing the page will now read "This is a quick example to show the awesome functionality of PHP.Gt".
+
+Directories within your application's directory structure.
+----------------------------------------------------------
+PageView and PageCode files are the most fundamental features of PHP.Gt, as with them (technically) anything is possible to achieve. However, there are many other areas of the toolkit that will help you create fantastic applications with ease. There areas are explained further on in the documentation.
+
+Below is a representation of the directory structure applications can have. Note that the only required directory is `www` (apart from PageView, if you require anything more than a 404 page).
+
+```
+ApplicationRoot
+- Api          # PHP code that wraps data IO.
+- Cache        # Created automatically when cached content is saved.
+- Class        # Application-defined class sourcecode.
+- Database     # SQL files, including database methods and deployment scripts.
+- PageCode     # PHP code that runs in context of each URL request.
+- PageTool     # PHP code that is shared over your application(s).
+- PageView     # HTML files representing each URL request.
+- Script       # JS files for clientside scripting.
+- Style        # CSS or SCSS files for clientside styling.
+- Test         # PHPUnit tests.
+- www          # The public webroot of your directory.
+```
+
