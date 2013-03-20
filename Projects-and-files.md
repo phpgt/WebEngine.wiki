@@ -41,6 +41,6 @@ ApplicationRoot
 - Test         # PHPUnit tests.
 ```
 
-[Next page - Manipulating the DOM](https://github.com/g105b/PHP.Gt/wiki/dom-manipulation)
+[Next page - Application architecture](application-architecture)
 
 [Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
