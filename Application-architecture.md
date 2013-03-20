@@ -18,7 +18,7 @@ Recommended directory structure
 -------------------------------
 In development environments, it is recommended to use a single directory as your webroot, with all application directories as sub-directories within it. A logical place for this root directory would be within the Home directory (on Unix-based systems).
 
-For example: the directory `/home/username/Webroot` (or `~/Webroot`) can be used as the 'base' directory for your PHP.Gt projects, and within that directory all your applications' directories and the PHP.Gt directory should be located.
+For example: the directory `/home/username/Webroot` (or `~/Webroot`) can be used as the 'base' directory for your PHP.Gt projects, and within that directory all your applications' directories and the PHP.Gt directory should be located. This allows the same copy of PHP.Gt to serve all your applications, and means that when you upgrade PHP.Gt, all applications benefit from the features and bug fixes.
 
 ```
 ~                # The home directory for current Unix user.
