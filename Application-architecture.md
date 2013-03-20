@@ -58,13 +58,55 @@ PageView
 --------
 PageView files are simply HTML files that strictly contain no PHP code. Their contents are used to build DOM objects that are passed to your code for manipulation. This enforces a strict separation of concerns and helps agile development.
 
-For example, let's use the following valid HTML file as our `Index.html`, to see how it can be interacted with in PHP:
+For example, let's use the following valid HTML file as our `Index.html`, to see how it can be interacted with in PHP (remember, the `Index.html` file is put inside the `/PageView` directory within your application's directory structure):
 
-`Index.html`:
 ```html
 <!doctype html>
 <h1>A simple example</h1>
 <p>This is a quick example to show the <span id="word">basic</span> functionality of PHP.Gt
 ```
 
-Accessing the above page 
+The above page can be accessed by navigating to the root URL of your application, or by explicitly requesting Index.html.
+
+PageCode
+--------
+PageCode files are an object-oriented entry point for your code in reference to the current requested page. Typically, each PageCode file is only invoked when the visitor requests the matching URL (there are special PageCode cases that can be used to perform common functionality across multiple pages, however).
+
+To manipulate the page in the above example, we will create an `Index.php` file and place it in the `/PageCode` directory within the application's directory structure.
+
+The footprint of an empty PageCode file looks like this:
+
+```php
+<?php class Index_PageCode extends PageCode {
+
+public function go($api, $dom, $template, $tool) {
+}
+
+}?>
+```
+
+By convention, the class name is placed on the first line, directly after the opening `<?php` tag, and the closing brace for the class is placed before the closing `?>` tag. This is not a requirement - simply a preference by the PHP.Gt team to save as much horizontal space as possible, and make the important `go` function stand out.
+
+PageCode files must declare a class named according to the page they represent, followed by "_PageCode", and the class must extend the built-in PageCode abstract class.
+
+The PageCode abstract class declares the `go` function as the only required implementation within the class. The function is passed four highly important variables, which will be discussed briefly here but in more depth through the rest of the documentation.
+
+The four objects passed into the `Go` function are all **array-like objects**, usually interacted by referencing things within square bracket notation.
+
+* `$api` - Used to access the database by table name. [Read more about the API system here](api-access).
+* `$dom` - Used to query the DOM by CSS selector. [Read more about the DOM system here](missing-page).
+* `$template` - Used to clone templated HTML elements for building dynamic pages. [Read more about the template system here](missing-page).
+* `$tool` - Used to access shared code that has been extracted into modular "tools". [Read more about the tool system here](missing-page).
+
+All we will look at in this brief example is the `$dom` object, and how we can quickly manipulate the DOM using **W3C standards**.
+
+We will change the value of the `<span>` element within `Index.html`.
+
+```php
+public function go($api, $dom, $template, $tool) {
+    $dom["span#word"]->textContent = "awesome";
+    // And that's it!
+}
+```
+
+Refreshing the page will now read "This is a quick example to show the awesome functionality of PHP.Gt".
