@@ -103,10 +103,14 @@ All we will look at in this brief example is the `$dom` object, and how we can q
 We will change the value of the `<span>` element within `Index.html`.
 
 ```php
+<?php class Index_PageCode extends PageCode {
+
 public function go($api, $dom, $template, $tool) {
     $dom["span#word"]->textContent = "awesome";
     // And that's it!
 }
+
+}?>
 ```
 
 Refreshing the page will now read "This is a quick example to show the awesome functionality of PHP.Gt".
