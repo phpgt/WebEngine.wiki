@@ -1,4 +1,4 @@
-> This page's content seems better explained in the following (application-architecture) page, and should really be more about how to set up a new project and what files can go where. **Needs re-writing**.
+> This page's content seems better explained in the following [application-architecture](application-architecture) page, and should really be more about how to set up a new project and what files can go where. **Needs re-writing**.
 
 Once PHP.Gt has been installed on a workstation, applications can be created within sibling directories to the PHP.Gt directory. The only required file is `Go.php`, which simply loads the PHP.Gt bootstrap file.
 
