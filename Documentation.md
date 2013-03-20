@@ -6,6 +6,7 @@
 
 ## Getting started
 * [Creation of projects and files](projects-and-files).
+* [Where to code](where-to-code).
 * [Manipulating the DOM](dom-manipulation).
 * [Accessing the API system](api-access).
 * From request to response.
