@@ -29,3 +29,10 @@ For example: the directory `/home/username/Webroot` (or `~/Webroot`) can be used
    - PHP.Gt      # The PHP.Gt source goes here.
 ```
 
+Initial files
+-------------
+Although the single `Go.php` file is all that is needed for PHP.Gt to perform a whole successful HTTP request-response lifecycle, the only thing that will happen is your application will serve a **404 error**, as there are no pages to view.
+
+To create the first page within your application, you will need to create an HTML file and place it inside the `PageView` directory within your application's directory structure.
+
+> PageView files are simply HTML files that strictly contain no PHP code. Their contents are used to build DOM objects that are passed to your code for manipulation. This enforces a strict separation of concerns and helps agile development.
