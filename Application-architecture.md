@@ -37,6 +37,8 @@ To create the first page within your application, you will need to create an HTM
 
 > PageView files are simply HTML files that strictly contain no PHP code. Their contents are used to build DOM objects that are passed to your code for manipulation. This enforces a strict separation of concerns and helps agile development.
 
+URL structure
+-------------
 When requesting URLs to your application, PHP.Gt enforces **files are served, not directories**. Requesting a directory name in the URL uses the following convention to serve a file:
 
 * Attempts to serve the `Index.html` PageView within the requested directory.
@@ -51,3 +53,18 @@ So when you've made the next best app online, don't worry about having to tell p
 
 * `http://example.com/contact` -> `http://example.com/Contact.html`
 * `http://example.com/shop/specialoffers` -> `http://example.com/Shop/SpecialOffers/Index.html`
+
+PageView
+--------
+PageView files are simply HTML files that strictly contain no PHP code. Their contents are used to build DOM objects that are passed to your code for manipulation. This enforces a strict separation of concerns and helps agile development.
+
+For example, let's use the following valid HTML file as our `Index.html`, to see how it can be interacted with in PHP:
+
+`Index.html`:
+```html
+<!doctype html>
+<h1>A simple example</h1>
+<p>This is a quick example to show the <span id="word">basic</span> functionality of PHP.Gt
+```
+
+Accessing the above page 
