@@ -136,6 +136,6 @@ ApplicationRoot
 - www          # The public webroot of your directory.
 ```
 
-[Next page - API access](api-access)
+[Next page - DOM manipulation](dom-manipulation)
 
 [Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
