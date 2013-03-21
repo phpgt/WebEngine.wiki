@@ -89,6 +89,71 @@ The following example shows how a few other helper methods added by PHP.Gt can b
 
 ### Outputting elements from a data source
 
-We won't go into 
+We won't go into database connections or details of how to connect to other data sources in this chapter, but it is very common for PHP applications to have to output to the page according to some data that is provided to PHP from an external source.
+
+Let's assume that we already have access to this data within an array, and it is a list of products within product categories. In this example, the list of categories will be output into a `<select>` element, and changing the category will display a list of products within that category.
+
+`Products.html`
+```html
+<!doctype html>
+<h1>Products list</h1>
+
+<p>Pick a category from the list below to see our products.</p>
+
+<form>
+    <select id="categoryList" name="Category">
+        <option>Choose a category</option>
+    </select>
+
+    <button>Change category</button>
+</form>
+
+<ul id="productList">
+</ul>
+```
+
+The above page is very simple. There is a `<form>` element with no `action` or `method` attributes, so will have the default behaviour of performing a GET request to the current page.
+
+Within the form is a `<select>` element with the name of "Category". This name will be submitted in the GET request, along with the value of the selected `<option>` element. However, there are no option elements in the select with a value... that's where PHP comes in.
+
+`Products.php`
+```php
+<?php class Products_PageCode extends PageCode {
+
+// Let's hard-code the data here - assume it has been provided by a data-source.
+private $_productCategoryData = [
+    ["ID" => 1, "Name" => "Computers", "Products" => ["Macbook", "Thinkpad", "Surface"]],
+    ["ID" => 2, "Name" => "Phones",    "Products" => ["iPhone", "Blackberry", "Galaxy", "Lumina"]],
+    ["ID" => 3, "Name" => "Other",     "Products" => ["HDTV", "Washing Machine", "Video Camera"]],
+];
+
+public function go($api, $dom, $template, $tool) {
+    // Use the helper method "appendArray" to append the data from within ProductCategoryData
+    // as "option" elements with "value" attributes according to the data's "ID" key,
+    // and a text value according to the data's "Name" key.
+    $dom["select#categoryList"]->appendArray(
+        $this->_productCategoryData,
+        "option",
+        ["value" => "ID"],
+        "Name"
+    );
+
+    // Don't continue any further if there isn't a category selected.
+    if(!isset($_GET["Category"])) {
+        return;
+    }
+
+    // Obtain a reference to the UL element to output products to.
+    $ul_products = $dom["ul#productList"];
+
+    // Loop over the currently selected category's elements.
+    foreach($this->_productCategoryData[$_GET["Category"]]["Products"] as $product) {
+        $li_product = $dom->createElement("li");
+        $li_product->textContent = $product;
+    }
+}
+
+}?>
+```
 
 [Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
