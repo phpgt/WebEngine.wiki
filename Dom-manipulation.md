@@ -39,7 +39,9 @@ In the following example, all variables will be read from the querystring and pl
 <ul id="qsList">
 </ul>
 
-<p id="noVars">There are no variables in the querystring. <a href="?TestKey=TestValue">Click here to add one</a>.
+<p id="noVars">
+    There are no variables in the querystring. <a href="?TestKey=TestValue">Click here to add one</a>.
+</p>
 ```
 
 `Test.php`
