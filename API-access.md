@@ -12,6 +12,43 @@ Within `PageCode` and `PageTool` classes, the `$api` object is available for you
 
 ##Table Collections
 
-A `Table Collection` is one or more SQL tables that are heavily dependant on each other, or fit into a specific category. For example, a Table Collection `Shop` - used to provide e-commerce functionality to a website - may consist of the following tables: `Shop_Product`, `Shop_Category`, `Shop_Customer`, etc.
+A `Table Collection` is a name for one or more SQL tables that are heavily dependant on each other, or fit into a specific category. For example, a Table Collection `Shop` - used to provide e-commerce functionality to a website - may consist of the following tables: `Shop_Product`, `Shop_Category`, `Shop_Customer`, etc.
+
+The most minimal requirement to start using the `$api` object to interact with your database is the following:
+
+* A named Table Collection directory, as a sub-directory of "Database".
+* A table creation script for each table within the collection.
+* At least one named query/procedure script within the Table Collection.
+
+To continue with the shop example, a very basic example of the directory structure would be the following:
+
+```
+ApplicationRoot
+ - Database
+    - Shop
+        _CreateTable-001-Shop_Category.sql
+        _CreateTable-002-Shop_Product.sql
+        GetAllCategories.sql
+        GetAllProductsInCategory.sql
+```
+
+PHP.Gt uses underscore-prefixed files in a TableCollection to automatically deploy the database when it is used for the first time. Files starting with an underscore should be SQL files that follow a particular set of rules as described in the [automatic deployment](missing-link) chapter. They will be executed in alphabetical order, hence the necessity of using a numbering system within the file names.
+
+The two action queries, "GetAllCategories" and "GetAllProductsInCategory", are simply named queries that either perform an action or return a result set. In this case, their names clearly identify what it is they do.
+
+Now the Table Collection is in place, it can be interfaced within PageCode or PageTool classes in the following way:
+
+```php
+$categoryList = $api["Shop"]->getAllCategories();
+
+// Loop over all returned categories, assuming a field in the result is "ID".
+foreach($categoryList as $category) {
+    $productList = $api["Shop"]->getAllProductsInCategory(["ID" => $category["ID"]]);
+
+    foreach($productList as $product) {
+        // Do something with each product.
+    }
+}
+```
 
 [Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
