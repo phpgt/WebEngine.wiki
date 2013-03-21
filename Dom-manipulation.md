@@ -75,7 +75,7 @@ The above example uses standards-based DOM manipulation, apart from the `remove(
 
 The `remove()` method is a helper method, added by PHP.Gt. There are various helper methods put in place where the standard DOM techniques are a little long-winded. For example, to remove an element from the DOM using standard techniques, the following code is required:
 
-```
+```php
 // Standard DOM technique for removing an element:
 $domElement->parentElement->removeChild($domElement);
 
