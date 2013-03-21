@@ -143,9 +143,6 @@ public function go($api, $dom, $template, $tool) {
         return;
     }
 
-    // Obtain a reference to the UL element to output products to.
-    $ul_products = $dom["ul#productList"];
-
     // Loop over the currently selected category's elements.
     foreach($this->_productCategoryData[$_GET["Category"]]["Products"] as $product) {
         $li_product = $dom->createElement("li");
