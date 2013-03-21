@@ -71,6 +71,8 @@ public function go($api, $dom, $template, $tool) {
 }?>
 ```
 
+> As a rule of thumb, HTML elements should never be created or emitted from PHP code (apart from simple examples such as the above). It is best practice for the elements to always be extracted from the DOM and manipulated. To make this easier, PHP.Gt introduces [template elements](missing-link) to help build dynamic content such as lists.
+
 The above example uses standards-based DOM manipulation, apart from the `remove()` method, called on the paragraph element when the querystring is not empty. 
 
 The `remove()` method is a helper method, added by PHP.Gt. There are various helper methods put in place where the standard DOM techniques are a little long-winded. For example, to remove an element from the DOM using standard techniques, the following code is required:
@@ -87,6 +89,6 @@ The following example shows how a few other helper methods added by PHP.Gt can b
 
 ### Outputting elements from a data source
 
-
+We won't go into 
 
 [Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
