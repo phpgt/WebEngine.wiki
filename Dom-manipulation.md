@@ -54,7 +54,9 @@ public function go($api, $dom, $template, $tool) {
         $dom["p#noVars"]->remove();
     }
 
+    // Obtain a reference to the UL element, using its CSS selector.
     $ulElement = $dom["ul#qsList"];
+
     foreach($_GET as $key => $value) {
         // Create a new LI for every key in the querystring.
         $liElement = $dom->createElement("li");
@@ -68,5 +70,23 @@ public function go($api, $dom, $template, $tool) {
 
 }?>
 ```
+
+The above example uses standards-based DOM manipulation, apart from the `remove()` method, called on the paragraph element when the querystring is not empty. 
+
+The `remove()` method is a helper method, added by PHP.Gt. There are various helper methods put in place where the standard DOM techniques are a little long-winded. For example, to remove an element from the DOM using standard techniques, the following code is required:
+
+```
+// Standard DOM technique for removing an element:
+$domElement->parentElement->removeChild($domElement);
+
+// PHP.Gt helper method for achieving the same result:
+$domElement->remove();
+```
+
+The following example shows how a few other helper methods added by PHP.Gt can be used in real-world scenarios.
+
+### Outputting elements from a data source
+
+
 
 [Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
