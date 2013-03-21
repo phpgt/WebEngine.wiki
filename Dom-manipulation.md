@@ -3,13 +3,13 @@ PHP.Gt comes with a powerful DOM manipulation engine to allow you to modify the 
 The `$dom` object can queried using either CSS or XPath selectors. These queries will always return a `DomElCollection` object representing the list of matching `DomEl` objects. Properties and methods on the `DomEl` object (such as `appendChild()`, `insertBefore()`, `textContent` and `classList`) are mapped through to the containing `DomElCollection`. You can also query from a `DomElCollection` (and the selection will be applied to all `DomEl`s in it), using the same syntax.
 
 ### Accessing the DOM via CSS selectors
-  * Syntax:  `$dom->css("css selector string");`
-  * Shorthand: `$dom["css selector string"]; // Note the use of square brackets.`
+  * Syntax:  `$matchingElements = $dom->css("css selector string");`
+  * Shorthand: `$matchingElements = $dom["css selector string"]; // Note the use of square brackets.`
 
 The current state of the CSS selection mechanism is up to (CSS level 2.1)[http://www.w3.org/TR/CSS21/]
 
 ### Accessing the DOM via XPath
-  * Syntax: `$dom->xpath("xpathSelectorString");`
+  * Syntax: `$matchingElements = $dom->xpath("xpathSelectorString");`
 
 All valid XPath expressions are supported (they are passed-through to the [PHP DomXPath](http://www.php.net/manual/en/domxpath.query.php) method).
 
@@ -26,6 +26,45 @@ will return all `a` children of the fragment, rather than all `a`s in the whole 
 ## Manipulating the DOM
 As the DOM manipulation in PHP.Gt simply extends the existing functionality of PHP's built-in DOM, DOM manipulation is achieved using familiar techniques.
 
+### List-building example
+In the following example, all variables will be read from the querystring and placed into an unordered list. The result of visiting `http://example.com/Test.html?Name=Dave&FavouriteDrink=Cola` will be a bulleted list that looks like this:
 
+* Name: Dave
+* FavouriteDrink: Cola
+
+`Test.html`
+```html
+<!doctype html>
+<h1>List of variables in the querystring</h1>
+<ul id="qsList">
+</ul>
+
+<p id="noVars">There are no variables in the querystring. <a href="?TestKey=TestValue">Click here to add one</a>.
+```
+
+`Test.php`
+```php
+<?php class Test_PageCode extends PageCode {
+
+public function go($api, $dom, $template, $tool) {
+    if(!empty($_GET)) {
+        // The querystring is *not* empty - remove the empty message.
+        $dom["p#noVars"]->remove();
+    }
+
+    $ulElement = $dom["ul#qsList"];
+    foreach($_GET as $key => $value) {
+        // Create a new LI for every key in the querystring.
+        $liElement = $dom->createElement("li");
+        // Set the text content to our required format.
+        $liElement->textContent = "$key: $value";
+
+        // Add the LI to the end of the UL using W3C standard functions.
+        $ulElement->appendChild($liElement);
+    }
+}
+
+}?>
+```
 
 [Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
