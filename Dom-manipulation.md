@@ -143,11 +143,19 @@ public function go($api, $dom, $template, $tool) {
         return;
     }
 
+    // Obtain a reference to the UL element.
+    $ul_productList = $dom["ul#productList"];
+
     // Loop over the currently selected category's elements.
     foreach($this->_productCategoryData[$_GET["Category"]]["Products"] as $product) {
         $li_product = $dom->createElement("li");
         $li_product->textContent = $product;
+
+        $ul_productList->appendChild($li_product);
     }
+
+    // Just for fun, let's randomise the order of the list.
+    $ul_productList->shuffle();
 }
 
 }?>
