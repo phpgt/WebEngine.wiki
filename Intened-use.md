@@ -16,16 +16,6 @@ The concept behind PHP.Gt is to offer a set of development tools that promotes p
 
 The tools provided by PHP.Gt are intended to exploit your team's expertise to the maximum by **increasing development agility**. A separation of concerns throughout the codebase means that there is no overlap between the database, the code, the page, and the design.
 
-##Automatic set up and the PHP.Gt control panel
-
-> The automatic scripts and control panel mentioned in this section are not publicly available until version 1.0.0 is released on Github.
-
-While PHP.Gt can be manually set up on your workstations and servers, PHP.Gt comes with two extra services to help you get going with the most minimal of fuss.
-
-Firstly, there is an automated script package provided for most operating systems that offers automated installation and setup of development workstations, and also allows new projects and files to be created with a single command.
-
-Secondly, the PHP.Gt control panel is a web application that handles version control, server setup and hosting requirements - all automatically. When familiar with these tools, it is possible to create a new PHP.Gt project and deploy it to a live server in the matter of minutes.
-
-[Next page - Server requirements](server-requirements)
+[Next page - Feature list](feature-list)
 
 [Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
