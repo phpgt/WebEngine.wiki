@@ -5,7 +5,7 @@ PHP.Gt is intended to be portable, and should run on most server set-ups, but it
 * MySQL 5.5
 * Debian-based operating system
 
-The following list is what PHP.Gt aims to officially support:
+The following list is what PHP.Gt aims to officially support in release 1.0.0:
 
 * Lighttpd, Apache2 or Nginx webserver
 * PHP 5.4 or higher, as fastcgi module
