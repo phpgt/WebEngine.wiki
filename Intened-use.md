@@ -8,7 +8,7 @@ The tools provided by PHP.Gt are intended to exploit your team's expertise to th
 
 > The automatic scripts and control panel mentioned in this section are not publicly available until version 1.0.0 is released on Github.
 
-While PHP.Gt can be manually set up on your workstations and servers, PHP.Gt comes with two extra services to help you get going with the most minimal fuss.
+While PHP.Gt can be manually set up on your workstations and servers, PHP.Gt comes with two extra services to help you get going with the most minimal of fuss.
 
 Firstly, there is an automated script package provided for most operating systems that offers automated installation and setup of development workstations, and also allows new projects and files to be created with a single command.
 
