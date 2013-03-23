@@ -12,7 +12,7 @@ While PHP.Gt can be manually set up on your workstations and servers, PHP.Gt com
 
 Firstly, there is an automated script package provided for most operating systems that offers automated installation and setup of development workstations, and also allows new projects and files to be created with a single command.
 
-Secondly, the PHP.Gt control panel is a web application that handles all version control, server and hosting requirements - all automatically. When familiar with these tools, it is possible to create a new PHP.Gt project and deploy it to a live server in the matter of minutes.
+Secondly, the PHP.Gt control panel is a web application that handles version control, server setup and hosting requirements - all automatically. When familiar with these tools, it is possible to create a new PHP.Gt project and deploy it to a live server in the matter of minutes.
 
 [Next page - Server requirements](server-requirements)
 
