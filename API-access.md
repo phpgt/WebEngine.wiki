@@ -89,4 +89,17 @@ $firstProductName = $firstProduct["name"];
 $firstProductName = $productList["name"];
 ``` 
 
+## The API object
+The Api object, which is returned by `$api["TableCollectionName"]` extends the PHP.Gt object `Api`, but the implementation of this class is optional in applications.
+
+Most things basic applications need can be achieved by using a single simple SQL query for each action required on the database. When the result of calling these queries through the `$api` system fully achieves the need of the application, there is no need to implement the `Api` class. 
+
+Implementing an Api class is needed when:
+
+* What your application needs can't be achieved in single query files (or it becomes too complex).
+* When your application needs to access a non-SQL data source
+* When your application needs to serve TableCollection actions via HTTP webservices (for AJAX).
+
+/* Todo: Complete doc page */
+
 [Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
