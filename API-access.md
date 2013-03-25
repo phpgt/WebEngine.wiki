@@ -51,6 +51,42 @@ foreach($categoryList as $category) {
 }
 ```
 
-The SQL contained within `GetAllCategories.sql` /* give example .... */
+All SQL files in a Table Collection directory contain simple, pure queries. There can be one or more queries in each SQL file, calls to stored procedures, and named placeholders for injecting variables from your code.
+
+As an example, the `GetAllProductsInCategory.sql` file's contents is the following:
+
+```sql
+select
+  ID,
+  FK_Shop_Category,
+  name,
+  description,
+  price
+from
+  Shop_Product
+where
+  FK_Shop_Category = :ID    # Named placeholder "ID", injected by PHP.
+  
+```
+
+The result of calling this query with the PHP code `$productList = $api["Shop"]->getAllProductsInCategory(["ID" => $category["ID"]]);` will be a numeric-indexed array containing associative arrays with the keys "ID", "FK_Shop_Category", "name", "description", "price".
+
+`$productList` can then be iterated over - each element in the array represents a row of the executed query.
+
+There is also a shorthand way of accessing the _first_ element of the result set - this is by simply accessing the API result object as an associative array. This is helpful for when you only require the first result, or you know that there is only ever going to be one result returned.
+
+For example:
+
+```php
+$productList = $api["Shop"]->getAllProductsInCategory(["ID" => $category["ID"]]);
+
+// Assume $productList contains 5 products.
+
+$firstProduct = $productList[0];
+$firstProductName = $firstProduct["name"];
+
+// Shorthand for accessing the first element:
+$firstProductName = $productList["name"];
+``` 
 
 [Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
