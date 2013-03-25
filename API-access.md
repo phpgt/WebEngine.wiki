@@ -12,7 +12,7 @@ Within `PageCode` and `PageTool` classes, the `$api` object is available for you
 
 ##Table Collections
 
-A `Table Collection` is a name for one or more SQL tables that are heavily dependant on each other, or fit into a specific category. For example, a Table Collection `Shop` - used to provide e-commerce functionality to a website - may consist of the following tables: `Shop_Product`, `Shop_Category`, `Shop_Customer`, etc.
+A `Table Collection` is a name for one or more SQL tables that are heavily dependant on each other, or fit into a specific category. For example, a Table Collection called "Shop" - used to provide e-commerce functionality to a website - may consist of the following tables: `Shop_Product`, `Shop_Category`, `Shop_Customer`, etc.
 
 The most minimal requirement to start using the `$api` object to interact with your database is the following:
 
@@ -23,7 +23,7 @@ The most minimal requirement to start using the `$api` object to interact with y
 To continue with the shop example, a very basic example of the directory structure would be the following:
 
 ```
-ApplicationRoot
+AppRoot
  - Database
     - Shop
         _CreateTable-001-Shop_Category.sql
@@ -32,7 +32,7 @@ ApplicationRoot
         GetAllProductsInCategory.sql
 ```
 
-PHP.Gt uses underscore-prefixed files in a TableCollection to automatically deploy the database when it is used for the first time. Files starting with an underscore should be SQL files that follow a particular set of rules as described in the [automatic deployment](missing-link) chapter. They will be executed in alphabetical order, hence the necessity of using a numbering system within the file names.
+PHP.Gt uses underscore-prefixed files in a Table Collection to automatically deploy the database when it is used for the first time. Files starting with an underscore should be SQL files that follow a particular set of rules as described in the [automatic deployment](missing-link) chapter. They will be executed in alphabetical order, hence the necessity of using a numbering system within the file names.
 
 The two action queries, "GetAllCategories" and "GetAllProductsInCategory", are simply named queries that either perform an action or return a result set. In this case, their names clearly identify what it is they do.
 
@@ -50,5 +50,7 @@ foreach($categoryList as $category) {
     }
 }
 ```
+
+The SQL contained within `GetAllCategories.sql` /* give example .... */
 
 [Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
