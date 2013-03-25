@@ -100,6 +100,6 @@ Implementing an Api class is needed when:
 * When your application needs to access a non-SQL data source
 * When your application needs to serve TableCollection actions via HTTP webservices (for AJAX).
 
-/* Todo: Complete doc page */
+> Key point: The `$api` object available in PageCode and PageTool classes is used to access Table Collections via an associative array. Table Collections consist of named "actions" as SQL files that can have their functionality extended/manipulated/filtered by Api classes *or* Api classes can implement the action themselves, without the need of SQL.
 
 [Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
