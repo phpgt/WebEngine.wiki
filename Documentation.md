@@ -9,7 +9,7 @@
 * [Application architecture](application-architecture).
 * [Manipulating the DOM](dom-manipulation).
 * [Accessing the API system](api-access).
-* From request to response.
+* [From request to response](request-response).
 * Hello, World!
 * Hello, You!
 * A more advanced example.
