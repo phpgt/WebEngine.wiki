@@ -171,4 +171,6 @@ http://example.com/Shop.json?Method=GetAllProductsInCategory&ID=1
 
 The result will be a JSON object representing the DalResult, in the same structure as in PHP.Gt. XML can be used instead of JSON by specifying `.xml` as the file extension.
 
+[Next page - From request to response](request-response)
+
 [Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
