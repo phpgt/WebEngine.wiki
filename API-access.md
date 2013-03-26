@@ -87,7 +87,7 @@ $firstProductName = $firstProduct["name"];
 
 // Shorthand for accessing the first element:
 $firstProductName = $productList["name"];
-``` 
+```
 
 ## The API object
 The Api object, which is returned by `$api["TableCollectionName"]` extends the PHP.Gt object `Api`, but the implementation of this class is optional in your application.
