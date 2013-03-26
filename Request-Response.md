@@ -9,6 +9,7 @@ In this chapter, a whole page lifecycle will be described to help familiarise yo
 A typical page request-response can be broken down into 10 steps within PHP.Gt:
 
 ## 1. A request is made to a URL.
+This should go without saying: PHP.Gt will remain dormant on the server until a visitor to a page actually starts the request.
 
 ## 2. The webserver passes the request to PHP.Gt.
 
