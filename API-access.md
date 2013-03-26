@@ -90,16 +90,85 @@ $firstProductName = $productList["name"];
 ``` 
 
 ## The API object
-The Api object, which is returned by `$api["TableCollectionName"]` extends the PHP.Gt object `Api`, but the implementation of this class is optional in applications.
+The Api object, which is returned by `$api["TableCollectionName"]` extends the PHP.Gt object `Api`, but the implementation of this class is optional in your application.
 
-Most things basic applications need can be achieved by using a single simple SQL query for each action required on the database. When the result of calling these queries through the `$api` system fully achieves the need of the application, there is no need to implement the `Api` class. 
+Most things basic applications need can be achieved by using a single simple SQL query for each action required on the database. When the result of calling these queries through the `$api` system fully achieves the need of the application, there is no need to implement the `Api` class yourself. 
 
-Implementing an Api class is needed when:
+Implementing an Api class yourself is needed when ...
 
-* What your application needs can't be achieved in single query files (or it becomes too complex).
-* When your application needs to access a non-SQL data source
-* When your application needs to serve TableCollection actions via HTTP webservices (for AJAX).
+* ... your application needs can't be achieved in single query files (or it becomes too complex).
+* ... your application needs to access a non-SQL data source.
+* ... your application needs to serve TableCollection actions via HTTP webservices (for AJAX).
 
 > Key point: The `$api` object available in PageCode and PageTool classes is used to access Table Collections via an associative array. Table Collections consist of named "actions" as SQL files that can have their functionality extended/manipulated/filtered by Api classes *or* Api classes can implement the action themselves, without the need of SQL.
+
+Api class implementations are stored within the Api directory within your application's directory structure. Each Api class exists in its own file, which is named `TableCollectionName.api.php`. The name of the class has to follow the convention `TableCollectionName_Api`, and must extend the Api class.
+
+Methods on the Api class are directly accessible through the `$api` object within PageCode and PageTool `go` methods. All methods take the same parameters: `$params` - an array of parameters (passed in the `$api` call), `$dal` - the actual `Dal` object used to connect to the current database, `$dalEl` - the current `DalEl` object, if it exists in the Database directory, that represents the current Table Collection.
+
+For example, continuing with the Shop example above, `Shop.api.php` can add a method called "getCsvOfProducts", without having an "GetCsvOfProducts.sql" file.
+
+```php
+<?php class Shop_Api extends Api {
+
+/**
+ * Returns a CSV string representing all products in all categories.
+ */
+public function getCsvOfProducts($params, $dal, $dalEl) {
+    // Create the header line of the CSV:
+    $csv = "CategoryID,CategoryName,ProductID,ProductName,ProductPrice";
+
+    // $dalEl represents the "Shop" Table Collection, queries can be called on it.
+    $categoryList = $dalEl->getAllCategories();
+    foreach($categoryList as $category) {
+        $productList = $dalEl->getAllProductsInCategory(["ID" => $category["ID"]);
+        foreach($productList as $product) {
+            $result .= "\n" 
+                . $category["ID"] . ","
+                . $category["name"] . ","
+                . $product["ID"] . ","
+                . $product["name"] . ","
+                . $product["price"];
+        }
+    }
+    return $csv;
+}
+
+}?>
+```
+
+The above method is a simple example showing how more advanced data manipulation can be achieved, extending the SQL action files' functionality with the power and readability of PHP.
+
+Note that using existing SQL action files is not a requirement of Api methods; a method can be used on the Api object that reads from another data source (an HTTP connection, file on disc, sensor reading, etc.), providing non-SQL Api usage. This can be useful when requiring access to another database, or external API.
+
+## Webservice access to API calls
+
+The Api class can be used to tell PHP.Gt which action methods to allow public HTTP access. This is done by listing the names of the SQL action query files and/or the Api object's method names in an array on the class:
+
+```php
+<?php class Shop_Api extends Api {
+
+public $externalMethods = array("GetAllCategories", "GetAllProductsInCategory");
+
+/*
+   ... rest of class definition ...
+*/
+}?>
+```
+
+The $externalMethods array acts as a white list of actions that can be accessed using HTTP. With the two actions listed in the example above, it is now possible to access the Table Collection's actions via HTTP, allowing external web access or AJAX functionality.
+
+The following URL convention is used to access the Api over HTTP:
+
+`http://example.com/TableCollectionName.json?Method=MethodName&Param1Key=Param1Value&ParamNKey=ParamNValue`
+
+So for our shop example, we can provide a list of all categories and list all products in a categories like this:
+
+```
+http://example.com/Shop.json?Method=GetAllCategories
+http://example.com/Shop.json?Method=GetAllProductsInCategory&ID=1
+```
+
+The result will be a JSON object representing the DalResult, in the same structure as in PHP.Gt. XML can be used instead of JSON by specifying `.xml` as the file extension.
 
 [Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
