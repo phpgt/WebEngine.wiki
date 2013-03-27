@@ -108,8 +108,6 @@ else $HTTP["host"] =~ "^(www\.)?myblog\.wordpress\.dev$" {
 
 ***
 
-In the next section the installation process is described, showing you the manual and automatic methods of getting started with writing PHP.Gt applications.
-
 [Next page - Installation](installation)
 
 [Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
