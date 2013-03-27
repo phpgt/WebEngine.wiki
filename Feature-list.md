@@ -1,3 +1,5 @@
+> TODO: Complete this page.
+
 This page is intended to help research into PHP.Gt easier, or help comparisons with other similar software. The list below starts by conforming to the standard comparison table on [Wikipedia](http://en.wikipedia.org/wiki/Comparison_of_web_application_frameworks#PHP_2) and continues on to list all other notable features.
 
 PHP.Gt started development in February 2011, and was first published as an open source project on Github at the end of 2011.
@@ -14,3 +16,11 @@ PHP.Gt started development in February 2011, and was first published as an open 
 * Cachine framework
 * Form validation framework
 * Scaffolding
+
+***
+
+In the next section the setup of a webserver is detailed, allowing you to manually set up a development workstation on PHP.Gt.
+
+[Next page - Server requirements](server-requirements)
+
+[Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
