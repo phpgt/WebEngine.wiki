@@ -71,7 +71,7 @@ public function go($api, $dom, $template, $tool) {
 }?>
 ```
 
-> As a rule of thumb, HTML elements should never be created or emitted from PHP code (apart from simple examples such as the above). It is best practice for the elements to always be extracted from the DOM and manipulated. To make this easier, PHP.Gt introduces [template elements](missing-link) to help build dynamic content such as lists.
+> As a rule of thumb, HTML elements should never be created or emitted from PHP code (apart from simple examples such as the above). It is best practice for the elements to always be extracted from the DOM and manipulated. To make this easier, PHP.Gt introduces [template elements](templates) to help build dynamic content such as lists.
 
 The above example uses standards-based DOM manipulation, apart from the `remove()` method, called on the paragraph element when the querystring is not empty. 
 
@@ -162,6 +162,12 @@ public function go($api, $dom, $template, $tool) {
 ```
 
 For a more detailed breakdown of PHP.Gt's DOM capabilities, check out the [Advanced DOM usage](missing-link) page.
+
+***
+
+When building dynamic pages i.e. pages with content directly linked to an external source of data, it is easy to create new elements within the DOM and output them to the page, however this method is very limited and tightly couples PHP with HTML, which should be avoided.
+
+In the next section you will learn about templated elements and how they are used to help create dynamic pages, even with highly complicated markup.
 
 [Next page - Page templates](templates)
 
