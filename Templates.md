@@ -29,13 +29,45 @@ Within `go()` methods in PHP.Gt, all templated elements are accessible via the `
 
 `$element` is now a **cloned** reference to an HTML element containing the nodes specified in the markup. Its children can be queried with CSS selectors or DOM methods, and the children can be used to build up the page. The cloned `<template>` element behaves like an ordinary element, apart from the node itself is removed from the DOM when the page renders, leaving behind only its children elements in place.
 
-` /** TODO: Complete this page. **/ `
-
 ## Using the `data-template` attribute
 
-## Accessing template elements from JavaScript
+Another method of extracting elements out of the original DOM for cloning is by adding the `data-template` attribute to the existing element. Any element with an attribute of `data-template` is removed from the DOM and placed into the `$template` array, its key being whatever the value of the attribute is.
 
-`/** TODO **/`
+For example, in the following HTML, no `<option>` elements will render by default:
+
+```html
+<h1>Please make a choice</h1>
+<select id="myChoice">
+    <option data-template="ChoiceOption">
+        Choice X
+    </option>
+</select>
+```
+
+The `<select>` element can be populated with a few choices using the following method:
+
+```php
+<?php class Example_PageCode extends PageCode {
+
+public function go($api, $dom, $template, $tool) {
+    $list = array(
+        1 => "One",
+        2 => "Two",
+        3 => "Three",
+    );
+    $select = $dom["#myChoice"];
+    foreach($list as $key => $value) {
+        $option = $template["ChoiceOption"];
+        $option->setAttribute("value", $key);
+        $option->textContent = $value;
+        $select->appendChild($option);
+    }
+}
+
+}?>
+```
+
+## Accessing template elements from JavaScript
 
 ***
 
