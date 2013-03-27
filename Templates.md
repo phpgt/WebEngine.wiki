@@ -69,6 +69,20 @@ public function go($api, $dom, $template, $tool) {
 
 ## Accessing template elements from JavaScript
 
+Seeing as the `<template>` element is a valid HTML5 element, and some popular web browsers are implementing functionality, they have to be somehow handed to the client side for adding functionality via JavaScript.
+
+Just before the output buffer is flushed, the entire contents of the `$template` array is output to an invisible `<div>` with the ID of `PhpGt_Template_Elements`. The DIV is placed just before the closing `</body>` tag.
+
+PHP.Gt comes bundled with a set of client-side tools for enhancing JavaScript usage without the need of third-party tools, specifically `Gt.js`. When using Gt.js, the "PhpGt_Template_Elements" DIV is consumed automatically into an internal JavaScript object, allowing Gt.js to serve the template elements in a similar style to the PHP.Gt `$template` object. [Read more about Gt.js here](missing-link).
+
+## Considerations
+
+It is important to note that when multiple templated elements are nested within eachother, children templated elements are not contained within the cloned node returned from the `$template` object. **Each templated element must be added back into the DOM individually**.
+
+It is possible to mix `<template>` elements with the use of `data-template` attributes. Put simply: don't do that. While possible, it doesn't make any sense. The choice of which type of templated element to use is yours, the only rule is to **be consistent**.
+
+As all templated elements are stored in an associative array, there can only ever be one element with a particular name. Whether using the `data-template` attribute or the `id` of a `<template>` element to name your templated element, the rule of thumb here is to treat the naming of templated elements exactly like you would when using `id` attributes on any other element. **An ID attribute should be unique across the whole DOM**, including on any elements that are created after the DOM is parsed or included in from an external file. Using elements with the same ID attribute - or data-template attribute in this case - may not cause a parse error, but is invalid HTML usage.
+
 ***
 
 Now that you know how to use templates, you can learn how to connect your website or application to a data source through the `$api` object. A combination of `$api` and `$template` usage makes fast application prototyping possible within PHP.Gt.
