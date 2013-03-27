@@ -29,6 +29,8 @@ Within `go()` methods in PHP.Gt, all templated elements are accessible via the `
 
 `$element` is now a **cloned** reference to an HTML element containing the nodes specified in the markup. Its children can be queried with CSS selectors or DOM methods, and the children can be used to build up the page.
 
+` /** TODO: Complete this page. **/ `
+
 ## Using the `data-template` attribute
 
 [Next page - API access](api-access)
