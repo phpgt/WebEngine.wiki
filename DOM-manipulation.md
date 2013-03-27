@@ -163,6 +163,6 @@ public function go($api, $dom, $template, $tool) {
 
 For a more detailed breakdown of PHP.Gt's DOM capabilities, check out the [Advanced DOM usage](missing-link) page.
 
-[Next page - Accessing the API system](api-access)
+[Next page - Page templates](templates)
 
 [Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
