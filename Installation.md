@@ -19,8 +19,6 @@ There two scripts that you can use straight away:
 
 ***
 
-In the next section the version numbering and upgrade process of PHP.Gt is described.
-
 [Next page - Upgrading to a new version](upgrading)
 
 [Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
