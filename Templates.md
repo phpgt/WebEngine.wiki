@@ -14,7 +14,7 @@ To avoid these pitfalls, the use of template elements is recommended.
 
 > **NOTE: The `<template>` element feature is part of the upcoming HTML5 specification, and is still in development. Until the specification is standardised, use the `data-template` feature below.**
 
-The HTML `<template>` element represents a template in your markup. It contains "template contents"; essentially **inert chunks of cloneable DOM**. Think of templates as pieces of scaffolding that you can use (and reuse) throughout the lifetime of your app.
+The HTML `<template>` element, [as defined here by W3C](https://dvcs.w3.org/hg/webcomponents/raw-file/tip/spec/templates/index.html), represents a template in your markup. It contains "template contents"; essentially **inert chunks of cloneable DOM**. Think of templates as pieces of scaffolding that you can use (and reuse) throughout the lifetime of your app.
 
 To create a templated content, declare some markup and wrap it in the `<template>` element:
 
@@ -27,11 +27,19 @@ To create a templated content, declare some markup and wrap it in the `<template
 
 Within `go()` methods in PHP.Gt, all templated elements are accessible via the `$template` associative array. To obtain a clone of the templated element above, you should use the `id` of the template as the array key: `$element = $template["mytemplate"];`
 
-`$element` is now a **cloned** reference to an HTML element containing the nodes specified in the markup. Its children can be queried with CSS selectors or DOM methods, and the children can be used to build up the page.
+`$element` is now a **cloned** reference to an HTML element containing the nodes specified in the markup. Its children can be queried with CSS selectors or DOM methods, and the children can be used to build up the page. The cloned `<template>` element behaves like an ordinary element, apart from the node itself is removed from the DOM when the page renders, leaving behind only its children elements in place.
 
 ` /** TODO: Complete this page. **/ `
 
 ## Using the `data-template` attribute
+
+## Accessing template elements from JavaScript
+
+`/** TODO **/`
+
+***
+
+Now that you know how to use templates, you can learn how to connect your website or application to a data source through the `$api` object. A combination of `$api` and `$template` usage makes fast application prototyping possible within PHP.Gt.
 
 [Next page - API access](api-access)
 
