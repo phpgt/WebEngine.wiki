@@ -6,7 +6,6 @@
 * [Upgrading to a new version](upgrading)
 
 ## Core concepts
-* [Creation of projects and files](projects-and-files)
 * [Application architecture](application-architecture)
 * [Manipulating the DOM](dom-manipulation)
 * [Page templates](templates)
