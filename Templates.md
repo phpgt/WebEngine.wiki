@@ -10,6 +10,22 @@ When building up a dynamic page, such as outputting list items for records in a 
 To avoid these pitfalls, the use of template elements is recommended.
 ***
 
+## Using the `<template>` element
+The HTML `<template>` element represents a template in your markup. It contains "template contents"; essentially **inert chunks of cloneable DOM**. Think of templates as pieces of scaffolding that you can use (and reuse) throughout the lifetime of your app.
+
+To create a templated content, declare some markup and wrap it in the `<template>` element:
+
+```html
+<template id="mytemplate">
+  <img src="" alt="great image">
+  <div class="comment"></div>
+</template>
+```
+
+Within `go()` methods in PHP.Gt, all templated elements are accessible via the `$template` associative array. To obtain a clone of the templated element above, you should use the `id` of the template as the array key: `$element = $template["mytemplate"];`
+
+## Using the `data-template` attribute
+
 [Next page - API access](api-access)
 
 [Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
