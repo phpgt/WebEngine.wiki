@@ -18,8 +18,6 @@ The tools provided by PHP.Gt are intended to exploit your team's expertise to th
 
 ***
 
-In the next chapter an overview of PHP.Gt's main features are listed, for comparison with existing PHP frameworks.
-
 [Next page - Feature list](feature-list)
 
 [Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
