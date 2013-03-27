@@ -49,6 +49,6 @@ After all objects have completed their method calls, the `Dom` (which may have c
 
 At this point, PHP.Gt completes its page lifecycle and awaits the next request from the webserver.
 
-[Next page - Tutorials](tutorials)
+[Next page - Example Application](example-application)
 
 [Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
