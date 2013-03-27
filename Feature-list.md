@@ -19,8 +19,6 @@ PHP.Gt started development in February 2011, and was first published as an open 
 
 ***
 
-In the next section the setup of a webserver is detailed, allowing you to manually set up a development workstation on PHP.Gt.
-
 [Next page - Server requirements](server-requirements)
 
 [Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
