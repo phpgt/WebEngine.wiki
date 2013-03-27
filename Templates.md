@@ -1,7 +1,13 @@
+> **template** (n) - A document or file having a preset format, used as a starting point for a particular application so that the format does not have to be recreated each time it is used.
+
 One of the core concepts within PHP.Gt is a strict separation of concerns throughout the code to avoid [tight coupling](http://stackoverflow.com/questions/2832017/what-is-the-difference-between-loose-coupling-and-tight-coupling).
 
-When building up a dynamic page, such as outputting list items for records in a database table, it is tempting to emit HTML from your PHP code but **this should be avoided at all costs**. 
+When building up a dynamic page, such as outputting list items for records in a database table, it is tempting to emit HTML from your PHP code but **this should be avoided at all costs**. Outputting strings of HTML from PHP - or even creating DOM elements and inserting them into the page - is bad practice for two reasons:
 
+1. If the HTML markup needs changing, it has to be done from within the PHP code where it is outputted, adding a level of ambiguity to the code.
+2. When complex structures need outputting, the code becomes difficult to read and developers are prone to mistakes. Forgetting to close an HTML tag in PHP can lead to broken design, and finding the error becomes highly confusing, as the problem won't be within the HTML.
+
+To avoid these pitfalls, the use of template elements is recommended.
 ***
 
 [Next page - API access](api-access)
