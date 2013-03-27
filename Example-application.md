@@ -7,4 +7,9 @@ Before diving into any code, the design of the application will be sketched up o
 
 // Insert image here.
 
-The application 
+The reason this step is included in the example is to show how the areas of screen sketched out can relate directly to HTML elements.
+
+To start creating a digital design prototype, the sketches above need to be broken down into their containing blocks. Once this is done, the design can be mocked up in HTML and CSS. Some people like to add a step of drawing the website out in Photoshop or similar software. While this may help some, it seems like an extra step that isn't needed.
+
+> ([From g105b.com](missing-link)) _When designing anything, it is important to understand the medium of which you are designing for. Sculptors can make prototypes in clay, architects can make prototypes out of wood. Web designers can make prototypes out of HTML and CSS - there's nothing to say that expensive photograph manipulation software is required anywhere along the pipeline._
+
