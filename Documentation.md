@@ -1,14 +1,15 @@
-## Introduction
-* [Intended use of PHP.Gt.](intened-use)
+## Introduction.
+* [Intended use of PHP.Gt.](intened-use).
+* [Feature list](feature-list).
 * [Server requirements](server-requirements).
 * [Installation](installation).
 * [Upgrading to a new version](upgrading).
 
-## Getting started
+## Getting started.
 * [Creation of projects and files](projects-and-files).
 * [Application architecture](application-architecture).
 * [Manipulating the DOM](dom-manipulation).
-* [Page templates](templates)
+* [Page templates](templates).
 * [Accessing the API system](api-access).
 * [From request to response](request-response).
 * [Example application](example-application).
@@ -19,7 +20,7 @@
 * Common PageCode.
 * [Dynamic HTML (common across multiple pages and directories)](dynamic-html).
 
-## Pages within an application
+## Pages within an application.
 * The concept of pages.
 * PageView: HTML files.
 * Templating HTML elements.
@@ -28,7 +29,7 @@
 * Accessing data APIs.
 * PageTool: Shared PHP across your application(s).
 
-## DOM manipulation
+## DOM manipulation.
 * Dom and DomEl objects.
 * CSS selectors.
 * DomElCollection object.
@@ -37,26 +38,26 @@
 * Manipulating elements.
 * Advanced usage.
 
-## Database driven applications
+## Database driven applications.
 * Table Collections.
 * Automatic deployment.
 * Core tables.
 * [Creating custom tables](db-custom-tables).
 * Basic interaction (CRUD).
 
-## Enhancing APIs
+## Enhancing APIs.
 * Manipulating data from other sources.
 * Advanced database manipulation.
 * Exposing data as a webservice.
 
-## Client-side development
+## Client-side development.
 * Automatic compilation.
 * [Gt.js JavaScript library](gtjs).
 * Gt.css user interface library.
 * Using external libraries.
 * Modular client side files.
 
-## Core PageTool reference
+## Core PageTool reference.
 * Analytics.
 * Blog.
 * Content.
@@ -65,7 +66,7 @@
 * PayPal.
 * [User](pagetool-user).
 
-## Further reading
+## Further reading.
 * [[Coding guidelines]].
 * Writing secure applications.
 * Working on a project as a team.
