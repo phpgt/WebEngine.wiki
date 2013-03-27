@@ -48,3 +48,7 @@ Parameters passed to the `go` method are the `ApiWrapper`, `Dom`, `TemplateWrapp
 After all objects have completed their method calls, the `Dom` (which may have changed significantly since its first creation) can be flushed, which causes the response to be sent back to the web browser by the webserver.
 
 At this point, PHP.Gt completes its page lifecycle and awaits the next request from the webserver.
+
+[Next page - Tutorials](tutorials)
+
+[Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
