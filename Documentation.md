@@ -8,6 +8,7 @@
 * [Creation of projects and files](projects-and-files).
 * [Application architecture](application-architecture).
 * [Manipulating the DOM](dom-manipulation).
+* [Page templates](templates)
 * [Accessing the API system](api-access).
 * [From request to response](request-response).
 * [Example application](example-application).
