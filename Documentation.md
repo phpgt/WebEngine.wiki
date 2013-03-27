@@ -10,9 +10,7 @@
 * [Manipulating the DOM](dom-manipulation).
 * [Accessing the API system](api-access).
 * [From request to response](request-response).
-* Hello, World!
-* Hello, You!
-* A more advanced example.
+* [Example application](example-application).
 
 ## Structure of files, directories and URLs.
 * URL structure.
