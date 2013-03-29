@@ -58,3 +58,5 @@ In the PageView subdirectory of the newly created AddressBook directory, an Inde
 </body>
 </html>
 ```
+
+![Address Book stage 1](http://i.imgur.com/NHGpw2D.png)
