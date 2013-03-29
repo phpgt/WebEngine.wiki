@@ -29,7 +29,7 @@ To start creating a digital design prototype, the sketches above need to be brok
 ## Step 2: Prototype HTML
 Now the basic layout has been designed, the detail can be added as a rough HTML prototype. There are clearly three divisions to the design: a top bar, a left panel and a right panel - we will add these to the HTML first.
 
-The top bar will be a `<header>` element, the left panel will be a `<ul>` element, and the right panel will be a `<div>`.
+The top bar will be a `<header>` element, the left panel will be a `<ul>` element, and the right panel will be a `<form>` because it will be used to edit the contact.
 
 In the PageView subdirectory of the newly created AddressBook directory, an Index.html page will be created. Index.html will be the page that is requested from http://addressbook.example.php.gt.dev
 
@@ -52,8 +52,8 @@ In the PageView subdirectory of the newly created AddressBook directory, an Inde
 <ul id="list">
 </ul>
 
-<div id="main">
-</div>
+<form id="contact">
+</form>
 
 </body>
 </html>
@@ -94,10 +94,23 @@ ul#list {
 	min-height: 256px;
 }
 
-div#main {
+form#contact {
 	min-height: 256px;
 	border-bottom: 2px solid #aaa;
 }
 ```
 
 ![Address Book stage 2](http://i.imgur.com/VvG5Fgh.png)
+
+The result is already coming on strongly. The next step is to add some template elements into the page.
+
+## Step 3: Adding template elements
+Usually when creating an application from the design stage, it is useful to visualise the layout of elements and design their placement on the page _before_ any real data is used.
+
+The only template element that will be used in this example is the list item within the `<ul>`. Adding the `data-template` attribute to the element will mean it will not be rendered, so to be able to see the designed element before it is templated, the attribute will be renamed to `data-template-no` until we are ready to use real data.
+
+The HTML body is now updated to this:
+
+```html
+
+```
