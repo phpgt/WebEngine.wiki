@@ -76,7 +76,7 @@ body {
 }
 body > header {
 	background: #ccc;
-	overflow: hidden;
+	overflow: hidden;	/* Use hidden overflow to contain floated elements. */
 }
 body > header h1 {
 	float: left;
