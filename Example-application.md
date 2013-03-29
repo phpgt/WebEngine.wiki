@@ -288,7 +288,7 @@ where
 limit 1;
 ```
 
-```sql 
+```mysql 
 # Delete.sql
 delete from Contact
 where
