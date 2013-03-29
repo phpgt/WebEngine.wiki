@@ -2,14 +2,53 @@ This chapter shows a practical use of what has been taught so far, by logging th
 
 The application built here is a database-driven address book. You can use the application online at http://addressbook.example.php.gt
 
-## Step 0: designing the application
+## Step 0: creating a new application
+Using the phpgt command, it is possible to create a new empty application from the terminal with the following command:
+
+```
+phpgt create AddressBook http://addressbook.example.php.gt.dev
+```
+
+The command creates the AddressBook directory within your webroot, and creates a webserver virtual host on the supplied domain. Because the address book application will be hosted at http://addressbook.example.php.gt, a simple convention to use on the development workstation is to add ".dev" to the end of the URI. There is no rule to what you should use as your development URI.
+
+Now we have the basic directory structure, we can initialise the directory as a git repository and maintain the code in version control.
+
+## Step 1: designing the application
 Before diving into any code, the design of the application will be sketched up on paper. Paper is a very capable tool for creating application wireframes, because it comes with no learning curve and doesn't add complexity as many software tools do. PHP.Gt is about getting back to basics, and while this may seem like an insignificant step, it shows how simple techniques used well can produce great results in little time.
 
 // Insert image here.
 
 The reason this step is included in the example is to show how the areas of screen sketched out can relate directly to HTML elements.
 
-To start creating a digital design prototype, the sketches above need to be broken down into their containing blocks. Once this is done, the design can be mocked up in HTML and CSS. Some people like to add a step of drawing the website out in Photoshop or similar software. While this may help some, it seems like an extra step that isn't needed.
+To start creating a digital design prototype, the sketches above need to be broken down into their containing blocks. Once this is done, the design can be mocked up in HTML and CSS. Some people like to add an extra step of drawing the website out in Photoshop-or-similar software. While this may help some, it seems like an extra step that isn't needed.
 
 > ([From g105b.com](missing-link)) _When designing anything, it is important to understand the medium of which you are designing for. Sculptors can make prototypes in clay, architects can make prototypes out of wood. Web designers can make prototypes out of HTML and CSS - there's nothing to say that expensive photograph manipulation software is required anywhere along the pipeline._
 
+/* Simplistic version of Android contacts app: http://www.dummies.com/how-to/content/overview-of-the-contacts-app-on-the-samsung-galaxy.html */
+
+## Step 2: Prototype design in HTML and CSS
+Now the basic layout has been designed, the detail can be added as a rough HTML prototype. There are clearly three divisions to the design: a top bar, a left panel and a right panel.
+
+The top bar simply has the app title and an add button, so we will make this part first.
+
+In the PageView subdirectory of the newly created AddressBook directory, an Index.html page will be created. Index.html will be the page that is requested from http://addressbook.example.php.gt.dev
+
+```html
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Address Book : PHP.Gt example</title>
+</head>
+<body>
+
+<header>
+    <h1>Address Book</h1>
+    <form method="post">
+        <button name="Add">Add</button>
+    </form>
+</header>
+
+</body>
+</html>
+```
