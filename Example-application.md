@@ -192,3 +192,23 @@ form#contact button {
 	float: right;
 }
 ```
+
+![Address Book stage 3](http://i.imgur.com/UNqz5dz.png)
+
+## Step 4: creating the database
+The database for this application will be incredibly simple. There is only going to be one table, so no database design will be required.
+
+Even though only one table will be used, a Table Collection directory should still be created. This will be a directory called "Contact" within the "Database" directory. To create the table, the following SQL will be added to `_CreateTable-001-Contact.sql`:
+
+```sql
+CREATE TABLE IF NOT EXISTS `Contact` (
+  `ID` INT NOT NULL AUTO_INCREMENT ,
+  `firstName` VARCHAR(32) NOT NULL ,
+  `lastName` VARCHAR(32) NOT NULL ,
+  `phone` VARCHAR(32) NULL ,
+  `email` VARCHAR(128) NULL ,
+  `twitter` VARCHAR(32) NULL ,
+  `address` VARCHAR(256) NULL ,
+  PRIMARY KEY (`ID`) )
+ENGINE = InnoDB;
+```
