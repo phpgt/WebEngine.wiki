@@ -109,8 +109,40 @@ Usually when creating an application from the design stage, it is useful to visu
 
 The only template element that will be used in this example is the list item within the `<ul>`. Adding the `data-template` attribute to the element will mean it will not be rendered, so to be able to see the designed element before it is templated, the attribute will be renamed to `data-template-no` until we are ready to use real data.
 
-The HTML body is now updated to this:
+The HTML body below the header is now updated to this:
 
 ```html
+<ul id="list">
+	<li data-template-no="Contact">
+		<span class="firstName">Firstname</span>
+		<span class="lastName">Lastname</span>
+	</li>
+</ul>
 
+<form id="contact" method="post">
+	<div>
+		<input name="firstName" placeholder="First" required />
+		<input name="lastName" placeholder="Last" required />
+	</div>
+
+	<div>
+		<label for="num_phone">Phone</label>
+		<input type="tel" name="phone" id="num_phone" />
+	</div>
+	<div>
+		<label for="eml_email">Email</label>
+		<input type="email" name="email" id="eml_email" />
+	</div>
+	<div>
+		<label for="txt_twitter">Twitter</label>
+		<input name="twitter" id="txt_twitter" />
+	</div>
+	<div>
+		<label for="ta_address">Address</label>
+		<textarea id="ta_address" name="address"></textarea>
+	</div>
+
+	<button name="Action" value="Save">Save</button>
+	<button name="Action" value="Del">Delete</button>
+</form>
 ```
