@@ -27,9 +27,9 @@ To start creating a digital design prototype, the sketches above need to be brok
 /* Simplistic version of Android contacts app: http://www.dummies.com/how-to/content/overview-of-the-contacts-app-on-the-samsung-galaxy.html */
 
 ## Step 2: Prototype design in HTML and CSS
-Now the basic layout has been designed, the detail can be added as a rough HTML prototype. There are clearly three divisions to the design: a top bar, a left panel and a right panel.
+Now the basic layout has been designed, the detail can be added as a rough HTML prototype. There are clearly three divisions to the design: a top bar, a left panel and a right panel - we will add these to the HTML first.
 
-The top bar simply has the app title and an add button, so we will make this part first.
+The top bar will be a `<header>` element, the left panel will be a `<ul>` element, and the right panel will be a `<div>`.
 
 In the PageView subdirectory of the newly created AddressBook directory, an Index.html page will be created. Index.html will be the page that is requested from http://addressbook.example.php.gt.dev
 
@@ -48,6 +48,12 @@ In the PageView subdirectory of the newly created AddressBook directory, an Inde
         <button name="Add">Add</button>
     </form>
 </header>
+
+<ul id="list">
+</ul>
+
+<div id="main">
+</div>
 
 </body>
 </html>
