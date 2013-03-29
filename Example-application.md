@@ -212,3 +212,86 @@ CREATE TABLE IF NOT EXISTS `Contact` (
   PRIMARY KEY (`ID`) )
 ENGINE = InnoDB;
 ```
+
+There are only ever 5 actions on the database that can be triggered from the application:
+
+1. Create a contact.
+2. Retrieve all contact names.
+3. Retrieve a contact's fields by ID.
+4. Update a contact's fields.
+5. Delete a contact.
+
+Each of these five actions will have its own aptly named SQL file in the same `Contact` directory. The SQL files will be called `Create.sql`, `GetAll.sql`, `GetById.sql`, `Update.sql` and `Delete.sql` respectively.
+
+The contents of these SQL actions are as follows:
+
+```sql
+# Create.sql
+insert into Contact (
+	firstName,
+	lastName,
+	phone,
+	email,
+	twitter,
+	address
+) values (
+	:firstName,
+	:lastName,
+	:phone,
+	:email,
+	:twitter,
+	:address
+))
+```
+
+```sql
+# GetAll.sql
+select
+	ID,
+	firstName,
+	lastName
+from
+	Contact
+order by
+	firstName,
+	lastName;
+```
+
+```sql
+# GetByID.sql
+select 
+	firstName,
+	lastName,
+	phone,
+	email,
+	twitter,
+	address
+from 
+	Contact
+where
+	ID = :ID
+limit 1;
+```
+
+```sql
+# Update.sql
+update Contact
+set
+	firstName = :firstName,
+	lastName = :lastName,
+	phone = :phone,
+	email = :email,
+	twitter = :twitter,
+	address = :address
+where
+	ID = :ID
+limit 1;
+```
+
+```sql 
+# Delete.sql
+delete from Contact
+where
+	ID = :ID
+limit 1;
+```
