@@ -26,7 +26,7 @@ To start creating a digital design prototype, the sketches above need to be brok
 
 /* Simplistic version of Android contacts app: http://www.dummies.com/how-to/content/overview-of-the-contacts-app-on-the-samsung-galaxy.html */
 
-## Step 2: Prototype design in HTML and CSS
+## Step 2: Prototype HTML
 Now the basic layout has been designed, the detail can be added as a rough HTML prototype. There are clearly three divisions to the design: a top bar, a left panel and a right panel - we will add these to the HTML first.
 
 The top bar will be a `<header>` element, the left panel will be a `<ul>` element, and the right panel will be a `<div>`.
@@ -60,3 +60,44 @@ In the PageView subdirectory of the newly created AddressBook directory, an Inde
 ```
 
 ![Address Book stage 1](http://i.imgur.com/AIlpARg.png)
+
+The output of this first HTML document is very simple. The containing blocks (`header`, `ul` and `div` elements) have a transparent background, so can't be seen. The only elements that are visible are the `h1` header text and `button`. Let's make a change to that by adding some style.
+
+## Step 2: Prototype CSS
+We're going to use plain CSS to keep things simple (in real applications, SCSS would always be used because it is so much more powerful).
+
+Just before the closing `</head>` tag, the link to the stylesheet will be added: `<link rel="stylesheet" href="/Main.css" />`.
+
+Now the css file itself will be created within the `Style` directory, and named `Main.css`.
+
+```css
+body {
+	font-family: sans-serif;
+}
+body > header {
+	background: #ccc;
+	overflow: hidden;
+}
+body > header h1 {
+	float: left;
+}
+body > header form {
+	float: right;
+	padding: 32px;
+}
+
+ul#list {
+	float: left;
+	background: #eee;
+	margin: 0;
+	width: 128px;
+	min-height: 256px;
+}
+
+div#main {
+	min-height: 256px;
+	border-bottom: 2px solid #aaa;
+}
+```
+
+![Address Book stage 2](http://i.imgur.com/VvG5Fgh.png)
