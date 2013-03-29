@@ -146,3 +146,49 @@ The HTML body below the header is now updated to this:
 	<button name="Action" value="Del">Delete</button>
 </form>
 ```
+
+To layout the elements in a better style, the following CSS was used:
+
+```css
+ul#list li {
+	list-style-type: none;
+	border-bottom: 1px solid #aaa;
+}
+ul#list li a {
+	display: block;
+	padding: 8px;
+	text-decoration: none;
+	color: #000;
+}
+ul#list li a:hover {
+	text-decoration: underline;
+}
+
+form#contact div {
+	margin: 8px 16px;
+}
+form#contact div#nameFields input {
+	font-size: 18px;
+	width: 160px;
+}
+form#contact input,
+form#contact textarea {
+	width: 180px;
+	margin: 0;
+	padding: 8px;
+	border: 1px solid #eee;
+	resize: none;
+}
+form#contact textarea {
+	height: 64px;
+}
+form#contact label {
+	display: inline-block;
+	width: 80px;
+	padding-right: 16px;
+	text-align: right;
+}
+form#contact button {
+	float: right;
+}
+```
