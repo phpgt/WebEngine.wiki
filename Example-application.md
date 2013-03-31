@@ -1,4 +1,4 @@
-This chapter shows a practical use of what has been taught so far, by logging the entire design and development process of a simple application. There are also [tutorials](tutorials) available to introduce concepts of PHP.Gt one step at a time.
+This example shows a practical use of all of the techniques shown in this chapter, by logging the entire design and development process of a simple application. There are also [tutorials](tutorials) available to introduce concepts of PHP.Gt one step at a time.
 
 The application built here is a database-driven address book. You can use the application online at http://addressbook.example.php.gt
 
