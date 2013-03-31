@@ -2,16 +2,16 @@ This chapter shows a practical use of what has been taught so far, by logging th
 
 The application built here is a database-driven address book. You can use the application online at http://addressbook.example.php.gt
 
-## Step 0: creating a new application
-Using the phpgt command, it is possible to create a new empty application from the terminal with the following command:
+## Step 0: creating a new project
+Using the `phpgt` command, it is possible to create a new empty application from the terminal with the following command:
 
 ```
-phpgt create AddressBook http://addressbook.example.php.gt.dev
+phpgt create AddressBook addressbook.example.php.gt.dev
 ```
 
-The command creates the AddressBook directory within your webroot, and creates a webserver virtual host on the supplied domain. Because the address book application will be hosted at http://addressbook.example.php.gt, a simple convention to use on the development workstation is to add ".dev" to the end of the URI. There is no rule to what you should use as your development URI.
+The command creates the AddressBook directory within your webroot, and creates a webserver virtual host on the supplied domain. Because the address book application will be hosted at http://addressbook.example.php.gt, a simple convention to use on the development workstation is to add ".dev" to the end of the URI. There is no rule to what you should use as your development URI however.
 
-Now we have the basic directory structure, we can initialise the directory as a git repository and maintain the code in version control.
+The bootstrapped files in the empty project have been committed to a new git repository, so the next step is usually to set up remote tracking on the git repository.
 
 ## Step 1: designing the application
 Before diving into any code, the design of the application will be sketched up on paper. Paper is a very capable tool for creating application wireframes, because it comes with no learning curve and doesn't add complexity as many software tools do. PHP.Gt is about getting back to basics, and while this may seem like an insignificant step, it shows how simple techniques used well can produce great results in little time.
@@ -27,7 +27,7 @@ To start creating a digital design prototype, the sketches above need to be brok
 /* Simplistic version of Android contacts app: http://www.dummies.com/how-to/content/overview-of-the-contacts-app-on-the-samsung-galaxy.html */
 
 ## Step 2: Prototype HTML
-Now the basic layout has been designed, the detail can be added as a rough HTML prototype. There are clearly three divisions to the design: a top bar, a left panel and a right panel - we will add these to the HTML first.
+Now the basic layout has been designed, the detail can be added as a rough HTML prototype. There are clearly three divisions to the design: a top bar, a left panel and a right panel - we will add these to the HTML first. It is important to note here that this application will be a single page application.
 
 The top bar will be a `<header>` element, the left panel will be a `<ul>` element, and the right panel will be a `<form>` because it will be used to edit the contact.
 
@@ -107,15 +107,17 @@ The result is already coming on strongly. The next step is to add some template 
 ## Step 3: Adding template elements
 Usually when creating an application from the design stage, it is useful to visualise the layout of elements and design their placement on the page _before_ any real data is used.
 
-The only template element that will be used in this example is the list item within the `<ul>`. Adding the `data-template` attribute to the element will mean it will not be rendered, so to be able to see the designed element before it is templated, the attribute will be renamed to `data-template-no` until we are ready to use real data.
+The only template element that will be used in this example is the list item within the `<ul>`. Adding the `data-template` attribute to any element will mean that it will not be rendered, so to be able to see the designed element before it is templated, the attribute will be renamed to `data-template-no` until we are ready to use real data.
 
 The HTML body below the header is now updated to this:
 
 ```html
 <ul id="list">
 	<li data-template-no="Contact">
-		<span class="firstName">Firstname</span>
-		<span class="lastName">Lastname</span>
+                <a href="?ID=">
+		        <span class="firstName">Firstname</span>
+		        <span class="lastName">Lastname</span>
+                </a>
 	</li>
 </ul>
 
