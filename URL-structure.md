@@ -14,20 +14,21 @@ All html, json and xml files and directory requests will never exist in the publ
 ## Unique URLs
 Within a PHP.Gt application, all URLs are treated like UNIX file paths. The paths are strictly unique, meaning that any request can only be accessed from a single URL. URLs are also strictly case-sensitive. On top of these rules, directories are never served by PHP.Gt - a file with an extension must always be requested.
 
-Having totally unambiguous URLs comes with plenty of benefits, but can easily cause confusion to end-users. It shouldn't be expected of end users to have to correctly case a URL and remember the file extension every time, so before PHP.Gt completes the request, some helpful **301 redirections** are dispatched.
+Having totally unambiguous URLs comes with plenty of benefits, but can easily cause confusion to end-users. It shouldn't be expected for end users to have to correctly case a URL and remember the file extension every time, so before PHP.Gt completes the request, some helpful **301 redirections** are dispatched.
 
-* If a request is to a directory, if an `Index.html` file exists within the directory, the client is 301 redirected.
-* If a request is to a directory and an `Index.html` file doesn't exist within the directory, if a `.html` file of the directory name exists, the client is 301 redirected.
-* If a requested file or directory is made to the wrong case, the case is automatically fixed and the client is 301 redirected.
+* If a request is to a directory, if an `Index.html` file exists within the directory, the client is 301 redirected to the Index file.
+* If a request is to a directory and an `Index.html` file doesn't exist within the directory, if a `.html` file of the directory name exists, the client is 301 redirected to that file.
+* If a requested file or directory is made to the wrong case, the case is automatically fixed and the client is 301 redirected to the correct case.
 
-Some common examples of how this can be useful:
+Some common examples of how this could work in applications:
 
 ```
 Request                  | 301 redirection
 -------------------------------------------------------------------
-www.example.com          | www.example.com/Index.html
-www.example.com/contact  | www.example.com/Contact.html
-www.example.com/gallery  | www.example.com/Gallery/Index.html
+example.com              | example.com/Index.html
+example.com/contact      | example.com/Contact.html
+example.com/gallery      | example.com/Gallery/Index.html
+example.com/specialoffer | example.com/SpecialOffer.html
 ```
 
 The strict rules governing the URL structure are still maintained using 301 redirections, but the end-users don't need to be aware of them, and search engines will still observe the rules as being present.
