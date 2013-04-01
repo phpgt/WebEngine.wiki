@@ -32,4 +32,23 @@ www.example.com/gallery  | www.example.com/Gallery/Index.html
 
 The strict rules governing the URL structure are still maintained using 301 redirections, but the end-users don't need to be aware of them, and search engines will still observe the rules as being present.
 
-## Webservice reequests
+## Webservice requests
+The structure of URLs to json and xml files is different to the usual directory-path-style used for normal pages. When requesting a json or xml file, PHP.Gt's job is to trigger an API request, using the data that has been given to it in the URL.
+
+When requesting an API resource, directories are ignored. A request to `example.com/Directory/Webservice.json` will be 301 redirected to `example.com/Webservice.json`. All data is passed in via the query string.
+
+There are three parts of a webservice request:
+
+1. The name of the API (Table Collection name).
+2. The method to call on the API (Table Collection action).
+3. The parameters to pass to the method.
+
+An API call within PHP that looks like this: `$productList = $api["Shop"]->getProductsInCategory(["ID" => 42]);` can be directly mapped to a webservice request, which will have exactly the same outcome as calling from PHP: `example.com/Shop.json?Method=getProductsInCategory&ID=42`
+
+The response will be a correctly formatted JSON object or XML tree, depending on the requested file type.
+
+***
+
+[Next page - Including comon HTML](including-common-html)
+
+[Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
