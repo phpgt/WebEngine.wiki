@@ -14,7 +14,7 @@
 * [Example application](example-application)
 
 ## Structure of files, directories and URLs
-* URL structure
+* [URL structure](url-structure)
 * [Including common HTML (headers & footers)](including-common-html)
 * Common PageCode
 * [Dynamic HTML (common across multiple pages and directories)](dynamic-html)
