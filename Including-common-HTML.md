@@ -50,7 +50,7 @@ In some circumstances it may be required to override the HTML within _Header or 
 
 Use `<!--ignore-header-->` to ignore all buffered content *above* the comment, and `<!--ignore-footer-->` to ignore all buffered content *below* the comment.
 
-> Using this method is purely for one-off situations, and overuse will cause confusion within the application. If you find yourself using ignore-header/footer comments regularly, there is probably a better way of achieving what you are trying to do such as DOM manipulation, _Header and _Footer files, or _Common PageCode.
+> Using this method is purely for one-off situations, and overuse will cause confusion within the application. If you find yourself using ignore-header/footer comments regularly, there is probably a better way of achieving what you are trying to do such as DOM manipulation, _Header and _Footer files, _Dynamic HTML or _Common PageCode.
 
 ## Sub-directories and _Header and _Footer files
 
@@ -82,7 +82,7 @@ The whole text, staring from the `@` character and ending on the `)` character w
 
 The filepath can be relative to the currently requested PageView directory, or absolute to the root PageView directory. It is also possible to use the `..` mechanism to traverse through directories if required, subject to the constraints of your webserver. Note that no semicolon or quotes are used.
 
-> This method of manipulating page contents is not recommended for building large pages or as a way of simplifying HTML files. The point in this feature is to allow externally included common content (such as a list of `<script>` resources, for example) without having to rely on any PHP code. If you find yourself using the @include method regularly, there is probably a better way to accomplish the task such as DOM manipulation, _Header and _Footer files, or _Common PageCode.
+> This method of manipulating page contents is not recommended for building large pages or as a way of simplifying HTML files. The point in this feature is to allow externally included common content (such as a list of `<script>` resources, for example) without having to rely on any PHP code. If you find yourself using the @include method regularly, there is probably a better way to accomplish the task such as DOM manipulation, _Header and _Footer files, _Dynamic HTML or _Common PageCode.
 
 ***
 
