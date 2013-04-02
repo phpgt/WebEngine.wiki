@@ -392,9 +392,39 @@ public function outputContactList($contactApi, $ul_list, $li_template) {
 
 The last thing to do is change the `data-template-no` attribute back to `data-template` on the LI element in the HTML, and we have a fully working example CRUD application.
 
+> The first time this application is run inside a web browser, the **PHP.Gt automatic database deployment** page will be shown. Apart from either running the script yourself, or entering your MySQL root password, there is nothing you need to do to the database. The script will automatically deploy the database, and the "Contact" table will be created when it is used for the first time.
+
 ## Walking through the PageCode
 To explain fully how this example works, we will walk through the PageCode, line by line.
 
 The entry point of the PageCode is the `go` method, which takes four parameters, `$api`, `$dom`, `$template` and `$tool`. We only use the first three parameters throughout this example. `$api` is the ApiWrapper object, allowing easy access to the database queries created earlier. `$dom` is a reference to the current Dom representation of the page. The Dom is a live object, meaning that changes to its children or properties is reflected directly on the rendered HTML. `$template` is an associative-array containing all templated elements. In our case, we only have the one, called "Contact" (see the HTML element with `data-template` attribute).
 
-The first line of the `go` function calls the `outputContactList` method, which does as it says: builds the UL element with LIs that represent the list of database records. Because we are working in object oriented code, the parameters the method takes are intended to only contain the information related to the task it is accomplishing. The less information that is passed around in OOP land, the better - this is called [encapsulation](http://en.wikipedia.org/wiki/Encapsulation_(object-oriented_programming)). Rather than passing the whole `$api` object, we pass a reference to the Contact API, seeing as that is the only one we are using. The second parameter is a reference to the UL element that will be build up using the templated element, which is accessed through the third parameter.
+The first line of the `go` function calls the `outputContactList` method, which does as it says: builds the UL element with LIs that represent the list of database records. Because we are working in object oriented code, the parameters the method takes are intended to only contain the information related to the task it is accomplishing. The less information that is passed around in OOP land, the better - this is called [encapsulation](http://en.wikipedia.org/wiki/Encapsulation_(object-oriented_programming)). Rather than passing the whole `$api` object, we pass a reference to the Contact API, seeing as that is the only one we are using. The second parameter is a reference to the UL element that will be build up using the templated element, which is accessed through the third parameter, a cloned copy of the templated element.
+
+### Within `outputContactList`
+The first step is to obtain the list of contacts from the database. We store the list in the `$contactList` variable. The variable is assigned to the output of calling the `getAll()` method on the contact API, which will be the direct result of running the `GetAll.sql` MySQL query on the database.
+
+We can now iterate over the database result and store each row in the `$contact` variable.
+
+Within the loop, we create a clone of the templated element, and assign it to `$li`. A clone is required so that each iteration doesn't overwrite the last iteration's LI element. Passing `true` to `cloneNode` ensures that all the child nodes are cloned also.
+
+The `a` (anchor) element within the `li` has its `href` attribute appended to with the current contact's ID. This makes each link clickable to the correct page. The `span` elements within the anchor have their text set to the first and last name of the database row, and the `li` is appended to the `ul`, ready for the next iteration. At the end of this method call, the `ul` list will contain a separate `li` for each row in the table.
+
+### Ending early when there is no ID set
+When there is no ID set in the querystring, there is nothing else to do apart from remove the form (as it doesn't have any data to show). We use the `return` keyword to exit out of the `go` method early while allowing PHP.Gt to carry on dispatching the page response. Note that using something like `exit` or `die()` to end the script early will not render the page at all to the browser.
+
+### When ID is "0"
+We use an ID of 0 to signify the creation of a new record. This is done by the Add button being nested within an empty form. The add button has a `name` attribute of `ID` and a `value` attribute of `0`. Because the form has no `method` attribute, the key-value-pair of ID=0 is added in the querystring.
+
+When adding a new element, we remove the delete button as there is nothing to delete yet.
+
+We can then check if an "Action" has been received. The save and delete buttons both have a name attribute of "Action", but have different values. In this first case, where we are checking on ID == 0, there is only ever a case of "Save" in the switch statement, but we can leave the code in this style to allow for future development and the possibility of new buttons being added.
+
+Within the "Save" case, we call the `Create.sql` query file, but notice how there are no parameters bound. The Create.sql query takes 6 named parameters in the SQL, but because these named parameters directly match the `name` attributes of the form fields, `$_POST` already contains an associative array mapping their names to the posted values, and passing the $_POST array in as a parameter removes any repetition you may normally be inclined to do. When submitting empty fields, the POSTed key is still present, just with an empty value. However, if there was a missing form field to the amount of named parameters in the SQL, a 500 error will be thrown as every named parameter has always got to be matched in order to execute a query.
+
+The result of calling the `Create.sql` query is stored in the `$result` variable, which will be assigned as a DalResult object. There are various properties attached to this object, but all we need to know here is the ID of the inserted row, so we can forward the user to the newly created page using the `header()` function.
+
+### When there is an ID set
+When a name has been clicked in the list down the left of the application, we should output the record fields to the form's fields. This is done in two lines of code.
+
+Firstly, the record needs to be retrieved from the database.
