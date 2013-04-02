@@ -69,3 +69,26 @@ ApplicationRoot
  - Index.php           # Only the sibling _Common PageCode is called before Index.
 
 ```
+
+## Order of execution
+PageCode classes are executed by calling the `go` method, in a set order:
+
+* First, the deepest _Common PageCode's `go` method is called ...
+* followed by all other _Common PageCode class's `go` methods, working up the directory hierarchy.
+* Finally, the current page's PageCode has its `go` method called.
+
+If a _Common PageCode is required to be run after the current page's PageCode's `go` method, the `endGo` function can be added to the _Common PageCode class, which will be called _after_ any other PageCode's `go` methods.
+
+## Further abstraction into PageTools
+Using _Common code across your application is limited by two factors:
+
+* The functionality is dependant upon the directory hierarchy.
+* The functionality is only shared within a single application.
+
+When snippets of code seem to fit into reusable chunks, they can be extracted into PageTool classes. PageTools don't automatically have their `go` method invoked, and can have their public methods called at any point where the `$tool` object is in scope.
+
+***
+
+[Next page - Using PageTools](using-pagetools)
+
+[Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
