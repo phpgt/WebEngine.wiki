@@ -356,6 +356,7 @@ public function go($api, $dom, $template, $tool) {
 			case "Del":
 				// Pass in querystring to 'delete' query.
 				$api["Contact"]->delete($_GET);
+				header("Location: /");
 				break;
 			default: 
 				break;
@@ -365,4 +366,22 @@ public function go($api, $dom, $template, $tool) {
 }
 
 }?>
+```
+
+We now have a basic working example application. The user can add a new record, and then view it by the ID. However, the list of contacts still needs building, so before breaking down the example code above, we will output the list of database records.
+
+A new method will be created in the PageCode class called `outputContactList()`, and will be called on the first line of the `go()` method. The new method looks like this:
+
+```php
+public function outputContactList($contactApi, $dom, $template) {
+	$contactList = $contactApi->getAll();
+	$ul_list = $dom["ul#list"];
+	foreach($contactList as $contact) {
+		$li_contact = $template["Contact"];
+		$li_contact["a"]->href .= $contact["ID"];
+		$li_contact["span.firstName"]->textContent = $contact["firstName"];
+		$li_contact["span.lastName"]->textContent = $contact["lastName"];
+		$ul_list->appendChild($li_contact);
+	}
+}
 ```
