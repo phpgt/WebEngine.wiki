@@ -343,11 +343,15 @@ public function go($api, $dom, $template, $tool) {
 	}
 	else {
 		// Output the database record stored under this ID.
+		$record = $api["Contact"]->getByID($_GET);
+		$dom->mapData($record, "form#contact *");
+		
 		if(isset($_POST["Action"])) {
 			switch($_POST["Action"]) {
 			case "Save":
 				// Pass in form values to 'update' query.
-				$api["Contact"]->update($_POST);
+				$api["Contact"]->update($_REQUEST);
+				header("Location: ?ID=" . $_REQUEST["ID"]);
 				break;
 			case "Del":
 				// Pass in querystring to 'delete' query.
