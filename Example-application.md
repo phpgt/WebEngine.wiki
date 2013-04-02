@@ -433,6 +433,11 @@ We then use the `mapData` method of the `$dom` object to take all the fields wit
 
 The switch statement behaves in exactly the same way as in the previous section, apart from this time there has to be a "Del" case matched.
 
+## Demonstration of final application
+Below you can see a short video of the application. Three contacts are added, then the left-hand menu is clicked to switch between contacts, and then the contacts are deleted one by one.
+
+![Demonstration of final application](http://i.imgur.com/GT21heC.gif)
+
 ***
 
 If you've read this far through the docs, you should be able to pick up an application and start coding. PHP.Gt is all about simplicity, and using tools already familiar with you, but there are still some architectural choices that need documenting to make you an expert.
