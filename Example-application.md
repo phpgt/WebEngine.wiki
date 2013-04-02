@@ -43,7 +43,7 @@ In the PageView subdirectory of the newly created AddressBook directory, an Inde
 <header>
     <h1>Address Book</h1>
     <form method="post">
-        <button name="Add">Add</button>
+        <button name="ID" value="0">Add</button>
     </form>
 </header>
 
@@ -142,8 +142,8 @@ The HTML body below the header is now updated to this:
 		<textarea id="ta_address" name="address"></textarea>
 	</div>
 
-	<button name="Action" value="Save">Save</button>
-	<button name="Action" value="Del">Delete</button>
+	<button id="save" name="Action" value="Save">Save</button>
+	<button id="delete" name="Action" value="Del">Delete</button>
 </form>
 ```
 
@@ -195,7 +195,7 @@ form#contact button {
 
 ![Address Book stage 3](http://i.imgur.com/UNqz5dz.png)
 
-## Step 4: creating the database
+## Step 4: Creating the database
 The database for this application will be incredibly simple. There is only going to be one table, so no database design will be required.
 
 Even though only one table will be used, a Table Collection directory should still be created. This will be a directory called "Contact" within the "Database" directory. To create the table, the following SQL will be added to `_CreateTable-001-Contact.sql`:
@@ -296,4 +296,69 @@ where
 limit 1;
 ```
 
-// TODO: Complete this example.
+## Step 5: Connecting the form to the database
+In this step, we will hook up the form to the database so records can be created.
+
+You may have noticed that the HTML form elements' names all directly relate to the database field names. This was by design, and will help reduce a lot of repetition that usually faces developers in this situation.
+
+The first - and only - PageCode class will be created. The class will run on the Index page, seeing as there is only one page in the whole application. The same HTML form will be used for creating new entries, and editing existing entries. This will be made possible by using some simple logic within the PageCode: 
+
+1. When there is no ID in the querystring, remove the form completely.
+2. When there is an ID in the querystring, populate the form with the database record of that ID, and use the save button to update that record. 
+3. When an ID of 0 is given, the application will be creating a new record - use the save button to create the new record, giving it the field values within the form.
+
+Our PageCode logic looks like this:
+
+```php
+<?php class Index_PageCode extends PageCode {
+
+public function go($api, $dom, $template, $tool) {
+	if(!isset($_GET["ID"])) {
+		// There is no ID set - remove the form completely from view.
+		$dom["form#contact"]->remove();
+		return;
+	}
+
+	if($_GET["ID"] == 0) {
+		// Remove the delete button when adding.
+		$dom["button#delete"]->remove();
+
+		// Allow creation of new database record.		
+		if(isset($_POST["Action"])) {
+			switch($_POST["Action"]) {
+			case "Save":
+				// Pass in form values to 'create' query.
+				$result = $api["Contact"]->create($_POST);
+				// Forrward to newly created record.
+				header("Location: ?ID=" . $result->insertId);
+				break;
+			case "Del":
+				// Cancel the creation by forwarding back to index page.
+				header("Location: /");
+				break;
+			default: 
+				break;
+			}
+		}
+	}
+	else {
+		// Output the database record stored under this ID.
+		if(isset($_POST["Action"])) {
+			switch($_POST["Action"]) {
+			case "Save":
+				// Pass in form values to 'update' query.
+				$api["Contact"]->update($_POST);
+				break;
+			case "Del":
+				// Pass in querystring to 'delete' query.
+				$api["Contact"]->delete($_GET);
+				break;
+			default: 
+				break;
+			}
+		}
+	}
+}
+
+}?>
+```
