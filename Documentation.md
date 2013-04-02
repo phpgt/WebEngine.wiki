@@ -17,6 +17,7 @@
 * [URL structure](url-structure)
 * [Including common HTML (headers & footers)](including-common-html)
 * [Common PageCode](common-pagecode)
+* [Using PageTools](using-pagetools)
 * [Dynamic HTML (common across multiple pages and directories)](dynamic-html)
 
 ## Pages within an application
