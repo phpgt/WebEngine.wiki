@@ -52,3 +52,20 @@ public function go($api, $dom, $template, $tool) {
 
 }?>
 ```
+
+## Sub-directories and class names
+Like _Header and _Footer PageView files, _Common PageCode classes are invoked on **every page that is in the same directory or deeper**. However, unlike _Common PageView files, **multiple _Common PageCode classes can be nested** to allow pages within deeper directories to have multiple _Common PageCode classes invoked on them in order of directory hierarchy.
+
+Throughout you application's PageCode directories, there can be multiple `_Common.php` files, but due to all class names having to be unique within object oriented programming, each class's name is made up of the its containing directory (with slashes replaced with underscores), followed by "_Common_PageCode".
+
+For example:
+```
+ApplicationRoot
+ - PageCode
+ - - Subdirectory
+ - - _Common.php       # Contains "Subdirectory_Common_PageCode" class.
+ - - Example.php       # Both _Common PageCode classes are called before Example.
+ - _Common.php         # Contains "_Common_PageCode" class.
+ - Index.php           # Only the sibling _Common PageCode is called before Index.
+
+```
