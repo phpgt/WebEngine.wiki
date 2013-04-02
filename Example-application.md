@@ -24,8 +24,6 @@ To start creating a digital design prototype, the sketches above need to be brok
 
 > ([From g105b.com](missing-link)) _When designing anything, it is important to understand the medium of which you are designing for. Sculptors can make prototypes in clay, architects can make prototypes out of wood. Web designers can make prototypes out of HTML and CSS - there's nothing to say that expensive photograph manipulation software is required anywhere along the pipeline._
 
-/* Simplistic version of Android contacts app: http://www.dummies.com/how-to/content/overview-of-the-contacts-app-on-the-samsung-galaxy.html */
-
 ## Step 2: Prototype HTML
 Now the basic layout has been designed, the detail can be added as a rough HTML prototype. There are clearly three divisions to the design: a top bar, a left panel and a right panel - we will add these to the HTML first. It is important to note here that this application will be a single page application.
 
