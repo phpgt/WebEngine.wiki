@@ -16,7 +16,7 @@ The bootstrapped files in the empty project have been committed to a new git rep
 ## Step 1: designing the application
 Before diving into any code, the design of the application will be sketched up on paper. Paper is a very capable tool for creating application wireframes, because it comes with no learning curve and doesn't add complexity as many software tools do. PHP.Gt is about getting back to basics, and while this may seem like an insignificant step, it shows how simple techniques used well can produce great results in little time.
 
-// Insert image here.
+![Application wireframe](http://i.imgur.com/pPKKxPa.png)
 
 The reason this step is included in the example is to show how the areas of screen sketched out can relate directly to HTML elements.
 
