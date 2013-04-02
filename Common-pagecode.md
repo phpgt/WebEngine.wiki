@@ -19,6 +19,16 @@ public function go($api, $dom, $template, $tool) {
             $link->classList->add("selected");
         }
     }
+
+    // Continue with the page's code...
+    $result = $api["Test"]->doSomething();
+    foreach($result as $testRow) {
+        $this->compute($testRow);
+    }
+}
+
+private function compute($row) {
+    // ...
 }
 
 }?>
