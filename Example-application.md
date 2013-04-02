@@ -427,4 +427,16 @@ The result of calling the `Create.sql` query is stored in the `$result` variable
 ### When there is an ID set
 When a name has been clicked in the list down the left of the application, we should output the record fields to the form's fields. This is done in two lines of code.
 
-Firstly, the record needs to be retrieved from the database.
+Firstly, the record needs to be retrieved from the database. This is done in the usual style of calling the SQL file's name on the Contact API object, but this time we pass the `$_GET` variable as this is where the ID value is actually stored.
+
+We then use the `mapData` method of the `$dom` object to take all the fields within the retrieved `$record` array and map them to all elements within the form (using a query selector wildcard "*" matches _all_ children). The default behaviour of using mapData is to match the field's key to the `name` attribute of the selected elements. When there is a match, the `value` of the element is set to the field's value.
+
+The switch statement behaves in exactly the same way as in the previous section, apart from this time there has to be a "Del" case matched.
+
+***
+
+If you've read this far through the docs, you should be able to pick up an application and start coding. PHP.Gt is all about simplicity, and using tools already familiar with you, but there are still some architectural choices that need documenting to make you an expert.
+
+[Next page - URL structure](url-structure)
+
+[Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
