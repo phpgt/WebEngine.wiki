@@ -313,6 +313,11 @@ Our PageCode logic looks like this:
 <?php class Index_PageCode extends PageCode {
 
 public function go($api, $dom, $template, $tool) {
+	$this->outputContactList(
+		$api["Contact"],
+		$dom["ul#list"],
+		$template["Contact"]);
+
 	if(!isset($_GET["ID"])) {
 		// There is no ID set - remove the form completely from view.
 		$dom["form#contact"]->remove();
@@ -373,15 +378,23 @@ We now have a basic working example application. The user can add a new record, 
 A new method will be created in the PageCode class called `outputContactList()`, and will be called on the first line of the `go()` method. The new method looks like this:
 
 ```php
-public function outputContactList($contactApi, $dom, $template) {
+public function outputContactList($contactApi, $ul_list, $li_template) {
 	$contactList = $contactApi->getAll();
-	$ul_list = $dom["ul#list"];
 	foreach($contactList as $contact) {
-		$li_contact = $template["Contact"];
-		$li_contact["a"]->href .= $contact["ID"];
-		$li_contact["span.firstName"]->textContent = $contact["firstName"];
-		$li_contact["span.lastName"]->textContent = $contact["lastName"];
-		$ul_list->appendChild($li_contact);
+		$li = $li_template->cloneNode(true);
+		$li["a"]->href .= $contact["ID"];
+		$li["span.firstName"]->textContent = $contact["firstName"];
+		$li["span.lastName"]->textContent = $contact["lastName"];
+		$ul_list->appendChild($li);
 	}
 }
 ```
+
+The last thing to do is change the `data-template-no` attribute back to `data-template` on the LI element in the HTML, and we have a fully working example CRUD application.
+
+## Walking through the PageCode
+To explain fully how this example works, we will walk through the PageCode, line by line.
+
+The entry point of the PageCode is the `go` method, which takes four parameters, `$api`, `$dom`, `$template` and `$tool`. We only use the first three parameters throughout this example. `$api` is the ApiWrapper object, allowing easy access to the database queries created earlier. `$dom` is a reference to the current Dom representation of the page. The Dom is a live object, meaning that changes to its children or properties is reflected directly on the rendered HTML. `$template` is an associative-array containing all templated elements. In our case, we only have the one, called "Contact" (see the HTML element with `data-template` attribute).
+
+The first line of the `go` function calls the `outputContactList` method, which does as it says: builds the UL element with LIs that represent the list of database records. Because we are working in object oriented code, the parameters the method takes are intended to only contain the information related to the task it is accomplishing. The less information that is passed around in OOP land, the better - this is called [encapsulation](http://en.wikipedia.org/wiki/Encapsulation_(object-oriented_programming)). Rather than passing the whole `$api` object, we pass a reference to the Contact API, seeing as that is the only one we are using. The second parameter is a reference to the UL element that will be build up using the templated element, which is accessed through the third parameter.
