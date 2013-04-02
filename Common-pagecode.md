@@ -33,3 +33,22 @@ private function compute($row) {
 
 }?>
 ```
+
+To allow the code snippet to be executed across all pages within our application, we can extract it and place it inside `_Common.php`, like so:
+
+```php
+<?php _Common_PageCode extends PageCode {
+
+public function go($api, $dom, $template, $tool) {
+    // Add the class of "selected" to anchors within the menu with a matching href to the current URI.
+    $linkList = $dom["ul#linkList li"];
+    foreach($linkList as $link) {
+        $href = $link["a"]->getAttribute("href");
+        if($href == $_SERVER["REQUEST_URI"]) {
+            $link->classList->add("selected");
+        }
+    }
+}
+
+}?>
+```
