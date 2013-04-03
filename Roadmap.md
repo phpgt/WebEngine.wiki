@@ -9,9 +9,10 @@ To ensure PHP.Gt correctly solves the problems it has set out to do, the initial
 Each alpha release will be a large set of minor changes, possible incomplete, but that define architecture to be made standard by the first beta release.
 
 ## Beta 1 release - 10th May 2013
-The beta releases begin to act as closure to all initial features. At this point, no architectural changes will be made, and the development will be linked directly to Github issues.
+The beta releases begin to act as closure to all initial features. At this point, no architectural changes will be made, and the development will be linked directly to Github issues. A combination of feature implementation and bug fixing will make up the first beta release.
 
-A combination of feature implementation and bug fixing will make up the first beta release.
+### www learning website
+Alongside this release, a library of free online courses teaching core concepts of web development will be created, with the aim to increase exposure to PHP.Gt and allow developers to choose it for themselves.
 
 ## Beta 2 release - 14th June 2013
 The second beta release will be concentrating more on the code outside of the framework, such as shell scripts and APIs. This is to work towards the release of PHP.Gt Cloud Console.
