@@ -13,4 +13,4 @@ When you are familiar with PHP.Gt concepts, continue onto the documentation for 
 
 ***
 
-Take a look at The PHP.Gt [[Roadmap]] to see the short and long term goals for this project.
+Take a look at [The PHP.Gt Roadmap](roadmap) to see the short and long term goals for this project.
