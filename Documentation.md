@@ -13,7 +13,7 @@
 * [From request to response](request-response)
 * [Example application](example-application)
 
-## Structure of files, directories and URLs
+## Structuring applications
 * [URL structure](url-structure)
 * [Including common HTML (headers & footers)](including-common-html)
 * [Common PageCode](common-pagecode)
