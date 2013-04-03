@@ -1,1 +1,4 @@
-test
+## History
+The project started out as "GTools" in June 2010, a proof-of-concept set of PHP snippets used to show how web applications can be easy to read and write when using the right tools. The idea was to bridge the designer-developer gap and bring **world peace**. There were multiple major architectural changes while the project took time finding exactly what problems it needed to solve.
+
+Renamed to PHP.Gt a year later, the project set its sights to changing the way people code in PHP. The project first landed on Github in December 2011 while being the subject of an [academic research paper](http://g105b.com/Developing-PHPGt.pdf), discussing the development decisions and .
