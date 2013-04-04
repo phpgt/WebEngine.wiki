@@ -38,4 +38,6 @@ public function go($api, $dom, $template, $tool) {
 }?>
 ```
 
+***
+
 [Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
