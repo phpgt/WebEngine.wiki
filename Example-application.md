@@ -2,7 +2,7 @@ This example shows a practical use of all of the techniques shown in this chapte
 
 The application built here is a database-driven address book. You can use the application online at http://addressbook.example.php.gt
 
-## Step 0: creating a new project
+## Step 0: Creating a new project
 Using the `phpgt` command, it is possible to create a new empty application from the terminal with the following command:
 
 ```
