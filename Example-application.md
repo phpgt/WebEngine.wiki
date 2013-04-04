@@ -442,6 +442,4 @@ Below you can see a short video of the application. Three contacts are added, th
 
 If you've read this far through the docs, you should be able to pick up an application and start coding. PHP.Gt is all about simplicity, and using tools already familiar with you, but there are still some architectural choices that need documenting to make you an expert.
 
-[Next page - URL structure](url-structure)
-
 [Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
