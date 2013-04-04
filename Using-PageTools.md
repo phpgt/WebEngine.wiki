@@ -15,6 +15,24 @@ Within a PageTool directory, there must be a `ToolName.tool.php` file which cont
 
 If a PageTool requires access to a Database, it must contain the creation scripts and queries in its own subdirectory, so that no other tools or code can access the PageTool's tables. The same rule applies for PageTools that have client-side functionality: their JavaScript and StyleSheet files must be placed within their own Script and Style sub-directories.
 
+## Directories
+The following sub-directories within the PageTool's directory can be used to contain a PageTool's functionality:
+
+* Database  # All creation scripts and queries.
+* Script    # All JavaScript functionality.
+* Style     # All StyleSheets.
+* Test      # All unit tests.
+
+### Self-contained database tables
+Because the Database directory within a PageTool is always going to be specific to that PageTool, a Table Collection isn't required: All table creation scripts and queries are placed directly into the PageTool's Database directory, and access to the queries via the `$api` object is done by passing in `$this` as the TableCollection.
+
+For example, a `Shop` PageTool could have an action query called `GetAllCategories`. The file would be placed in `ApplicationRoot/PageTool/Shop/Database/GetAllCategories.sql` and the query would be executed like this: `$api[$this]->getAllCategories();`.
+
+### Self-contained client-side files
+If a PageTool has JavaScript or StyleSheet files, these files have to be added to the DOM before it is rendered. There is an inbuilt method on the PageTool object called `clientSide()` which will copy any files within the `Script` and `Style` directories to the `www` directory and add the relevant `<script>` and `<link>` elements to the head of the DOM.
+
+If your PageTool requires extra client-side functionality, such as having to check whether a certain font is already included before performing this step, a PageTool object can override the `clientSide()` method, perform its own functions, then call `parent::clientSide()` to complete the standard behaviour.
+
 ***
 
 [Next page - Dynamic HTML](dynamic-html)
