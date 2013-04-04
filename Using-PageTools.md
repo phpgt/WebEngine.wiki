@@ -18,10 +18,10 @@ If a PageTool requires access to a Database, it must contain the creation script
 ## Directories
 The following sub-directories within the PageTool's directory can be used to contain a PageTool's functionality:
 
-* Database  # All creation scripts and queries.
-* Script    # All JavaScript functionality.
-* Style     # All StyleSheets.
-* Test      # All unit tests.
+* Database - all creation scripts and queries.
+* Script - all JavaScript functionality.
+* Style - all StyleSheets.
+* Test - all unit tests.
 
 ### Self-contained database tables
 Because the Database directory within a PageTool is always going to be specific to that PageTool, a Table Collection isn't required: All table creation scripts and queries are placed directly into the PageTool's Database directory, and access to the queries via the `$api` object is done by passing in `$this` as the TableCollection.
@@ -32,6 +32,11 @@ For example, a `Shop` PageTool could have an action query called `GetAllCategori
 If a PageTool has JavaScript or StyleSheet files, these files have to be added to the DOM before it is rendered. There is an inbuilt method on the PageTool object called `clientSide()` which will copy any files within the `Script` and `Style` directories to the `www` directory and add the relevant `<script>` and `<link>` elements to the head of the DOM.
 
 If your PageTool requires extra client-side functionality, such as having to check whether a certain font is already included before performing this step, a PageTool object can override the `clientSide()` method, perform its own functions, then call `parent::clientSide()` to complete the standard behaviour.
+
+## Executing PageTools
+PageTools can be executed from anywhere where the `$tool` object is present. This includes all PageCode and all other PageTool objects.
+
+All public methods can be called as you would expect: `$tool["ToolName"]->methodName();`, but a special syntax is given to the `go()` method call, to allow the same references to be passed of the `$api`, `$dom`, `$template` and `$tool` objects. To call the `go()` method of a PageTool, actually call the `go` method on the `$tool` object itself, passing in the PageTool's name as the only parameter. For example: `$tool->go("ToolName");`
 
 ***
 
