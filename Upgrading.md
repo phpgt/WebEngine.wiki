@@ -30,6 +30,4 @@ Between beta versions, only pre-defined areas of the codebase can become unstabl
 
 ***
 
-[Next page - Application architecture](application-architecture)
-
 [Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
