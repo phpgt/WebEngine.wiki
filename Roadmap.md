@@ -3,7 +3,7 @@ The project started out as "GTools" in June 2010, a proof-of-concept set of PHP 
 
 Renamed to PHP.Gt a year later, the project set its sights to changing the way people code in PHP. The project first landed on Github in December 2011 while being the subject of an [academic research paper](http://g105b.com/Developing-PHPGt.pdf), discussing the development decisions and current problems with alternatives.
 
-## Alpha releases - due to be completed January 2013
+## Alpha releases - due to be completed at the start of 2013 [done]
 To ensure PHP.Gt correctly solves the problems it has set out to do, the initial alpha releases will be committed to the repository as they are implemented for real world projects. Initially, there will be no set structure for the development in terms of what features get implemented, but as the project grows the use of Github issue tracking will influence the path of development.
 
 Each alpha release will be a large set of minor changes, possible incomplete, but that define architecture to be made standard by the first beta release.
@@ -11,7 +11,7 @@ Each alpha release will be a large set of minor changes, possible incomplete, bu
 ## Beta 1 release - 10th May 2013
 The beta releases begin to act as closure to all initial features. At this point, no architectural changes will be made, and the development will be linked directly to Github issues. A combination of feature implementation and bug fixing will make up the first beta release.
 
-### www learning website
+### www learning website - 10th June 2013 ongoing
 Alongside this release, a library of free online courses teaching core concepts of web development will be created, with the aim to increase exposure to PHP.Gt and allow developers to choose it for themselves.
 
 ## Beta 2 release - 14th June 2013
