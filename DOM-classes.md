@@ -8,7 +8,7 @@ On top of PHP's native [DomDocument](http://www.php.net/manual/en/class.domdocum
 
 These classes are essential to the working of PHP.Gt, and therefore are classed as "component" classes, their files being located in the `PHP.Gt/Framework/Component` directory.
 
-## The `Dom` object
+## `Dom`
 The first purpose of the `Dom` object is automatic parsing of the PageView files. When the object is constructed, it takes the raw HTML string loaded from the PageView(s) and constructs a native `DomDocument` to represent.
 
 This is the object that is actually passed into all `go()` method calls as the `$dom` object, and can be treated as a native PHP `DOMDocument` with extended methods and properties. The class doesn't _actually_ inherit from the `DOMDocument` class, instead it exposes the properties and methods of the underlying object through [magic methods](http://php.net/manual/en/language.oop5.magic.php) (`_call`, `_get` and `_set`).
@@ -21,3 +21,5 @@ On top of all properties and methods of the native `DOMDocument` class, PHP.Gt's
 * `offsetExists($selector)` - Checks to see if a given CSS selector matches any elements in the current DOM. Can be invoked using `isset()` or `empty()`.
 * `createElement($el, $attrArray = array(), $value = null)` - creates a new element of type `DomEl`. `$el` can be a string of the node type, a native `DOMElement`, or a `DomEl`. `$attrArray` is an associative array of attributes and values. `$value` is the nodeValue of the new element to set.
 * `mapData($data, $elementSelector = "*", $attr = "name")` - Loops over all elements in current DOM. Those who's attribute value matches a key in the $data object will have their value set to the value of the data key.
+
+## `DomEl`
