@@ -20,8 +20,8 @@
 * [Using PageTools](using-pagetools)
 * [Dynamic HTML (common across multiple pages and directories)](dynamic-html)
 
-## Dom usage
-* [Dom classes](dom-classes)
+## DOM usage
+* [DOM classes](dom-classes)
 * CSS selectors
 * DomElCollection object
 * Creating and removing elements
