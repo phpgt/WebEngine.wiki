@@ -23,3 +23,4 @@ On top of all properties and methods of the native `DOMDocument` class, PHP.Gt's
 * `mapData($data, $elementSelector = "*", $attr = "name")` - Loops over all elements in current DOM. Those who's attribute value matches a key in the $data object will have their value set to the value of the data key.
 
 ## `DomEl`
+// TODO: Complete.
