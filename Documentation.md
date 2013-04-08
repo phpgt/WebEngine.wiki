@@ -20,17 +20,8 @@
 * [Using PageTools](using-pagetools)
 * [Dynamic HTML (common across multiple pages and directories)](dynamic-html)
 
-## Pages within an application
-* The concept of pages
-* PageView: HTML files
-* Templating HTML elements
-* DOM manipulation
-* PageCode: The PHP behind a page
-* Accessing data APIs
-* PageTool: Shared PHP across your application(s)
-
-## DOM manipulation
-* Dom and DomEl objects
+## DOM extensions
+* [Dom classes](dom-classes)
 * CSS selectors
 * DomElCollection object
 * Creating and removing elements
