@@ -22,5 +22,28 @@ On top of all properties and methods of the native `DOMDocument` class, PHP.Gt's
 * `createElement($el, $attrArray = array(), $value = null)` - creates a new element of type `DomEl`. `$el` can be a string of the node type, a native `DOMElement`, or a `DomEl`. `$attrArray` is an associative array of attributes and values. `$value` is the nodeValue of the new element to set.
 * `mapData($data, $elementSelector = "*", $attr = "name")` - Loops over all elements in current DOM. Those who's attribute value matches a key in the $data object will have their value set to the value of the data key.
 
+The `Dom` is passed to all `go()` methods as the `$dom` parameter.
+
 ## `DomEl`
-// TODO: Complete.
+A wrapper to PHP's native DOMElement. Helper methods have been added, but all methods and properties of the native DOMElement are still accessible.
+
+When elements of the DOM are returned by querying the `$dom` object using CSS or XPath, they are always instances of the `DomEl` class, however they are usually contained within `DomElCollection` objects (see below).
+
+Methods exposed on the `DomEl` class:
+
+* `appendChild($childEl)` - 
+* `cloneNode($deep = true)` - 
+* `prependChild($childEl)` - 
+* `appendChildBefore($childEl)` -
+* `appendChildAfter($childEl)` - 
+* `appendArray($data, $element, $attrArray = array(), $textKey = null)` - 
+* `hasAttribute($attr)` - 
+* `injectAttribute($attr, $substr, $replacement)` - 
+* `insertBefore(
+* `remove()` - 
+* `removeAttribute($attr)` -
+* `removeChildren()` - 
+* `setAttribute($attr, $value)` - 
+* `replace($replaceWith)` - 
+
+## `DomElCollection`
