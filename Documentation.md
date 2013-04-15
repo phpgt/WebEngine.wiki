@@ -50,12 +50,12 @@
 
 ## Core PageTool reference
 * Analytics
-* Blog
+* [Blog](PageTool-Blog)
 * Content
 * Facebook
 * Navigation
 * PayPal
-* [User](pagetool-user)
+* [User](PageTool-User)
 
 ## Further reading
 * [[Coding guidelines]]
