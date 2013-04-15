@@ -2,7 +2,7 @@ As you can see in the [Hello, World! tutorial](tut-hello-world), there really is
 
 A blank project
 ---------------
-The only file required to make an application run is the **Go.php** file that sits in the empty web root of your directory. This file simply serves the purpose of loading the `Bootstrap.php` file within the PHP.Gt Framework directory. The reason we use `Go.php` instead of just pointing the webserver at the `Boostrap.php` file is so there is a clear public webroot that is **nested deeper in the directory structure than your code** or any PHP.Gt internals - this means that naughty people trying to get access to your code simply will not be able to, because the highest public directory they can see via HTTP is the public webroot with `Go.php`.
+The only file required to make an application run is the **Go.php** file that sits in the empty web root of your application. This file simply serves the purpose of loading the `Bootstrap.php` file within the PHP.Gt Framework directory. The reason we use `Go.php` instead of just pointing the webserver at the `Boostrap.php` file is so there is a clear public webroot that is **nested deeper in the directory structure than your code** or any PHP.Gt internals - this means that naughty people trying to get access to your code simply will not be able to, because the highest public directory they can see via HTTP is the public webroot with `Go.php`.
 
 As a convention, we will use the `www` sub-directory of your application's directory as the public webroot (where your webserver points to), although there is nothing to say you have to use the name `www` (or the name `Go`, for that matter).
 
