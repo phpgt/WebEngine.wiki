@@ -6,20 +6,26 @@ When using one (or arbitary) login providers, user profile properties can be acc
 
 Example:
 ```php
-$providers = array(
-    "Google" => ["id" => "1234", "secret" => "5678"],
-    "Twitter" => ["id" => "2345", "secret" => "6789"],
-);
+<?php class Test_PageCode extends PageCode {
 
-$auth = new Auth($providers);
-if(isset($_GET["Login"])) {
-    // Assume the provider is set in the Login querystring parameter.
-    $auth->login($_GET["Login"]);
+public function go($api, $dom, $template, $tool) {
+    $providers = array(
+        "Google" => ["id" => "1234", "secret" => "5678"],
+        "Twitter" => ["id" => "2345", "secret" => "6789"],
+    );
+
+    $auth = new Auth($providers);
+    if(isset($_GET["Login"])) {
+        // Assume the provider is set in the Login querystring parameter.
+        $auth->login($_GET["Login"]);
+    }
+
+    // Check if authenticated:
+    if($auth->isAuthenticated) {
+        // Do something with their data, like this:
+        $message = "Hello, " . $auth->firstName;
+    }
 }
 
-// Check if authenticated:
-if($auth->isAuthenticated) {
-    // Do something with their data, like this:
-    $message = "Hello, " . $auth->firstName;
-}
+}#
 ```
