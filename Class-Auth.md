@@ -5,7 +5,7 @@ To use, pass an array of provider names with id/secrete pairs into the `Auth` co
 When using one (or arbitary) login providers, user profile properties can be accessed directly from the `Auth` object.
 
 Example:
-```
+```php
 $providers = array(
     "Google" => ["id" => "1234", "secret" => "5678"],
     "Twitter" => ["id" => "2345", "secret" => "6789"],
