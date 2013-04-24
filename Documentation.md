@@ -48,6 +48,10 @@
 * Using external libraries
 * Modular client side files
 
+## Core Class reference
+* [Auth](Class-Auth)
+* Http
+
 ## Core PageTool reference
 * Analytics
 * [Blog](PageTool-Blog)
