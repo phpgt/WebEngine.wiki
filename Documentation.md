@@ -22,7 +22,7 @@
 
 ## DOM usage
 * [DOM classes](dom-classes)
-* CSS selectors
+* [CSS selectors](CSS-selectors)
 * DomElCollection object
 * Creating and removing elements
 * DomEl properties and methods
