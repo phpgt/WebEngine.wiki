@@ -39,7 +39,7 @@ Methods exposed on the `DomEl` class:
 * `appendArray($data, $element, $attrArray = array(), $textKey = null)` - 
 * `hasAttribute($attr)` - 
 * `injectAttribute($attr, $substr, $replacement)` - 
-* `insertBefore(
+* `insertBefore() - `
 * `remove()` - 
 * `removeAttribute($attr)` -
 * `removeChildren()` - 
@@ -47,3 +47,43 @@ Methods exposed on the `DomEl` class:
 * `replace($replaceWith)` - 
 
 ## `DomElCollection`
+This class represents a collection of 1 or more Dom Elements, but behaves differently to standard DOMNodeLists: All of the properties and methods of the contained `DomEl` objects are accessible through the `DomElCollection` instance, as if you were accessing the `DomEl` itself/themselves.
+
+This means that you don't _need_ to know whether you are dealing with a single `DomEl` or a collection of multiple `DomEl` objects.
+
+For example, you may want to get a reference to all elements with the "hidden" class, and remove them from the DOM:
+
+```php
+$dom[".hidden"]->remove();
+```
+
+As shown above, it is possible to call a method on the returned `DomElCollection` itself, and the outcome is the method is called on all the `DomEl` objects contained within the collection.
+
+Another example:
+
+```php
+$dom["span#loginMessage"]->textContent = "Hello, World!";
+```
+
+The above snippet shows the textContent being set on a span element. We can safely assume that this is being done on a single element, because we are dealing with an ID, but it is possible to set the property of all matching elements in this way.
+
+For more precise coding, removing any ambiguities of how many elements are being affected, the DomElCollection can be treated as a standard DomNodeList by accessing it as an array:
+
+```php
+// Only set the textContent of the *first* matching element.
+$dom["span#loginMessage"][0]->textContent = "Hello, World!";
+```
+
+Methods exposed on the `DomElCollection` class:
+
+* `/* All methods of DomEl */`
+* `removeElement($element)` - Removes a DomEl from the collection by index or by reference.
+* `appendToAttribute($attr, str)` - appends a given string to the attribute of all elements within the collection.
+* `map($callback, $callbackArg)` - Applies the given callback to the internal array, passing an array of arguments to send into scope of callback.
+* `getElArray()` - Returns the internal array of elements.
+* `cloneNodes()` - Returns a new DomElCollection containing clones of all elements.
+* `checkElementsInDom()` - Makes sure all elements are still present in DOM, fixes any problems.
+* `shuffle()` - Randomises the order of the element's children.
+
+***
+
