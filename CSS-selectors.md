@@ -45,3 +45,11 @@ Using the HTML example in the section above, to select only the products with th
 Tag names, IDs and classes are all indexed by the browser to allow for efficient selection, however sometimes it is required to select upon other attributes.
 
 ## Putting it all together
+
+***
+
+This page shows how to select certain elements from the DOM. What is returned by the `$dom` object in PHP is always a `DomElCollection`. On the next page you will learn how to use the DomElCollection to manipulate the DOM and build dynamic web pages.
+
+[Next page - DomElCollection](DomElCollection)
+
+[Back to documentation](Documentation)
