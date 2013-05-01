@@ -44,7 +44,21 @@ Using the HTML example in the section above, to select only the products with th
 ## Attribute selectors
 Tag names, IDs and classes are all indexed by the browser to allow for efficient selection, however sometimes it is required to select upon other attributes.
 
+For instance, `<input>` elements have a `type` attribute used to differentiate the type of input it consumes, such as "number", "email", "date", etc. It may be of use to style these types differently, and this can be done by selecting on the "type" attribute as follows:
+
+```php
+$dom["input[type='date']"]                     // Selects all "date" types.
+$dom["ul#productList li input[type='submit']"] // Selects submit inputs within product list items.
+```
+
 ## Putting it all together
+This page only touches the surface of the capabilities of CSS. There are lots of extra techniques to help your application development.
+
+For instance, there are different types of hierarchical selectors, such as the 'direct child' selector which is a greater than symbol (`>`). This only matches elements that are direct children of the parent, ignoring any deeper elements in the hierarchy.
+
+`$dom["body > header h1#title a.btn.active, body > header form > button"]`
+
+This selector matches the combination of two selectors, noted with the comma separator. For more understanding and further reading of CSS selectors, [read the MDN article "Getting started with selectors"](https://developer.mozilla.org/en-US/docs/CSS/Getting_Started/Selectors).
 
 ***
 
