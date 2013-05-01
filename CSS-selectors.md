@@ -5,17 +5,43 @@ To obtain a list of elements that match a CSS selector, you can call the `css($s
 ## Tag selectors
 The simplest way to select an element or elements is by selecting the tag of the element(s). For example, to select all `<li>` elements in the whole document, use the following selector: `$dom["li"]`.
 
-## Class selectors
-Classes can be added to elements within their "class" attribute as a collection of class names separated by spaces. These class names are indexed in memory by the DOM processor for quick access. They are represented in CSS by the class name prefixed with a period (.). Multiple classes can be selected upon within the same selector.
+## Hierarchical selectors
+The DOM represents a hierarchical tree of elements. All elements are typically within a root element, such as `<body>`. It is useful to select elements that exist as children of others, which is done by linking selectors together separated by spaces.
 
-To select an `<li>` element with a class of "active", use the following selector: `$dom["li.selected"]`, and to select any element with a class of "small" _and_ "blue": $dom[".small.blue"].
+To select all `<li>` elements that are within a `<ul>` parent: `$dom["ul li"]`.
+
+To select all `<li>` elements that are within a `<ol>` parent: `$dom["ol li"]`.
 
 ## ID selectors
-// TODO.
+It is possible to select elements on any attribute they contain within HTML, but the `id` attribute is a uniquely indexed attribute, meaning that selecting on an ID is extremely quick and efficient for the CSS processor. In CSS, to select an element with a particular ID, the hash character is used followed by the ID value.
+
+Example HTML:
+```html
+... some more html ...
+
+<ul id="productList">
+    <li class="new red">Product 1</li>
+    <li class="red">Product 2</li>
+    <li class="new blue">Product 3</li>
+</ul>
+
+... some more html ...
+```
+
+To select the UL in the example above, it can be selected using its ID like this: `$dom["ul#productList"]`, or simply `$dom["#productList"]` because the tag name isn't any more specific than the ID itself.
+
+Note that there is more HTML surrounding this element. This HTML could be extremely complicated and lengthy. To select the LI elements within the list, rather than using a hierarchical selector of `ul li` as in the previous example, specifying the ID of the UL to search within will direct the CSS processor directly to that UL (because it is indexed) and the surrounding complex HTML will be ignored, not adding any processing time to your application. To select the three LI elements: `$dom["ul#productList li"] // starting to combine selector techniques` .
+
+Removing the ID selector from the previous selector would still select the three LIs, but as we don't know what the surrounding HTML contains, it may select other LIs across the document. Therefore, combining techniques like this not only speeds up the application, but removes ambiguity for developers and designers.
+
+## Class selectors
+Multiple classes can be added to elements within their "class" HTML attribute as a collection of class names separated by spaces. Note that the term 'class' doesn't have any significance to object-oriented "classes" at all. Class names are indexed in memory by the DOM processor for efficient selection, but there is one significant difference between a class selector and an ID selector: IDs are unique across the whole document, but classes can occur more than once, shared amongst various elements. 
+
+Classes are represented in CSS by the class name prefixed with a period (.). Multiple classes can be selected upon within the same selector.
+
+Using the HTML example in the section above, to select only the products with the `new` class: `$dom["ul#productList li.new"]`. This will select two LIs. To be even more specific and only select `new` and `red` products: `$dom["ul#productList li.new.red"]`. This will select only one matching LI. 
 
 ## Attribute selectors
-// TODO.
+Tag names, IDs and classes are all indexed by the browser to allow for efficient selection, however sometimes it is required to select upon other attributes.
 
-## Hierarchical selectors
-// TODO.
-
+## Putting it all together
