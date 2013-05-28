@@ -31,14 +31,34 @@ For example, the following code will select a number of LI elements, and then lo
 
 public function go($api, $dom, $template, $tool) {
     $colourArray = array("Red", "Green", "Blue", "Orange", "Magenta", "White", "Black");
+
+    // Select a DomElCollection, containing a number of LI elements.
     $liList = $dom["ul#colourList li"];
 
+    // Loop over the DomElCollection, acting upon each LI element.
     foreach($liList as $li) {
+        // Select a SPAN element with a className of "colour".
         $span = $li["span.colour"];
+  
+        // Add a random colour (from the above array) to the className.
         $span->classList->add(
             array_rand($colourArray, 1)
         );
     }
 }
+
+// Produces a structure similar to this:
+<ul id="myList">
+    <li>
+        <span class="colour red">First element</span>
+    </li>
+    <li>
+        <span class="colour white">Second element</span>
+    </li>
+    <li>
+        <span class="colour blue">Third element</span>
+    </li>
+</ul>
+
 }#
 ```
