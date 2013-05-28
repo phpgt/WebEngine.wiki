@@ -47,6 +47,7 @@ public function go($api, $dom, $template, $tool) {
     }
 }
 
+/*
 // Produces a structure similar to this:
 <ul id="myList">
     <li>
@@ -59,6 +60,8 @@ public function go($api, $dom, $template, $tool) {
         <span class="colour blue">Third element</span>
     </li>
 </ul>
-
+*/
 }#
 ```
+
+The point in the code sample above is to show how elements can be selected from other elements, keeping the context of the parent.
