@@ -65,3 +65,12 @@ public function go($api, $dom, $template, $tool) {
 ```
 
 The point in the code sample above is to show how elements can be selected from other elements, keeping the context of the parent.
+
+> Mix up the order of elements in a page by using the `shuffle()` method on any `DomElCollection`.
+
+## Working with individual elements
+Not all situations work when methods on collections are applied to all contained elements - it is common to only want to manipulate a single element.
+
+Firstly, if you _know_ there is only one element within a collection, such as when querying for an element by ID, you can safely work with the returned DomElCollection knowing that there it only ever represents a single element.
+
+To work with single elements from within a collection, Much like you can create sub-queries by accessing the collection as an associative array (`$element[".sub-query"]`), DomElCollections can be accessed as an indexed array (`$element[0]`), exactly in the same way as a `[NodeList](https://developer.mozilla.org/en-US/docs/Web/API/NodeList)` can be traversed in JavaScript.
