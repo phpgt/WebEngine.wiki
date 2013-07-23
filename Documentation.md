@@ -1,29 +1,29 @@
 ## Introduction
-* [Intended use of PHP.Gt](intro-intened-use)
-* [Feature list](intro-feature-list)
-* [Server requirements](intro-server-requirements)
-* [Installation](intro-installation)
-* [Upgrading to a new version](intro-upgrading)
+* [Intended use of PHP.Gt](intro:Intened-use)
+* [Feature list](intro:Feature-list)
+* [Server requirements](intro:Server-requirements)
+* [Installation](intro:Installation)
+* [Upgrading to a new version](intro:Upgrading)
 
 ## Core concepts
-* [Application architecture](core-application-architecture)
-* [Manipulating the DOM](core-dom-manipulation)
-* [Page templates](core-templates)
-* [Accessing the API system](core-api-access)
-* [From request to response](core-request-response)
-* [Example application](core-example-application)
+* [Application architecture](core:Application-architecture)
+* [Manipulating the DOM](core:Dom-manipulation)
+* [Page templates](core:Templates)
+* [Accessing the API system](core:Api-access)
+* [From request to response](core:Request-response)
+* [Example application](core:Example-application)
 
 ## Structuring applications
-* [URL structure](structure-urls)
-* [Including common HTML (headers & footers)](structure-common-html)
-* [Common PageCode](structure-common-pagecode)
-* [Using PageTools](structure-pagetools)
-* [Dynamic HTML (common across multiple pages and directories)](structure-dynamic-html)
+* [URL structure](structure:Urls)
+* [Including common HTML (headers & footers)](structure:Common-html)
+* [Common PageCode](structure:Common-PageCode)
+* [Using PageTools](structure:PageTools)
+* [Dynamic HTML (common across multiple pages and directories)](structure:Dynamic-html)
 
 ## DOM usage
-* [DOM classes](dom-classes)
-* [CSS selectors](dom-css-selectors)
-* [DomElCollection object](dom-DomElCollection)
+* [DOM classes](dom:Classes)
+* [CSS selectors](dom:Css-selectors)
+* [DomElCollection object](dom:DomElCollection)
 * Creating and removing elements
 * DomEl properties and methods
 * Manipulating elements
@@ -33,7 +33,7 @@
 * Table Collections
 * Automatic deployment
 * Core tables
-* [Creating custom tables](db-custom-tables)
+* [Creating custom tables](db:Custom-tables)
 * Basic interaction (CRUD)
 
 ## Enhancing APIs
@@ -43,26 +43,26 @@
 
 ## Client-side development
 * Automatic compilation
-* [Gt.js JavaScript library](clientside-gtjs)
+* [Gt.js JavaScript library](clientside:Gtjs)
 * Gt.css user interface library
 * Using external libraries
 * Modular client side files
 
 ## Core Class reference
-* [Auth](class-auth)
+* [Auth](class:Auth)
 * Http
 
 ## Core PageTool reference
 * Analytics
-* [Blog](pagetool-blog)
+* [Blog](pagetool:Blog)
 * Content
 * Facebook
 * Navigation
 * PayPal
-* [User](pagetool-user)
+* [User](pagetool:User)
 
 ## Further reading
-* [[Coding guidelines]]
+* [Coding guidelines](further:Coding-guidelines)
 * Writing secure applications
 * Working on a project as a team
 * Contributing to PHP.Gt
