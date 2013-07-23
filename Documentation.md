@@ -1,29 +1,29 @@
 ## Introduction
-* [Intended use of PHP.Gt](intened-use)
-* [Feature list](feature-list)
-* [Server requirements](server-requirements)
-* [Installation](installation)
-* [Upgrading to a new version](upgrading)
+* [Intended use of PHP.Gt](intro-intened-use)
+* [Feature list](intro-feature-list)
+* [Server requirements](intro-server-requirements)
+* [Installation](intro-installation)
+* [Upgrading to a new version](intro-upgrading)
 
 ## Core concepts
-* [Application architecture](application-architecture)
-* [Manipulating the DOM](dom-manipulation)
-* [Page templates](templates)
-* [Accessing the API system](api-access)
-* [From request to response](request-response)
-* [Example application](example-application)
+* [Application architecture](core-application-architecture)
+* [Manipulating the DOM](core-dom-manipulation)
+* [Page templates](core-templates)
+* [Accessing the API system](core-api-access)
+* [From request to response](core-request-response)
+* [Example application](core-example-application)
 
 ## Structuring applications
-* [URL structure](url-structure)
-* [Including common HTML (headers & footers)](including-common-html)
-* [Common PageCode](common-pagecode)
-* [Using PageTools](using-pagetools)
-* [Dynamic HTML (common across multiple pages and directories)](dynamic-html)
+* [URL structure](structure-urls)
+* [Including common HTML (headers & footers)](structure-common-html)
+* [Common PageCode](structure-common-pagecode)
+* [Using PageTools](structure-pagetools)
+* [Dynamic HTML (common across multiple pages and directories)](structure-dynamic-html)
 
 ## DOM usage
 * [DOM classes](dom-classes)
-* [CSS selectors](CSS-selectors)
-* [DomElCollection object](DomElCollection)
+* [CSS selectors](dom-css-selectors)
+* [DomElCollection object](dom-DomElCollection)
 * Creating and removing elements
 * DomEl properties and methods
 * Manipulating elements
@@ -43,23 +43,23 @@
 
 ## Client-side development
 * Automatic compilation
-* [Gt.js JavaScript library](gtjs)
+* [Gt.js JavaScript library](clientside-gtjs)
 * Gt.css user interface library
 * Using external libraries
 * Modular client side files
 
 ## Core Class reference
-* [Auth](Class-Auth)
+* [Auth](class-auth)
 * Http
 
 ## Core PageTool reference
 * Analytics
-* [Blog](PageTool-Blog)
+* [Blog](pagetool-blog)
 * Content
 * Facebook
 * Navigation
 * PayPal
-* [User](PageTool-User)
+* [User](pagetool-user)
 
 ## Further reading
 * [[Coding guidelines]]
