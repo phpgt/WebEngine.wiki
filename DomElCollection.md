@@ -73,4 +73,12 @@ Not all situations work when methods on collections are applied to all contained
 
 Firstly, if you _know_ there is only one element within a collection, such as when querying for an element by ID, you can safely work with the returned DomElCollection knowing that there it only ever represents a single element.
 
-To work with single elements from within a collection, Much like you can create sub-queries by accessing the collection as an associative array (`$element[".sub-query"]`), DomElCollections can be accessed as an indexed array (`$element[0]`), exactly in the same way as a `[NodeList](https://developer.mozilla.org/en-US/docs/Web/API/NodeList)` can be traversed in JavaScript.
+To work with single elements from within a collection, Much like you can create sub-queries by accessing the collection as an associative array (`$element[".sub-query"]`), DomElCollections can be accessed as an indexed array (`$element[0]`), exactly in the same way as a [NodeList](https://developer.mozilla.org/en-US/docs/Web/API/NodeList) can be traversed in JavaScript.
+
+***
+
+This page shows how elements are handled within helper containers. On the next page you will learn how to create and remove elements directly, and use some helper functions to perform automatic element creation.
+
+[Next page - Creating and removing elements](Dom-create-remove-elements)
+
+[Back to documentation](Documentation)
