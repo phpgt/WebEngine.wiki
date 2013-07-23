@@ -50,7 +50,7 @@
 
 ## Core Class reference
 * [Auth](class:Auth)
-* Http
+* [Http](class:Http)
 
 ## Core PageTool reference
 * Analytics
