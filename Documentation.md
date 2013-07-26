@@ -1,5 +1,5 @@
 ## Introduction
-* [Intended use of PHP.Gt](intro:intended-use)
+* [Intended use of PHP.Gt](intro~intended-use)
 * [Feature list](intro:Feature-list)
 * [Server requirements](intro:Server-requirements)
 * [Installation](intro:Installation)
