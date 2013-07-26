@@ -1,1 +1,1 @@
-[Test link](Missing link)
+[Test link](Missing-link)
