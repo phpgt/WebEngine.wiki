@@ -1,2 +1,2 @@
 ## Introduction
-* [Intended use of PHP.Gt](intro)
+* [Intended use of PHP.Gt](intro\:intended-use)
