@@ -1,4 +1,4 @@
-> TODO: Complete this page.
+> This page is written to allow direct comparisons between frameworks, which is difficult to achieve as there is such variation from framework to framework. Some extra work is needed to complete this page.
 
 This page is intended to help research into PHP.Gt easier, or help comparisons with other similar software. The list below starts by conforming to the standard comparison table on [Wikipedia](http://en.wikipedia.org/wiki/Comparison_of_web_application_frameworks#PHP_2) and continues on to list all other notable features.
 
