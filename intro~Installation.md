@@ -9,16 +9,38 @@ Clone the repository into a directory that is publicly accessible over HTTP, and
 To begin creating an application's framework, you can use the phpgt shell script.
 
 ```
+PHP.Gt/setup
+```
+
+The setup command will install all required packages for a recommended setup, including:
+
+* PHP 5.4
+* MySQL 5.5
+* Lighttpd 1.4
+* Dnsmasq 2.65
+
+```
+PHP.Gt/test-setup
+```
+
+test-setup makes sure that your development system is ready to develop PHP.Gt applications. If you are planning to manually set up your development system, rather than using the automatic setup provided by the `setup` script, you can run `test-setup` to make sure all the required packages are installed.
+
+```
 PHP.Gt/create-app YourAppName
 ```
 
-There two scripts that you can use straight away:
+Creates the file structure for a blank application in the current directory (by default this is placed in a sibling directory to PHP.Gt. This application will not have a git repository created for it. You can do that manually, or use git to interact with PHP.Gt cloud console.
 
-* setup - Performs an initial setup on your system, installing all required software such as PHP, MySQL and a webserver.
-* create-app [YourAppName] - Creates the framework for a blank application in the current directory (by default this is placed in a sibling directory to PHP.Gt.
+```
+PHP.Gt/cloud UserName YourAppName
+```
+
+If you choose to create the scaffolding for an application in the cloud console, or have an existing PHP.Gt hosted application, this script will pull the application to your development machine, setting up git for automatic deployment.
+
+> More information on the cloud console and the automatic shell scripts will be added for v1.0.0 release.
 
 ***
 
-[Next page - Upgrading to a new version](upgrading)
+[Next page - Upgrading to a new version](intro~upgrading)
 
 [Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
