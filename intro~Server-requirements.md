@@ -12,7 +12,15 @@ The following list is what PHP.Gt aims to officially support in release 1.0.0:
 * MySQL 5.5 or higher
 * Unix-based or Windows operating systems
 
-## Rewrite rules
+## Automatic setup
+
+The `phpgt` shell script can be used to automatically set up a Lighttpd server using recommended settings, so the only action you need to do to create a new application is `phpgt create ApplicationName`. The shell script is under development, being released as part of the PHP.Gt cloud console in version 1.0.0.
+
+> More details about automatic setup will be written near to the release. 
+
+## Manual setup
+
+### Rewrite rules
 
 One of the webserver's main jobs is to tunnel all requests of your application through PHP.Gt's bootstrap script. This script makes sure the webserver is behaving correctly, builds up a collection of necessary data, and instantiates the codebase and your application.
 
@@ -49,7 +57,7 @@ Some examples of matches or non-matches:
 * `/Blog/2011/April/05/Its+my+birthday.html?Comments=Show` - Match
 * `/MyData.json?Method=Delete` - Match
 
-## Hosting locally
+### Hosting locally
 
 When working on PHP.Gt applications locally, any local domain can be used but the following setup is recommended:
 
@@ -59,9 +67,9 @@ When working on PHP.Gt applications locally, any local domain can be used but th
 * Local DNS server, or `/etc/hosts` entries resolve `*.dev.php.gt` domains to `localhost`.
 * Webserver rewrite rules map hostname to correct application directory (see below for example).
 
-## Example webserver configuration
+### Example webserver configuration
 
-### Lighttpd
+#### Lighttpd
 
 ```
 # Set a base webroot to add to per application.
@@ -75,7 +83,7 @@ $HTTP["host"] =~ "^(?:www\.)?(.*)\.dev\.php\.gt$" {
 }
 ```
 
-### Apache
+#### Apache
 ```
 # Required modules:
 # - mod_rewrite (for url rewrites/ RewriteRule, RewriteCond)
