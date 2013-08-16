@@ -7,7 +7,7 @@ For small teams, PHP.Gt can help your productivity by allowing database develope
 
 For larger teams, you will find that because of the modular architecture, the high level database decisions made by the DBA team will not have to affect the decisions of the application development team. This is the same for the relationship between the application development team and the designers and user interface developers.
 
-PHP.Gt is about exploiting you or your team's technical know-how by putting you in the most efficient environment possible.
+> PHP.Gt is about exploiting you or your team's technical know-how by putting you in the most efficient environment possible.
 
 ## Why was PHP.Gt developed?
 PHP.Gt is not just _another_ PHP framework. It offers an alternative solution for people who have made the decision that they don't want / need a traditional framework. This alternative solution is a set of tools designed to help developers get what's needed done, fast, by providing a mechanism to use the underlying technologies in their purest forms.
