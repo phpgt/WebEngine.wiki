@@ -12,8 +12,6 @@ The following list is what PHP.Gt aims to officially support in release 1.0.0:
 * MySQL 5.5 or higher
 * Unix-based or Windows operating systems
 
-All webserver and workstation setup can be performed automatically by using the shell script described in the [installation](installation) section, but below is a quick guide to how to manually set up applications.
-
 ## Rewrite rules
 
 One of the webserver's main jobs is to tunnel all requests of your application through PHP.Gt's bootstrap script. This script makes sure the webserver is behaving correctly, builds up a collection of necessary data, and instantiates the codebase and your application.
