@@ -21,19 +21,17 @@ Each application is served from a separate domain. For explanatory purposes, let
 A regular expression can be used to catched the required rule on the URL part of the URI:
 
 ```
-^/([^\.]*)(?:\.(htm(?:l?)|json|xml))?(?:\?(.*))?$
+^/(([^\.]+)(\.html|\.json)?)?(?:\?(.*))?$
 ```
 
 The regular expression acts as a matching rule, and can be broken down like this:
 
 * `^/` - the start of the URL, with a forward slash after the hostname.
-* `([^\.]*)` - Any number of any character, apart from a period.
-* `(?:\.` - A period, followed by ...
-* `(htm(?:l?)|json|xml)` - ... htm, html, json or xml.
-* `)?` - The match on file extension is made optional.
-* `(?:\?` - A question mark character (the query string) ...
-* `(.*)` - ... with any number of characters ...
-* `)?` - ... that is all optional.
+* `(([^\.]+)` - Any number of any character, apart from a period.
+* `(\.html|\.json|.xml)?` - Followed by an optional extension.
+* `)?` - ... all of which is optional.
+* `(?:\?` - The question mark, start of an optional querystring.
+* `(.*))?` - The optional querystring contents.
 * `$` - The end of the URL.
 
 There are three blocks within the regular expression that are caught to be passed to the script. These are indicated as parentheses-enclosed blocks. Some blocks are not caught, as indicated with the `?:` subpattern.
@@ -47,8 +45,19 @@ Some examples of matches or non-matches:
 * `/Directory` - Match
 * `/Directory/Page.html` - Match
 * `/Directory/Picture.jpg` - Non-match
+* `/robots.txt` - Non-match
 * `/Blog/2011/April/05/Its+my+birthday.html?Comments=Show` - Match
 * `/MyData.json?Method=Delete` - Match
+
+## Hosting locally
+
+When working on PHP.Gt applications locally, any local domain can be used but the following setup is recommended:
+
+* A shared webroot directory is used, typically in the user's home directory, such as `/home/user/Webroot/`
+* Within the webroot directory, the PHP.Gt codebase lives in `/PHP.Gt/` subdirectory.
+* Within the webroot directory, each application's codebase lives in a lower-case directory of the application's name, such as `/myblog/` or `/photogalleryapp/`
+* Local DNS server, or `/etc/hosts` entries resolve `*.dev.php.gt` domains to `localhost`.
+* Webserver rewrite rules map hostname to correct application directory (see below for example).
 
 ## Example webserver configuration
 
@@ -58,24 +67,13 @@ Some examples of matches or non-matches:
 # Set a base webroot to add to per application.
 server.document-root        = "/home/Username/Webroot/"
 
-# The rewrite rule will work over all applications.
-url.rewrite-once = ("^/([^\.]*)(?:\.(htm(?:l?)|json|xml))?(?:\?(.*))?$" => 
-                    "Go.php?url=$1&ext=$2&$3&$4")
-
-# Virtual hosts:
-$HTTP["host"] =~ "^(www\.)?example\.dev$" {
-    server.document-root += "Example/www"
-}
-else $HTTP["host"] =~ "^(www\.)?mywebsite\.dev$" {
-    server.document-root += "MyWebsite/www"
+$HTTP["host"] =~ "^(?:www\.)?(.*)\.dev\.php\.gt$" {
+    url.rewrite-once = (
+        "^/(([^\.]+)(\.html|\.json)?)?(?:\?(.*))?$" => "%1/www/Go.php?url=$1&$ext=$2&$3&$4",
+        "^/(.+)$" => "%1/www/$1"
+    )
 }
 
-# Non PHP.Gt applications will need the rewrite rule disbling:
-else $HTTP["host"] =~ "^(www\.)?myblog\.wordpress\.dev$" {
-    server.document-root += "MyBlog"
-    url.rewrite-once = 0
-}
-```
 ### Apache
 ```
 # Required modules:
