@@ -73,6 +73,7 @@ $HTTP["host"] =~ "^(?:www\.)?(.*)\.dev\.php\.gt$" {
         "^/(.+)$" => "%1/www/$1"
     )
 }
+```
 
 ### Apache
 ```
@@ -104,6 +105,6 @@ $HTTP["host"] =~ "^(?:www\.)?(.*)\.dev\.php\.gt$" {
 
 ***
 
-[Next page - Installation](installation)
+[Next page - Installation](intro~installation)
 
 [Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
