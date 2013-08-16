@@ -52,3 +52,7 @@ This tutorial introduces the *PHP.Gt Cloud Control Panel* which can be used to a
 This tutorial shows how *unit tests* and *git* can be used to push new versions of code to live webservers through the *PHP.Gt Cloud control panel*, and how you can *revert changes* on servers, and *migrate between database versions*.
 
 [View the Automatically deploying applications tutorial](tutorial~Auto-deployment)
+
+*****
+
+[Continue to the full documentation](Documentation)
