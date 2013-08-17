@@ -169,6 +169,6 @@ When building dynamic pages i.e. pages with content directly linked to an extern
 
 In the next section you will learn about templated elements and how they are used to help create dynamic pages, even with highly complicated markup.
 
-[Next page - Page templates](templates)
+[Next page - Page templates](core~Templates)
 
 [Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
