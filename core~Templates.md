@@ -87,6 +87,6 @@ As all templated elements are stored in an associative array, there can only eve
 
 Now that you know how to use templates, you can learn how to connect your website or application to a data source through the `$api` object. A combination of `$api` and `$template` usage makes fast application prototyping possible within PHP.Gt.
 
-[Next page - API access](api-access)
+[Next page - API access](core~Api-access)
 
 [Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
