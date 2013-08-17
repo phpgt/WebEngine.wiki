@@ -82,10 +82,12 @@ The footprint of an empty PageCode file looks like this:
 public function go($api, $dom, $template, $tool) {
 }
 
-}?>
+}#
 ```
 
-By convention, the class name is placed on the first line, directly after the opening `<?php` tag, and the closing brace for the class is placed before the closing `?>` tag. This is not a requirement - simply a preference by the PHP.Gt team to save as much horizontal space as possible, and make the important `go` function stand out.
+By convention, the class name is placed on the first line, directly after the opening `<?php` tag, and after the closing brace for the class is a hash. This is not a requirement - simply a preference by the PHP.Gt team to save as much horizontal space as possible, and make the important `go` function stand out.
+
+The hash is used as a visual aid to indicate the end of the class definition. Alternatively, the PHP closing tags could be used here (`?>`), but it is regarded bad practice to use closing tags within PHP-only files. [Read why here](http://stackoverflow.com/questions/4410704/why-would-one-omit-the-close-tag).
 
 PageCode files must declare a class named according to the page they represent, followed by "_PageCode", and the class must extend the built-in PageCode abstract class.
 
