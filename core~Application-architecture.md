@@ -4,7 +4,7 @@ A blank project
 ---------------
 The only file required to make an application run is the **Go.php** file that sits in the empty web root of your application. This file simply serves the purpose of loading the `Bootstrap.php` file within the PHP.Gt Framework directory. The reason we use `Go.php` instead of just pointing the webserver at the `Boostrap.php` file is so there is a clear public webroot that is **nested deeper in the directory structure than your code** or any PHP.Gt internals - this means that naughty people trying to get access to your code simply will not be able to, because the highest public directory they can see via HTTP is the public webroot with `Go.php`.
 
-As a convention, we will use the `www` sub-directory of your application's directory as the public webroot (where your webserver points to), although there is nothing to say you have to use the name `www` (or the name `Go`, for that matter).
+The `www` sub-directory of your application's directory is used as the public webroot (where your webserver points to), although there are no rules to what the index filename should be called. We recommend `Go.php` rather than the typical `Index.php` to avoid confusion when working on the actual `Index.php` PageCode file within your application.
 
 A blank project within PHP.Gt looks like this:
 
