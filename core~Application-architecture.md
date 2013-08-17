@@ -42,7 +42,7 @@ URL structure
 When requesting URLs to your application, PHP.Gt enforces **files are served, not directories**. Requesting a directory name in the URL uses the following convention to serve a file:
 
 * Attempts to serve the `Index.html` PageView within the requested directory.
-* Attempts to serve the file of that name within the current directory.
+* Attempts to serve the file of that name within the parent directory.
 * Ensures the case in the URL matches the case of the files/directories requested.
 
 Having one - and only one - point of entry for each PageView is a strict design decision in PHP.Gt. Therefore, requesting `http://example.com/` is **301 redirected** to `http://example.com/Index.html`, and `http://example.com/Directory` is 301 redirected to either `http://example.com/Directory/Index.html` or `http://example.com/Directory.html` (whichever one exists).
