@@ -1,4 +1,4 @@
-As you can see in the [Hello, World! tutorial](tut-hello-world), there really isn't that much required to get an application running in PHP.Gt.
+As you can see in the [Hello, World! tutorial](tutorial~Hello-world), there really isn't that much required to get an application running in PHP.Gt.
 
 A blank project
 ---------------
