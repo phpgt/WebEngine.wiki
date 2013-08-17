@@ -142,6 +142,6 @@ ApplicationRoot
 
 Now you know how to create HTML pages within your application, we can move on to learning about the DOM, and how to manipulate the original HTML from within PHP.
 
-[Next page - Manipulating the DOM](dom-manipulation)
+[Next page - Manipulating the DOM](core~DOM-manipulation)
 
 [Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
