@@ -32,10 +32,14 @@ PHP.Gt/create-app YourAppName
 Creates the file structure for a blank application in the current directory (by default this is placed in a sibling directory to PHP.Gt. This application will not have a git repository created for it. You can do that manually, or use git to interact with PHP.Gt cloud console.
 
 ```
-PHP.Gt/cloud UserName YourAppName
+PHP.Gt/cloud UserName YourAppName [BluePrints]
 ```
 
-If you choose to create the scaffolding for an application in the cloud console, or have an existing PHP.Gt hosted application, this script will pull the application to your development machine, setting up git for automatic deployment.
+Using the `cloud` command, new projects can be created, or existing projects can be cloned locally for development.
+
+If `YourAppName` already exists within the cloud console, it will be cloned to your development machine. If the application of that name does not exist, it will be created within the cloud console first, and then cloned to your development machine.
+
+When creating a new project using the `cloud` command, an optional Blueprints name can be requested, which will create a template project for one of many official PHP.Gt Blueprints, such as a blog, a photo gallery, an online shop, etc.
 
 > More information on the cloud console and the automatic shell scripts will be added for v1.0.0 release.
 
