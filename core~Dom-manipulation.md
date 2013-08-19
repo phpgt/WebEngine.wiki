@@ -71,7 +71,7 @@ public function go($api, $dom, $template, $tool) {
 }?>
 ```
 
-> As a rule of thumb, HTML elements should never be created or emitted from PHP code (apart from simple examples such as the above). It is best practice for the elements to always be extracted from the DOM and manipulated. To make this easier, PHP.Gt introduces [template elements](templates) to help build dynamic content such as lists.
+> As a rule of thumb, HTML elements should never be created or emitted from PHP code (apart from simple examples such as the above). It is best practice for the elements to always be extracted from the DOM and manipulated. To make this easier, PHP.Gt introduces [template elements](core~Templates) to help build dynamic content such as lists.
 
 The above example uses standards-based DOM manipulation, apart from the `remove()` method, called on the paragraph element when the querystring is not empty. 
 
