@@ -177,6 +177,6 @@ Now all the core concepts within PHP.Gt have been explained, it is a good idea t
 
 In the next section, the steps of a full request-response lifecycle are documented.
 
-[Next page - From request to response](request-response)
+[Next page - From request to response](core~Request-response)
 
 [Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
