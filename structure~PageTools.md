@@ -40,6 +40,6 @@ All public methods can be called as you would expect: `$tool["ToolName"]->method
 
 ***
 
-[Next page - Dynamic HTML](dynamic-html)
+[Next page - Dynamic HTML](structure~Dynamic-html)
 
 [Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
