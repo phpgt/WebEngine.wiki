@@ -6,7 +6,7 @@ The `$dom` object can queried using either CSS or XPath selectors. These queries
   * Syntax:  `$matchingElements = $dom->css("css selector string");`
   * Shorthand: `$matchingElements = $dom["css selector string"]; // Note the use of square brackets.`
 
-The current state of the CSS selection mechanism is up to (CSS level 2.1)[http://www.w3.org/TR/CSS21/]
+The current state of the CSS selection mechanism is up to [CSS level 2.1](http://www.w3.org/TR/CSS21/)
 
 ### Accessing the DOM via XPath
   * Syntax: `$matchingElements = $dom->xpath("xpathSelectorString");`
