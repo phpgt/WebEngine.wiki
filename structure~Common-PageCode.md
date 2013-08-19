@@ -89,6 +89,6 @@ When snippets of code seem to fit into reusable chunks, they can be extracted in
 
 ***
 
-[Next page - Using PageTools](using-pagetools)
+[Next page - Using PageTools](structure~PageTools)
 
 [Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
