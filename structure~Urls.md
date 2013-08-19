@@ -50,6 +50,6 @@ The response will be a correctly formatted JSON object or XML tree, depending on
 
 ***
 
-[Next page - Including comon HTML](including-common-html)
+[Next page - Including comon HTML](structure~Common-html)
 
 [Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
