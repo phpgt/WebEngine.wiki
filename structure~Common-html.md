@@ -88,6 +88,6 @@ The filepath can be relative to the currently requested PageView directory, or a
 
 This page shows how to re-use common snippets of HTML across multiple pages. In the next section, the same will be shown for code within PageCode classes.
 
-[Next page - Common PageCode](common-pagecode)
+[Next page - Common PageCode](structure~Common-PageCode)
 
 [Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
