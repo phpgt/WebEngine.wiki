@@ -31,7 +31,7 @@ private function compute($row) {
     // ...
 }
 
-}?>
+}#
 ```
 
 To allow the code snippet to be executed across all pages within our application, we can extract it and place it inside `_Common.php`, like so:
@@ -50,7 +50,7 @@ public function go($api, $dom, $template, $tool) {
     }
 }
 
-}?>
+}#
 ```
 
 ## Sub-directories and class names
