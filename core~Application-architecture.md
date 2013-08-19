@@ -39,7 +39,7 @@ To create the first page within your application, you will need to create an HTM
 
 URL structure
 -------------
-When requesting URLs to your application, PHP.Gt enforces **files are served, not directories**. Requesting a directory name in the URL uses the following convention to serve a file:
+When requesting URLs to your application, PHP.Gt enforces that **files are served, not directories**. Requesting a directory name in the URL uses the following convention to serve a file:
 
 * Attempts to serve the `Index.html` PageView within the requested directory.
 * Attempts to serve the file of that name within the parent directory.
