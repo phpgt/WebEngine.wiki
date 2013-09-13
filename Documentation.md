@@ -16,8 +16,8 @@
 ## Structuring applications
 * [URL structure](structure~Urls)
 * [Including common HTML (headers & footers)](structure~Common-html)
-* [Client-side assets and the Manifest](structure~Manifest)
 * [Common PageCode](structure~Common-PageCode)
+* [Client-side assets and the Manifest](structure~Manifest)
 * [Using PageTools](structure~PageTools)
 * [Dynamic HTML (common across multiple pages and directories)](structure~Dynamic-html)
 
