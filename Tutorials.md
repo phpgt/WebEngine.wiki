@@ -43,12 +43,12 @@ In this tutorial, the test-driven development techniques from the previous tutor
 
 [View the Behaviour driven development tutorial](tutorial~Behavioural-driven-development)
 
-## Starting out with PHP.Gt Cloud
+## Starting out with PHP.Gt Cloud Console
 This tutorial introduces the **PHP.Gt Cloud Console** which can be used to automatically **host your code repositories** and **serve your applications** to the internet.
 
 [View the Starting out with PHP.Gt Cloud tutorial](tutorial~Cloud-Console)
 
-## Automatically deploying applications
+## Continuous integration
 This tutorial shows how **unit tests** and **git** can be used to push new versions of code to live webservers through the **PHP.Gt Cloud console**, and how you can **revert changes** on servers, and **migrate between database versions**.
 
 [View the Automatically deploying applications tutorial](tutorial~Auto-deployment)
