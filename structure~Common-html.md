@@ -71,9 +71,9 @@ If at any point down the directory hierarchy a _Header or _Footer is found, the 
 ```
 
 ## StyleSheet and JavaScript files in the `<head>`
-StyleSheets should always be placed in the head element, so that the website's style is actually loaded in the browser before the page is rendered, but there are arguments whether or not to always load JavaScript in the head.
+It is regarded good practice to put all StyleSheets in the head element, so that the website's style is actually loaded in the browser before the page is rendered, but [there are arguments whether or not to always load JavaScript in the head](http://developer.yahoo.com/performance/rules.html#js_bottom).
 
-Within PHP.Gt applications, all StyleSheet and JavaScript files should be placed in the head element, as this comes with many benefits:
+Within PHP.Gt applications, it is good practice (but not enforced) to *put all StyleSheet and JavaScript files in the head element*, as this comes with many benefits:
 
 * This ensures that your client-side assets are loaded once, and only once, for _all_ page requests.
 * Multiple css and js files can be combined into one, and compiled/minified for smaller, obfuscated downloads.
