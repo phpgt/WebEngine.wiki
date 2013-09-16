@@ -70,19 +70,18 @@ If at any point down the directory hierarchy a _Header or _Footer is found, the 
 - - Page.html
 ```
 
-## Using @include to include other files' contents
+## StyleSheet and JavaScript files in the `<head>`
+StyleSheets should always be placed in the head element, so that the website's style is actually loaded in the browser before the page is rendered, but there are arguments whether or not to always load JavaScript in the head.
 
-Within any HTML PageView, the following syntax can be used to include text from an external file, usually still within the PageView directory tree.
+Within PHP.Gt applications, all StyleSheet and JavaScript files should be placed in the head element, as this comes with many benefits:
 
-```
-@include(/Path/To/File.inc)
-```
+* This ensures that your client-side assets are loaded once, and only once, for _all_ page requests.
+* Multiple css and js files can be combined into one, and compiled/minified for smaller, obfuscated downloads.
+* Server-side processing can be utilised - including Sass pre-processing and JavaScript requires.
 
-The whole text, staring from the `@` character and ending on the `)` character will be directly replaced with the contents of the referenced file.
+[Read more about Sass usage here](clientside~Sass).
 
-The filepath can be relative to the currently requested PageView directory, or absolute to the root PageView directory. It is also possible to use the `..` mechanism to traverse through directories if required, subject to the constraints of your webserver. Note that no semicolon or quotes are used.
-
-> This method of manipulating page contents is not recommended for building large pages or as a way of simplifying HTML files. The point in this feature is to allow externally included common content (such as a list of `<script>` resources, for example) without having to rely on any PHP code. If you find yourself using the @include method regularly, there is probably a better way to accomplish the task such as DOM manipulation, _Header and _Footer files, _Dynamic HTML or _Common PageCode.
+[Read more about JavaScript usage here](clientside~JavaScript).
 
 ***
 
