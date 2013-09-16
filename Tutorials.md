@@ -51,7 +51,7 @@ This tutorial introduces the **PHP.Gt Cloud Console** which can be used to autom
 ## Continuous integration
 This tutorial shows how **unit tests** and **git** can be used to push new versions of code to live webservers through the **PHP.Gt Cloud console**, and how you can **revert changes** on servers, and **migrate between database versions**.
 
-[View the Automatically deploying applications tutorial](tutorial~Auto-deployment)
+[View the Continuous Integration tutorial](tutorial~Continuous-integration)
 
 *****
 
