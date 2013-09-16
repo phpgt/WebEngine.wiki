@@ -22,3 +22,9 @@ This final beta release will open the Cloud Console for public use, still in bet
 
 ## Version 1 release - ???
 Version 1 will be feature complete and fully tested for known bugs, acting as a long-term release. Production websites will be hosted through the Cloud Console and feature requests will be put into a new cycle of alpha-beta-release schedules. Each collection of new features and improvements will be released as regularly as possible. Version 2 will not be developed towards, as when there is need for version 2 it will be developed on a new branch, as a separate product. Cloud Console will give users the option of which release version of PHP.Gt to use for each hosted project.
+
+***
+
+[Take the tutorials](Tutorials)
+
+[Read the documentation](Documentation)
