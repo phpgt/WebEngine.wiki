@@ -10,6 +10,7 @@ When you are familiar with PHP.Gt concepts, continue onto the documentation for 
 
 * [[Tutorials]].
 * [[Documentation]].
+* [[Cloud-Console]].
 
 ***
 
