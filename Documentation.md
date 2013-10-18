@@ -52,6 +52,7 @@
 ## Core Class reference
 * [Auth](class~Auth)
 * [Http](class~Http)
+* [Log](class~Log)
 
 ## Core PageTool reference
 * Analytics
