@@ -6,5 +6,36 @@ The `Log` class allows code to write log messages from anywhere in the applicati
 * Format of text logged out can be changed by modifying a pattern.
 
 ## Basic usage 
+To begin logging out from your application, there is no need for any configuration files. The `Log` class can be called from any point within your application to obtain a `Logger` instance.
+
+```
+$logger = Log::get();
+$logger->info("Your log message");
+// Creates Default.log, writes line in the following format:
+// "1970-01-01 12:00:00 INFO [/home/user/Webroot/AppName/File.php :13] Your log message"
+```
+
+## Obtaining a `Logger` instance
+It is possible to create multiple Loggers within the same application by naming the logs in the `get` function. This allows all Loggers to be controlled globally by the Log config file, but output to individual named log files.
+
+## Levels of logs
+The following list shows each type of log level, in order of importance:
+
+* FATAL - Severe events, typically causing the application to abort.
+* ERROR - Non-fatal, but high-importance errors.
+* WARN - Potentially harmful situations.
+* INFO - Abstract informational messages; progress or application status.
+* DEBUG - Low-level abstraction of debugging information.
+* TRACE - Low-level, high-grain logging.
+
+Different environments can be set up to log up to a certain log level in the log config file.
+
+## Log config file
+The log config file is optional, but can be used to set the following variables:
+
+* Log level - The maximum level to log. Int between 0 and 5, or the name of the level. Default: 5.
+* Path - Absolute path of directory to create log file. Default: APPROOT.
+* Date pattern - [Date pattern](http://php.net/manual/en/function.date.php) to log each line with. Default: "Y-m-d H:i:s".
+* Message format - Message pattern to log each line with. Default: "%DATETIME% %LEVEL% [%FILE% :%LINE%]\t%MESSAGE%\n".
 
 // TODO.
