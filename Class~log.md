@@ -44,9 +44,9 @@ An example config class:
 
 ```php
 <?php class Log_Config extends Config {
-public static \$logLevel = "INFO";
-public static \$path = "/var/log/phpgt";
-public static \$datePattern = "d/m/Y H:i:s";
-public static \$messageFormat = "%DATETIME% %LEVEL% Your log: %MESSAGE%\n";
+public static $logLevel = "INFO";
+public static $path = "/var/log/phpgt";
+public static $datePattern = "d/m/Y H:i:s";
+public static $messageFormat = "%DATETIME% %LEVEL% Your log: %MESSAGE%\n";
 }#
 ```
