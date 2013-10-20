@@ -29,3 +29,6 @@ public function go($api, $dom, $template, $tool) {
 
 }#
 ```
+
+## Creating a full login experience using the `User` class
+// Todo.
