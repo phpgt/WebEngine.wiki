@@ -37,6 +37,7 @@ The log config file is optional, but can be used to set the following variables:
 * Path - Absolute path of directory to create log file. Default: APPROOT.
 * Date pattern - [Date pattern](http://php.net/manual/en/function.date.php) to log each line with. Default: "Y-m-d H:i:s".
 * Message format - Message pattern to log each line with. Default: "%DATETIME% %LEVEL% [%FILE% :%LINE%]\t%MESSAGE%\n".
+* Class black/white list - Which classes to, or not to, allow logs to be written from. A black and white list can't be used in conjunction with one another. Default: empty array.
 
 The config file should be placed at "APPROOT/Config/Log_Config.cfg.php", and should contain the declaration of the `Log_Config` class, extending `Config`. Each variable that requires overriding should be declared as a static variable in the class, the rest will be done for you.
 
@@ -48,5 +49,7 @@ public static $logLevel = "INFO";
 public static $path = "/var/log/phpgt";
 public static $datePattern = "d/m/Y H:i:s";
 public static $messageFormat = "%DATETIME% %LEVEL% Your log: %MESSAGE%\n";
+public static $classBlackList = array();
+public static $classWhiteList = array();
 }#
 ```
