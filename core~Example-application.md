@@ -35,7 +35,7 @@ In the PageView subdirectory of the newly created AddressBook directory, an Inde
 <!doctype html>
 <html>
 <head>
-    <meta charset="utf-8">
+    <meta charset="utf-8" />
     <title>Address Book : PHP.Gt example</title>
 </head>
 <body>
@@ -221,7 +221,7 @@ There are only ever 5 actions on the database that can be triggered from the app
 4. Update a contact's fields.
 5. Delete a contact.
 
-Each of these five actions will have its own aptly named SQL file in the same `Contact` directory. The SQL files will be called `Create.sql`, `GetAll.sql`, `GetById.sql`, `Update.sql` and `Delete.sql` respectively.
+Each of these five actions will have its own aptly named SQL file in the same `Contact` directory. The SQL files will be called `Create.sql`, `GetAll.sql`, `GetByID.sql`, `Update.sql` and `Delete.sql` respectively.
 
 The contents of these SQL actions are as follows:
 
