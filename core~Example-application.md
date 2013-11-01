@@ -112,10 +112,10 @@ The HTML body below the header is now updated to this:
 ```html
 <ul id="list">
 	<li data-template-no="Contact">
-                <a href="?ID=">
-		        <span class="firstName">Firstname</span>
-		        <span class="lastName">Lastname</span>
-                </a>
+		<a href="?ID=">
+			<span class="firstName">Firstname</span>
+			<span class="lastName">Lastname</span>
+		</a>
 	</li>
 </ul>
 
