@@ -370,7 +370,7 @@ public function go($api, $dom, $template, $tool) {
 	}
 }
 
-}?>
+}#
 ```
 
 We now have a basic working example application. The user can add a new record, and then view it by the ID. However, the list of contacts still needs building, so before breaking down the example code above, we will output the list of database records.
