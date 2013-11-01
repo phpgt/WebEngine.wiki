@@ -6,10 +6,10 @@ The application built here is a database-driven address book. You can use the ap
 Using the `phpgt` command, it is possible to create a new empty application from the terminal with the following command:
 
 ```
-phpgt create AddressBook addressbook.example.php.gt.dev
+phpgt create AddressBook
 ```
 
-The command creates the AddressBook directory within your webroot, and creates a webserver virtual host on the supplied domain. Because the address book application will be hosted at http://addressbook.example.php.gt, a simple convention to use on the development workstation is to add ".dev" to the end of the URI. There is no rule to what you should use as your development URI however.
+The command creates the AddressBook directory within your Web Root, and hooks it up to a webserver virtual host on the supplied domain. A simple but useful convention to use on development workstations is to use the ".dev.php.gt" domain, because this has a public-facing DNS record of 127.0.0.1, and helps third-party services like OAuth to trust your app. There are no rules to what you should use as your development URI however.
 
 The bootstrapped files in the empty project have been committed to a new git repository, so the next step is usually to set up remote tracking on the git repository.
 
@@ -29,7 +29,7 @@ Now the basic layout has been designed, the detail can be added as a rough HTML 
 
 The top bar will be a `<header>` element, the left panel will be a `<ul>` element, and the right panel will be a `<form>` because it will be used to edit the contact.
 
-In the PageView subdirectory of the newly created AddressBook directory, an Index.html page will be created. Index.html will be the page that is requested from http://addressbook.example.php.gt.dev
+In the PageView subdirectory of the newly created AddressBook directory, an Index.html page will be created. Index.html will be the page that is requested from http://addressbook.dev.php.gt
 
 ```html
 <!doctype html>
@@ -42,7 +42,7 @@ In the PageView subdirectory of the newly created AddressBook directory, an Inde
 
 <header>
     <h1>Address Book</h1>
-    <form method="post">
+    <form>
         <button name="ID" value="0">Add</button>
     </form>
 </header>
@@ -147,7 +147,7 @@ The HTML body below the header is now updated to this:
 </form>
 ```
 
-To layout the elements in a better style, the following CSS was used:
+To layout the elements, the following CSS was used:
 
 ```css
 ul#list li {
@@ -241,7 +241,7 @@ insert into Contact (
 	:email,
 	:twitter,
 	:address
-))
+)
 ```
 
 ```sql
@@ -254,7 +254,7 @@ from
 	Contact
 order by
 	firstName,
-	lastName;
+	lastName
 ```
 
 ```sql
@@ -270,7 +270,7 @@ from
 	Contact
 where
 	ID = :ID
-limit 1;
+limit 1
 ```
 
 ```sql
@@ -285,7 +285,7 @@ set
 	address = :address
 where
 	ID = :ID
-limit 1;
+limit 1
 ```
 
 ```sql 
@@ -293,7 +293,7 @@ limit 1;
 delete from Contact
 where
 	ID = :ID
-limit 1;
+limit 1
 ```
 
 ## Step 5: Connecting the form to the database
