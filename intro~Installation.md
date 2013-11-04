@@ -9,7 +9,7 @@ Clone the repository into a directory that is publicly accessible over HTTP, and
 To begin creating an application's framework, you can use the phpgt shell script.
 
 ```
-PHP.Gt/setup
+PHP.Gt/Install
 ```
 
 The setup command will guide you through installing all required packages for a recommended setup, including:
