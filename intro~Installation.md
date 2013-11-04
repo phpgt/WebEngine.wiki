@@ -12,7 +12,7 @@ To begin creating an application's framework, you can use the phpgt shell script
 PHP.Gt/Install
 ```
 
-The setup command will guide you through installing all required packages for a recommended setup, including:
+The install script will guide you through installing all required packages for a recommended setup, including:
 
 * PHP 5.5
 * MySQL 5.5
@@ -20,10 +20,10 @@ The setup command will guide you through installing all required packages for a 
 * Dnsmasq 2.65
 
 ```
-phpgt test-setup
+phpgt status
 ```
 
-test-setup makes sure that your development system is ready to develop PHP.Gt applications. If you are planning to manually set up your development system, rather than using the automatic setup provided by the `setup` script, you can run `test-setup` to make sure all the required packages are installed.
+`status` makes sure that your development system is ready to develop PHP.Gt applications. If you are planning to manually set up your development system, rather than using the automatic setup provided by the `Install` script, you can run `status` to make sure all the required packages are installed.
 
 ```
 phpgt create YourAppName
