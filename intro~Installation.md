@@ -1,7 +1,7 @@
-## Set 1: Install PHP
-You will need at least PHP 5.5 installed to develop in PHP.Gt.
+## Step 1: Install PHP
+You will need at least PHP 5.4 installed to develop in PHP.Gt, along with the `cli` package
 
-* **For Debian / Ubuntu:** // TODO
+* **For Debian / Ubuntu:** `apt-get install php5 php5-cli`
 * **For Mac OSX:** // TODO
 * **For Windows:** // TODO
 
