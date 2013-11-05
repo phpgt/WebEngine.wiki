@@ -1,29 +1,45 @@
-The first step to installing PHP.Gt on a server or workstation is to clone the git repository.
+## Set 1: Install PHP
+You will need at least PHP 5.5 installed to develop in PHP.Gt.
 
+* *For Debian / Ubuntu:* 
+* *For Mac OSX:* 
+* *For Windows:* 
+
+## Step 2: Install your web server
+The following web servers have been tested to support PHP.Gt:
+
+* Lighttpd 1.4
+* Apache 2.4
+* PHP inbuilt web-server (do not use for production).
+
+First, decide on where your want your development server's webroot to live. A recommended location is "Webroot" directory within your user's home directory, for example: /home/yourname/Webroot, but there is no requirement to where this lives (as long as you can access it). Create the webroot directory first, then install your server of choice.
+
+### Installing Lighttpd
+
+* *For Debian / Ubuntu:* `apt-get install lighttpd`
+* *For Mac OSX:* Using [Homebrew](http://brew.sh/), lighttpd can be installed with the following command: `brew install lighttpd`
+* *For Windows:* The WLMP project hosts a Windows specific binary of Lighttpd. http://wlmp-project.net/downloads.php?cat=lighty
+
+To set up Lighttpd, you will need to edit `lighttpd.conf` (located at `/etc/lighttpd/lighttpd.conf` on Linux-based systems _WHERE IS IT ON OTHER SYSTEMS?_). The following changes need to be made:
+
+1) Modules `mod_rewrite` and `mod_fastcgi` need enabling.
+2) `server.document-root` needs setting to your webroot.
+3) `index-file.names` needs `Go.php` adding.
+4) `fastcgi.server` needs linking to your php binary & socket.
+5) Virtual hosts need setting up to pass valid requests to PHP.Gt applications.
+
+## Install MySQL
+
+// TODO.
+
+## Install PHP.Gt
 ```
-git clone https://github.com/BrightFlair/PHP.Gt.git
+git clone https://github.com/BrightFlair/PHP.Gt
 ```
-
-Clone the repository into a directory that is publicly accessible over HTTP, and you can start building your applications straight away. You can create the directory structures for your applications yourself, or begin using the PHP.Gt shell script for automation.
-
-To begin creating an application's framework, you can use the phpgt shell script.
 
 ```
 PHP.Gt/Install
 ```
-
-The install script will guide you through installing all required packages for a recommended setup, including:
-
-* PHP 5.5
-* MySQL 5.5
-* Lighttpd 1.4
-* Dnsmasq 2.65
-
-```
-phpgt status
-```
-
-`status` makes sure that your development system is ready to develop PHP.Gt applications. If you are planning to manually set up your development system, rather than using the automatic setup provided by the `Install` script, you can run `status` to make sure all the required packages are installed.
 
 ```
 phpgt create YourAppName
