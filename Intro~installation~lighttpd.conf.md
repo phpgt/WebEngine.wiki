@@ -1,3 +1,4 @@
+```
 server.modules = (
 	"mod_access",
 	"mod_alias",
@@ -54,3 +55,4 @@ else $HTTP["host"] =~ "^(?:www\.)?(.*)\.dev\.php\.gt$" {
 		"^/(.+)$" => "%1/www/$1"
 	)
 }
+```
