@@ -22,11 +22,11 @@ First, decide on where your want your development server's webroot to live. A re
 
 To set up Lighttpd, you will need to edit `lighttpd.conf` (located at `/etc/lighttpd/lighttpd.conf` on Linux-based systems _WHERE IS IT ON OTHER SYSTEMS?_). The following changes need to be made:
 
-1) Modules `mod_rewrite` and `mod_fastcgi` need enabling.
-2) `server.document-root` needs setting to your webroot.
-3) `index-file.names` needs `Go.php` adding.
-4) `fastcgi.server` needs linking to your php binary & socket.
-5) Virtual hosts need setting up to pass valid requests to PHP.Gt applications.
+1. Modules `mod_rewrite` and `mod_fastcgi` need enabling.
+2. `server.document-root` needs setting to your webroot.
+3. `index-file.names` needs `Go.php` adding.
+4. `fastcgi.server` needs linking to your php binary & socket.
+5. Virtual hosts need setting up to pass valid requests to PHP.Gt applications.
 
 ## Install MySQL
 
