@@ -5,7 +5,7 @@ You will need at least PHP 5.4 installed to develop in PHP.Gt, along with the `c
 * **For Mac OSX:** // TODO
 * **For Windows:** // TODO
 
-## Step 2: Install your web server
+## Step 2: Install a web server
 The following web servers have been tested to support PHP.Gt:
 
 * Lighttpd 1.4
@@ -20,13 +20,15 @@ First, decide on where your want your development server's webroot to live. A re
 * **For Mac OSX:** Using [Homebrew](http://brew.sh/), lighttpd can be installed with the following command: `brew install lighttpd` (note that you also need Apple Developer Tools installed).
 * **For Windows:** The WLMP project hosts a Windows specific binary of Lighttpd. http://wlmp-project.net/downloads.php?cat=lighty
 
-To set up Lighttpd, you will need to edit `lighttpd.conf` (located at `/etc/lighttpd/lighttpd.conf` on Linux-based systems _WHERE IS IT ON OTHER SYSTEMS?_). The following changes need to be made:
+To set up Lighttpd, you will need to edit `lighttpd.conf` (located at `/etc/lighttpd/lighttpd.conf` on Linux-based systems). The following changes need to be made:
 
 1. Modules `mod_rewrite` and `mod_fastcgi` need enabling.
 2. `server.document-root` needs setting to your webroot.
 3. `index-file.names` needs `Go.php` adding.
 4. `fastcgi.server` needs linking to your php binary & socket.
 5. Virtual hosts need setting up to pass valid requests to PHP.Gt applications.
+
+Check out the [Lighttpd example configuration file](intro~Installation~Lighttpd.conf) as an example.
 
 ## Install MySQL
 
