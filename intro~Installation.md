@@ -1,9 +1,9 @@
 ## Set 1: Install PHP
 You will need at least PHP 5.5 installed to develop in PHP.Gt.
 
-* *For Debian / Ubuntu:* 
-* *For Mac OSX:* 
-* *For Windows:* 
+* **For Debian / Ubuntu:** // TODO
+* **For Mac OSX:** // TODO
+* **For Windows:** // TODO
 
 ## Step 2: Install your web server
 The following web servers have been tested to support PHP.Gt:
@@ -16,9 +16,9 @@ First, decide on where your want your development server's webroot to live. A re
 
 ### Installing Lighttpd
 
-* *For Debian / Ubuntu:* `apt-get install lighttpd`
-* *For Mac OSX:* Using [Homebrew](http://brew.sh/), lighttpd can be installed with the following command: `brew install lighttpd`
-* *For Windows:* The WLMP project hosts a Windows specific binary of Lighttpd. http://wlmp-project.net/downloads.php?cat=lighty
+* **For Debian / Ubuntu:** `apt-get install lighttpd`
+* **For Mac OSX:** Using [Homebrew](http://brew.sh/), lighttpd can be installed with the following command: `brew install lighttpd`
+* **For Windows:** The WLMP project hosts a Windows specific binary of Lighttpd. http://wlmp-project.net/downloads.php?cat=lighty
 
 To set up Lighttpd, you will need to edit `lighttpd.conf` (located at `/etc/lighttpd/lighttpd.conf` on Linux-based systems _WHERE IS IT ON OTHER SYSTEMS?_). The following changes need to be made:
 
