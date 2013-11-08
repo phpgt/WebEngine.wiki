@@ -25,7 +25,7 @@ On top of [all properties and methods of the native `DOMDocument` class](http://
 The `Dom` is passed to all `go()` methods as the `$dom` parameter.
 
 ## `DomEl`
-A wrapper to PHP's native DOMElement. Helper methods have been added, but all methods and properties of the native DOMElement are still accessible.
+A wrapper to PHP's native DOMElement. Helper methods have been added, but all methods and properties of the [native PHP DOMElement](http://uk3.php.net/manual/en/class.domelement.php) are still accessible.
 
 When elements of the DOM are returned by querying the `$dom` object using CSS or XPath, they are always instances of the `DomEl` class, however they are usually contained within `DomElCollection` objects (see below).
 
