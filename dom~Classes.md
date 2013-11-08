@@ -38,13 +38,12 @@ Methods exposed on the `DomEl` class:
 * `appendChildAfter($childEl)` - Adds a node directly after the node on which this method was called.
 * `appendArray($data, $element, $attrArray = array(), $textKey = null)` - Creates multiple child elements within the parent on which the method is called. The number of elements created matches the number of elements in the provided `$data` array. The type of element created is specified as a string (tag name) or element reference as `$element`. The attributes on the new elements to be created are listed in an associative array, `$attrArray`, where the array key will be used as the attribute name and the array value will be used to match on the key of `$data`. `$textKey` specified what `$data` key to use as the textContent of the created element.
 * `hasAttribute($attr)` - Returns a boolean value indicating whether the specified element has the specified attribute or not.
-* `injectAttribute($attr, $substr, $replacement)` - 
-* `insertBefore() - `
-* `remove()` - 
-* `removeAttribute($attr)` -
-* `removeChildren()` - 
-* `setAttribute($attr, $value)` - 
-* `replace($replaceWith)` - 
+* `injectAttribute($attr, $substr, $replacement)` - Replaces any matches of `$substr` with `$replacement` in the element's `$attr` attribute value.
+* `remove()` - Removes the element from the tree it belongs to.
+* `removeAttribute($attr)` - Removes an attribute from the specified element.
+* `removeChildren()` - Removes all children from the specified element (empties the tree).
+* `setAttribute($attr, $value)` - Sets an attribute on the specified element.
+* `replace($replaceWith)` - Replaces the specified element with `$replaceWith`, removing the specified element from the tree.
 
 ## `DomElCollection`
 This class represents a collection of 1 or more Dom Elements, but behaves differently to standard DOMNodeLists: All of the properties and methods of the contained `DomEl` objects are accessible through the `DomElCollection` instance, as if you were accessing the `DomEl` itself/themselves.
