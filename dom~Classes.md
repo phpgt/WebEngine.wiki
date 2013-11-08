@@ -31,13 +31,13 @@ When elements of the DOM are returned by querying the `$dom` object using CSS or
 
 Methods exposed on the `DomEl` class:
 
-* `appendChild($childEl)` - 
-* `cloneNode($deep = true)` - 
-* `prependChild($childEl)` - 
-* `appendChildBefore($childEl)` -
-* `appendChildAfter($childEl)` - 
-* `appendArray($data, $element, $attrArray = array(), $textKey = null)` - 
-* `hasAttribute($attr)` - 
+* `appendChild($childEl)` - Adds a node to the end of the list of children of a specified parent node. If the node already exists it is removed from current parent node, then added to the new parent node.
+* `cloneNode($deep = true)` - Returns a duplicate of the node on which this method was called. $deep is set to true if the children of the node should also be cloned, or false to clone only the specified node.
+* `prependChild($childEl)` - Adds a node to the start of the list of children of a specified parent node. If the node already exists it is removed from the current parent node, then added to the new parent node.
+* `appendChildBefore($childEl)` - Adds a node directly before the node on which this method was called.
+* `appendChildAfter($childEl)` - Adds a node directly after the node on which this method was called.
+* `appendArray($data, $element, $attrArray = array(), $textKey = null)` - Creates multiple child elements within the parent on which the method is called. The number of elements created matches the number of elements in the provided `$data` array. The type of element created is specified as a string (tag name) or element reference as `$element`. The attributes on the new elements to be created are listed in an associative array, `$attrArray`, where the array key will be used as the attribute name and the array value will be used to match on the key of `$data`. `$textKey` specified what `$data` key to use as the textContent of the created element.
+* `hasAttribute($attr)` - Returns a boolean value indicating whether the specified element has the specified attribute or not.
 * `injectAttribute($attr, $substr, $replacement)` - 
 * `insertBefore() - `
 * `remove()` - 
