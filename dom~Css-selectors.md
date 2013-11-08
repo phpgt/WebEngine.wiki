@@ -64,6 +64,6 @@ This selector matches the combination of two selectors, noted with the comma sep
 
 This page shows how to select certain elements from the DOM. What is returned by the `$dom` object in PHP is always a `DomElCollection`. On the next page you will learn how to use the DomElCollection to manipulate the DOM and build dynamic web pages.
 
-[Next page - DomElCollection](DomElCollection)
+[Next page - DomElCollection](dom~DomElCollection)
 
 [Back to documentation](Documentation)
