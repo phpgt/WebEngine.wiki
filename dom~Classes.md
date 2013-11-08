@@ -89,6 +89,6 @@ Methods exposed on the `DomElCollection` class:
 
 This page shows how to manipulate the DOM using standard techniques, the next page shows how to use CSS selectors to query the DOM and obtain references to elements.
 
-[Next page - CSS selectors](CSS-selectors)
+[Next page - CSS selectors](dom~css-selectors)
 
 [Back to documentation](https://github.com/g105b/PHP.Gt/wiki/Documentation)
