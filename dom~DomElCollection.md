@@ -79,6 +79,6 @@ To work with single elements from within a collection, Much like you can create 
 
 This page shows how elements are handled within helper containers. On the next page you will learn how to create and remove elements directly, and use some helper functions to perform automatic element creation.
 
-[Next page - Creating and removing elements](Dom-create-remove-elements)
+[Next page - Creating and removing elements](dom~create-remove-elements)
 
 [Back to documentation](Documentation)
