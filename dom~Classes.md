@@ -13,7 +13,7 @@ The first purpose of the `Dom` object is automatic parsing of the PageView files
 
 This is the object that is actually passed into all `go()` method calls as the `$dom` object, and can be treated as a native PHP `DOMDocument` with extended methods and properties. The class doesn't _actually_ inherit from the `DOMDocument` class, instead it exposes the properties and methods of the underlying object through [magic methods](http://php.net/manual/en/language.oop5.magic.php) (`_call`, `_get` and `_set`).
 
-On top of all properties and methods of the native `DOMDocument` class, PHP.Gt's `Dom` class exposes:
+On top of [all properties and methods of the native `DOMDocument` class](http://uk3.php.net/manual/en/class.domdocument.php), PHP.Gt's `Dom` class exposes:
 
 * `offsetGet($selector, $contextNode = null, $overrideXpath = false)` - Returns a list of DOM elements (type DomEl) that match the provided CSS selector. This function converts the CSS query selector to an XPath query. If `$overrideXpath` is true, $selector is treated as an XPath query and isn't converted. Because `Dom` implementes `ArrayAccess`, array notation can be used to query using CSS selectors.
 * `offsetSet($selector, $value)` - replaces zero or more elements matching the given CSS selector with another element.
