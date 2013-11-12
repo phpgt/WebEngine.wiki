@@ -34,7 +34,7 @@ Different environments can be set up to log up to a certain log level in the log
 The log config file is optional, but can be used to set the following variables:
 
 * Log level - The maximum level to log. Int between 0 and 5, or the name of the level. Default: 5.
-* Path - Absolute path of directory to create log file. Default: APPROOT.
+* Path - Absolute path of directory to create log file. Default: APPROOT.  NOTE:  The log file name defaults to Default.log unless passed into the Log::get() method.
 * Date pattern - [Date pattern](http://php.net/manual/en/function.date.php) to log each line with. Default: "Y-m-d H:i:s".
 * Message format - Message pattern to log each line with. Default: "%DATETIME% %LEVEL% [%FILE% :%LINE%]\t%MESSAGE%\n".
 * Class black/white list - Which classes to, or not to, allow logs to be written from. A black and white list can't be used in conjunction with one another. Default: empty array.
