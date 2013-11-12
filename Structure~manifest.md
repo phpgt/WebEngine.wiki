@@ -1,4 +1,4 @@
-It is possible to extract HTML that is common on all pages into [_Header and _Footer HTML files](https://github.com/BrightFlair/PHP.Gt/wiki/structure~Common-html)
+It is possible to extract HTML that is common on all pages into [_Header and _Footer HTML files](structure~Common-html), so that the 
 
 ***
 
