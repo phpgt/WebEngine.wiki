@@ -37,6 +37,9 @@ The manifest files themselves are text files stored within the Script and Style 
 
 When a manifest is declared in the DOM head, **at least one manifest file must exist** - either the Script manifest or the Style manifest (or both).
 
+## Manifest Compilation
+Now the application has at least one manifest, when each page is requested the client-side compilation will behave as usual, but instead of compiling to a single www/Script.js and www/Style.css, each individual manifest will compile to files named according to their manifest name e.g. www/StoreFront.js and www/StoreFront.css .
+
 ***
 
 [Next page - Using PageTools](structure~PageTools)
