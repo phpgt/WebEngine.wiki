@@ -1,4 +1,4 @@
-The manifest is a brand new feature, being developed on branch [#103](https://github.com/g105b/PHP.Gt/tree/103-Manifest) and has no documentation written for it yet.
+It is possible to extract HTML that is common on all pages into [_Header and _Footer HTML files](https://github.com/BrightFlair/PHP.Gt/wiki/structure~Common-html)
 
 ***
 
