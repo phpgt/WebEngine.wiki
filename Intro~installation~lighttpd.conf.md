@@ -46,7 +46,7 @@ $HTTP["host"] =~ "^www\.(.*)" {
 	url.redirect-code = 302
 	url.redirect = ( "^/(.*)" => "http://%1/$1" )
 }
-$HTTP["host"] =~ "^www\.(.+)\.dev$" {
+$HTTP["host"] =~ "^(.+)\.dev$" {
 	url.rewrite-once = ( "^(.*)$" => "%1/$1" )
 }
 else $HTTP["host"] =~ "^(?:www\.)?(.*)\.dev\.php\.gt$" {
