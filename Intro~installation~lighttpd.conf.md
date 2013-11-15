@@ -51,7 +51,7 @@ $HTTP["host"] =~ "^(.+)\.dev$" {
 }
 else $HTTP["host"] =~ "^(?:www\.)?(.*)\.dev\.php\.gt$" {
 	url.rewrite-once = ( 
-		"^/(([^\.]+)(\.html|\.json)?)?(?:\?(.*))?$" => "%1/www/Go.php?url=$1&$ext=$2&$3&$4",
+		"^/(([^\.]+)(\.html|\.json)?)?(?:\?(.*))?$" => "%1/www/Go.php?url=$1&ext=$2&$3&$4",
 		"^/(.+)$" => "%1/www/$1"
 	)
 }
