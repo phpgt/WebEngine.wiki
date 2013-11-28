@@ -1,4 +1,4 @@
-> If you need different css/ javascript files to be included on different pages you should introduce Manifest files so PHP.Gt can manage the compilation process.
+> **This page is out of date - new manifest functionality coming from [Issue 141](https://github.com/BrightFlair/PHP.Gt/issues/141)**
 
 Within any website or application, it is possible to extract common areas of markup for re-use across multiple pages using [_Header and _Footer HTML files](structure~Common-html). This makes it possible to declare all `<link>` and `<script>` tags in one place, along with common elements like header bars, logos, menus and website footers.
 
