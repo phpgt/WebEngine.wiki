@@ -95,7 +95,7 @@ server.document-root        = "/home/Username/Webroot/"
 
 $HTTP["host"] =~ "^(?:www\.)?(.*)\.dev\.php\.gt$" {
     url.rewrite-once = (
-        "^/(([^\.]+)(\.html|\.json)?)?(?:\?(.*))?$" => "%1/www/Go.php?url=$1&$ext=$2&$3&$4",
+        "^/(([^\.]+)(\.html|\.json)?)?(?:\?(.*))?$" => "%1/www/Go.php?url=$1&ext=$2&$3&$4",
         "^/(.+)$" => "%1/www/$1"
     )
 }
@@ -112,7 +112,7 @@ $HTTP["host"] =~ "^(?:www\.)?(.*)\.dev\.php\.gt$" {
 
 	# Redirect everything to PHP.Gt  #################################################################
 	RewriteEngine On
-	RewriteRule ^/([^\.]*)(?:\.(html|json|xml))?(\?|$)  /Go.php?url=$1&ext=$2  [QSA,L]
+	RewriteRule ^/([^\.]*)(?:\.(html|json|xml))?(\?|$)  /Go.php?url=$1ext=$2  [QSA,L]
 
 	<Directory /home/Username/Webroot/www>
 		# Note: you can remove Indexes (file directory listings) if not required
