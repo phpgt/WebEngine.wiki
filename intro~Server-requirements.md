@@ -69,6 +69,24 @@ When working on PHP.Gt applications locally, any local domain can be used but th
 
 ### Example webserver configuration
 
+#### nginx
+```
+# Virtual host file `sites-available/Gt` should be linked at `sites-enabled/Gt`
+server {
+    server_name     ~^(?<site_id>.+)\.dev\.php\.gt$;
+    root            /home/g105b/Webroot/$site_id/www;
+
+    listen 80;
+
+    location ~ \.php$ {
+        fastcgi_split_path_info ^(.+\.php)(/.+)$;
+        fastcgi_pass unix:/var/run/php5-fpm.sock;
+        include fastcgi_params;
+    }
+
+    rewrite         ^/(([^\.]+)(\.html|\.json)?)?(?:\?(.*))?$ /Go.php?url=$1&ex$
+}
+```
 #### Lighttpd
 
 ```
