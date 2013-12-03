@@ -84,7 +84,7 @@ server {
         include fastcgi_params;
     }
 
-    rewrite         ^/(([^\.]+)(\.html|\.json)?)?(?:\?(.*))?$ /Go.php?url=$1&ex$
+    rewrite         ^/(([^\.]+)(\.html|\.json)?)?(?:\?(.*))?$ /Go.php?url=$1&ext$
 }
 ```
 #### Lighttpd
@@ -107,7 +107,7 @@ $HTTP["host"] =~ "^(?:www\.)?(.*)\.dev\.php\.gt$" {
 	UseCanonicalName Off
 	DocumentRoot /home/Username/Webroot/%1/www
 	RewriteEngine On
-	RewriteRule ^/([^\.]*)(?:\.(html|json|xml))?(\?|$)  /Go.php?url=$1ext=$2  [QSA,L]
+	RewriteRule ^/([^\.]*)(?:\.(html|json))?(\?|$)  /Go.php?url=$1ext=$2  [QSA,L]
 </VirtualHost>
 ```
 
