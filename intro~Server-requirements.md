@@ -103,29 +103,11 @@ $HTTP["host"] =~ "^(?:www\.)?(.*)\.dev\.php\.gt$" {
 
 #### Apache
 ```
-# Required modules:
-# - mod_rewrite (for url rewrites/ RewriteRule, RewriteCond)
 <VirtualHost *:80>
-
-	AddDefaultCharset utf-8
-	DocumentRoot /home/Username/Webroot/www
-
-	# Redirect everything to PHP.Gt  #################################################################
+	UseCanonicalName Off
+	DocumentRoot /home/Username/Webroot/%1/www
 	RewriteEngine On
 	RewriteRule ^/([^\.]*)(?:\.(html|json|xml))?(\?|$)  /Go.php?url=$1ext=$2  [QSA,L]
-
-	<Directory /home/Username/Webroot/www>
-		# Note: you can remove Indexes (file directory listings) if not required
-		Options MultiViews Includes FollowSymLinks ExecCGI Indexes
-		
-		Order allow,deny
-		Allow from all
-	</Directory>
-
-	# Logging #################################################################################
-	ErrorLog  ${APACHE_LOG_DIR}/php.gt.error.log
-	LogLevel warn 
-	CustomLog  ${APACHE_LOG_DIR}/php.gt.access.log combined
 </VirtualHost>
 ```
 
