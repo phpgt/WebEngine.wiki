@@ -79,9 +79,10 @@ server {
     listen 80;
 
     location ~ \.php$ {
+        include fastcgi_params;
+        fastcgi_param SERVER_NAME $host;
         fastcgi_split_path_info ^(.+\.php)(/.+)$;
         fastcgi_pass unix:/var/run/php5-fpm.sock;
-        include fastcgi_params;
     }
 
     rewrite         ^/(([^\.]+)(\.html|\.json)?)?(?:\?(.*))?$ /Go.php?url=$1&ext$
