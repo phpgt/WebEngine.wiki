@@ -103,7 +103,13 @@ $HTTP["host"] =~ "^(?:www\.)?(.*)\.dev\.php\.gt$" {
 ```
 
 #### Apache
+**PHP.Gt requires the following modules to be enabled:**
+
+* mod_rewrite
+* mod_vhost_alias
+
 ```
+# Apache virtual host configuration:
 <VirtualHost *:80>
 	VirtualDocumentRoot /home/Username/Webroot/%1/www
 	ServerName ProjectName.dev.php.gt
@@ -111,11 +117,6 @@ $HTTP["host"] =~ "^(?:www\.)?(.*)\.dev\.php\.gt$" {
 	UseCanonicalName Off
 
 	RewriteEngine On
-
-        # Redirect everything to PHP.Gt ##################################################################
-        # In VirtualHost context, The Pattern will initially be matched against the part 
-        # of the URL after the hostname and port, and before the query string (e.g. 
-        # "/app1/index.html"). (see http://httpd.apache.org/docs/2.2/mod/mod_rewrite.htmll#rewriterule)
 	RewriteRule ^/([^\.]*)(?:\.(html|json))?(\?|$) /Go.php?url=$1&ext=$2 [QSA,L]
 </VirtualHost>
 ```
