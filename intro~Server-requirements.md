@@ -70,21 +70,16 @@ When working on PHP.Gt applications locally, any local domain can be used but th
 ### Example webserver configuration
 
 #### nginx
+**If running as PHP FPM, PHP.Gt requires the following nginx config line:**
+
+* fastcgi_param SERVER_NAME $host;
+
 ```
 # Virtual host file `sites-available/Gt` should be linked at `sites-enabled/Gt`
 server {
     server_name     ~^(?<site_id>.+)\.dev\.php\.gt$;
     root            /home/Username/Webroot/$site_id/www;
-
     listen 80;
-
-    location ~ \.php$ {
-        include fastcgi_params;
-        fastcgi_param SERVER_NAME $host;
-        fastcgi_split_path_info ^(.+\.php)(/.+)$;
-        fastcgi_pass unix:/var/run/php5-fpm.sock;
-    }
-
     rewrite         ^/(([^\.]+)(\.html|\.json)?)?(?:\?(.*))?$ /Go.php?url=$1&ext$
 }
 ```
