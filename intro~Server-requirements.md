@@ -80,7 +80,7 @@ server {
     server_name     ~^(?<site_id>.+)\.dev\.php\.gt$;
     root            /home/Username/Webroot/$site_id/www;
     listen 80;
-    rewrite         ^/(([^\.]+)(\.html|\.json)?)?(?:\?(.*))?$ /Go.php?url=$1&ext$
+    rewrite         ^/(([^\.]+)(\.html|\.json)?)?(?:\?(.*))?$ /Go.php?url=$1&ext=$2
 }
 ```
 #### Lighttpd
