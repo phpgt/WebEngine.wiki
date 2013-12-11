@@ -78,9 +78,17 @@ When working on PHP.Gt applications locally, any local domain can be used but th
 # Virtual host file `sites-available/Gt` should be linked at `sites-enabled/Gt`
 server {
     server_name     ~^(?<site_id>.+)\.dev\.php\.gt$;
-    root            /home/Username/Webroot/$site_id/www;
     listen 80;
-    rewrite         ^/(([^\.]+)(\.html|\.json)?)?(?:\?(.*))?$ /Go.php?url=$1&ext=$2
+    root            /home/g105b/Webroot/$site_id/www;
+
+    location ~ \.php$ {
+        include fastcgi_params;
+        fastcgi_param SERVER_NAME $host;
+        fastcgi_split_path_info ^(.+\.php)(/.+)$;
+        fastcgi_pass unix:/var/run/php5-fpm.sock;
+    }
+
+    rewrite         ^/(([^\.]+)(\.html|\.json)?)?(?:\?(.*))?$ /Go.php?url=$1&ex$
 }
 ```
 #### Lighttpd
