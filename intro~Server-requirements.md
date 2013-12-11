@@ -74,7 +74,7 @@ When working on PHP.Gt applications locally, any local domain can be used but th
 # Virtual host file `sites-available/Gt` should be linked at `sites-enabled/Gt`
 server {
     server_name     ~^(?<site_id>.+)\.dev\.php\.gt$;
-    root            /home/g105b/Webroot/$site_id/www;
+    root            /home/Username/Webroot/$site_id/www;
 
     listen 80;
 
@@ -105,7 +105,7 @@ $HTTP["host"] =~ "^(?:www\.)?(.*)\.dev\.php\.gt$" {
 #### Apache
 ```
 <VirtualHost *:80>
-	VirtualDocumentRoot /home/jamesf/git/%1/www
+	VirtualDocumentRoot /home/Username/Webroot/%1/www
 	ServerName ProjectName.dev.php.gt
 	ServerAlias *.dev.php.gt
 	UseCanonicalName Off
