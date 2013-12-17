@@ -1,8 +1,10 @@
-> #**This page is out of date - new manifest functionality coming from [Issue 141](https://github.com/BrightFlair/PHP.Gt/issues/141)**
-
 Within any website or application, it is possible to extract common areas of markup for re-use across multiple pages using [_Header and _Footer HTML files](structure~Common-html). This makes it possible to declare all `<link>` and `<script>` tags in one place, along with common elements like header bars, logos, menus and website footers.
 
-However on larger projects it may become necessary to have multiple _Header and _Footer files - for example, you may have an admin area that is styled differently than the rest of the website, and sharing markup would not make sense.
+However on larger projects it may become necessary to have multiple _Header and _Footer files - for example, you may have an admin area that is styled differently than the rest of the website, and sharing markup over multiple can soon get disorganised.
+
+To help maintain client-side asset files (we're talking about Stylesheets and JavaScript files), the Manifest is used to abstract away the complexity of 
+
+>>>
 
 As soon as you have more than one _Header file across the whole application, it becomes **necessary** to create a manifest file, due to the way client-side compilation works: if you have multiple _Header files that compile all their CSS/ JavaScript into a single file for production, each time a page with a different header is requested the file would be recompiled to match.  To avoid this, Manifests are created to describe the different configurations of client-side resources and PHP.Gt compiles each one once.
 
