@@ -55,3 +55,10 @@ It is recommended to use a single directory as your webserver's root directory, 
 In your chosen web root, add an `index.php` file with the following content: `<?php phpinfo();`. If you access http://localhost in your web browser, you should see a purple screen with the PHP logo describing the currently installed PHP configuration. If you don't get this, either your web server isn't pointing to the web root (either an error message or a default page like "It works!"), or your web server doesn't know what to do with PHP (outputting the <?php phpinfo(); as plain text).
 
 Some articles that should help you set up your webserver to serve PHP:
+* // TODO: list useful articles here.
+
+Once you are able to serve PHP scripts, you are ready to set up PHP.Gt.
+
+## Setting up PHP.Gt
+
+// TODO.
