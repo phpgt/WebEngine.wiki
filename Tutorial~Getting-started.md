@@ -36,7 +36,7 @@ Below are some links to help you install the software on your computer:
 
 ### Mac OS X
 * **[Xcode](https://developer.apple.com/xcode) is required to be installed on Mac OS X to be able to use certain commands**.
-* **Mac OS X users can use [Homebrew package manager](http://brew.sh) to install all the required software easily and quickly,** ignoring the links below.
+* **Mac OS X users can use [Homebrew package manager](http://brew.sh) to install all the required software easily and quickly,** ignoring the links below. [Brew'ing PHP, MySQL & NGINX tutorial](https://rtcamp.com/tutorials/mac/osx-brew-php-mysql-nginx/).
 * PHP has come standard with Macs since OS X version 10.0.0, although it's highly recommended to always upgrade PHP to the newest version. [Installing PHP on Mac OS X systems](http://www.php.net/manual/en/install.macosx.bundled.php)
 * [Installing MySQL on Mac OS X systems](http://dev.mysql.com/doc/refman/5.0/en/macosx-installation.html)
 * [Installing Git on Mac OSX systems](http://git-scm.com/book/en/Getting-Started-Installing-Git)
