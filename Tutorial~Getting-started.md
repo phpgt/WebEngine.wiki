@@ -26,7 +26,7 @@ We recommend NGINX (pronounced "Engine X"), for its simplicity and speed.
 Below are some links to help you install the software on your computer:
 
 ### Linux
-* **Debian/Ubuntu users can use [apt-get package manager](https://help.ubuntu.com/community/AptGet/Howto) to install all the required software easily and quickly,** ignoring the links below.
+* **Debian/Ubuntu users can use [apt-get package manager](https://help.ubuntu.com/community/AptGet/Howto) to install all the required software easily and quickly,** ignoring the links below. `apt-get install nginx php5-fpm mysql-server mysql-client git-core`
 * [Installing PHP on Linux systems](http://www.php.net/manual/en/install.unix.php)
 * [Installing MySQL on Linux systems](http://dev.mysql.com/doc/refman/5.1/en/linux-installation.html)
 * [Installing Git on Linux systems](http://git-scm.com/book/en/Getting-Started-Installing-Git#Installing-on-Linux)
