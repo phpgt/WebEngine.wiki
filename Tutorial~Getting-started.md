@@ -34,5 +34,14 @@ Below are some links to help you install the software on your computer:
 * [Installing Lighttpd on Linux systems](http://www.cyberciti.biz/tips/installing-and-configuring-lighttpd-webserver-howto.html)
 * [Installing Apache on Linux systems](http://httpd.apache.org/docs/current/install.html)
 
-## Mac OSX
-* **Mac OSX users can use [Homebrew package manager](http://brew.sh) to install all the required software easily and quickly,** ignoring the links below.
+### Mac OS X
+* **[Xcode](https://developer.apple.com/xcode) is required to be installed on Mac OS X to be able to use certain commands**.
+* **Mac OS X users can use [Homebrew package manager](http://brew.sh) to install all the required software easily and quickly,** ignoring the links below.
+* PHP has come standard with Macs since OS X version 10.0.0, although it's highly recommended to always upgrade PHP to the newest version. [Installing PHP on Mac OS X systems](http://www.php.net/manual/en/install.macosx.bundled.php)
+* [Installing MySQL on Mac OS X systems](http://dev.mysql.com/doc/refman/5.0/en/macosx-installation.html)
+* [Installing Git on Mac OSX systems](http://git-scm.com/book/en/Getting-Started-Installing-Git)
+* [Installing NGINX on Mac OS X systems](http://kevinworthington.com/nginx-for-mac-os-x-mountain-lion-in-2-minutes)
+* [Installing Lighttpd on Mac OS X systems](http://johansorensen.com/articles/installing-lighttpd-on-osx.html)
+* Apache comes standard with Macs, although it's highly recommended to always upgrade Apache to the newest version (if you choose to use the Apache webserver). [Installing Apache on Mac OS X systems](https://httpd.apache.org/docs/trunk/install.html)
+
+**A note on using [MAMP](http://www.mamp.info/en/index.html): ** Apache and PHP are already installed on Macs by default, but require a few tweaks to set up correctly. While MAMP abstracts away this setup, it also installs multiple versions of Apache and PHP, which may cause confusion. As a rule of thumb, always make sure you know where the version of Apache/PHP you are using is installed, otherwise altering config files might have no effect, because you're editing the wrong one.
