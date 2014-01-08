@@ -1,0 +1,38 @@
+PHP is a widely-used open source general-purpose scripting language that is especially suited for web development. PHP.Gt is a toolkit that enhances the way you program into PHP, introducing certain concepts to help you get a lot done without having to learn anything new, while allowing for further extension when you feel ready.
+
+To start building a website or web application, source HTML and/or PHP files are saved somewhere on your computer, and a webserver running on your computer will serve the files to the web browser when they are requested. 
+
+Without any extra tools or frameworks, your webserver will typically serve files directly from where they are saved on your computer - HTML files will be served directly to the browser, and PHP will be interpreted inline  and served in the same way. Frameworks and toolkits like PHP.Gt tend to act as another level behind the webserver's responsibilities, so they can take control over how files are served, and perform helpful actions behind-the-scenes, without you or your websites' visitors knowing any different.
+
+In this tutorial, we will set up your development workstation's webserver to serve a simple PHP.Gt application. If you already use a webserver, you can continue to work on non-PHP.Gt projects just as you already do, but the tutorial is written assuming we are setting it up for serving websites for the first time.
+
+Install required software
+=========================
+
+For PHP.Gt to run, it is required to have the following pieces of software installed on your system:
+
+* [PHP](http://php.net) version 5.4 or higher.
+* [MySQL](http://mysql.com) version 14 or higher.
+* [Git](http://git-scm.com).
+
+You will also need a webserver to be installed and running. PHP.Gt aims to support all well-known servers, but officially only three are supported. 
+
+* [NGINX](http://nginx.com) **Recommended**.
+* [Lighttpd](http://www.lighttpd.net).
+* [Apache](http://httpd.apache.org).
+
+We recommend NGINX (pronounced "Engine X"), for its simplicity and speed.
+
+Below are some links to help you install the software on your computer:
+
+### Linux
+* **Debian/Ubuntu users can use [apt-get package manager](https://help.ubuntu.com/community/AptGet/Howto) to install all the required software easily and quickly,** ignoring the links below.
+* [Installing PHP on Linux systems](http://www.php.net/manual/en/install.unix.php)
+* [Installing MySQL on Linux systems](http://dev.mysql.com/doc/refman/5.1/en/linux-installation.html)
+* [Installing Git on Linux systems](http://git-scm.com/book/en/Getting-Started-Installing-Git#Installing-on-Linux)
+* [Installing NGINX on Linux systems](http://wiki.nginx.org/Install#Prebuilt_Packages_for_Linux_and_BSD)
+* [Installing Lighttpd on Linux systems](http://www.cyberciti.biz/tips/installing-and-configuring-lighttpd-webserver-howto.html)
+* [Installing Apache on Linux systems](http://httpd.apache.org/docs/current/install.html)
+
+## Mac OSX
+* **Mac OSX users can use [Homebrew package manager](http://brew.sh) to install all the required software easily and quickly,** ignoring the links below.
