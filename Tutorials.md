@@ -1,5 +1,10 @@
 Please be patient with us! The tutorials are not yet written, but the PHP.Gt journey has been planned, which you can see below.
 
+## Getting started
+This tutorial shows you the basics of setting up your development environment to get started coding in PHP.Gt as quick as possible - a simple webserver set-up guide.
+
+View the Getting started tutorial(tutorial~Getting-started)
+
 ## Hello, World!
 This tutorial shows how to **set up a new PHP.Gt application** and introduces the concept of a **PageView**, by displaying a static HTML page containing the traditional **"Hello, World!"** message.
 
