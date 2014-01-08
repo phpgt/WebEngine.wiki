@@ -44,4 +44,14 @@ Below are some links to help you install the software on your computer:
 * [Installing Lighttpd on Mac OS X systems](http://johansorensen.com/articles/installing-lighttpd-on-osx.html)
 * Apache comes standard with Macs, although it's highly recommended to always upgrade Apache to the newest version (if you choose to use the Apache webserver). [Installing Apache on Mac OS X systems](https://httpd.apache.org/docs/trunk/install.html)
 
-**A note on using [MAMP](http://www.mamp.info/en/index.html):** Apache and PHP are already installed on Macs by default, but require a few tweaks to set up correctly. While MAMP abstracts away this setup, it also installs multiple versions of Apache and PHP, which may cause confusion. As a rule of thumb, always make sure you know where the version of Apache/PHP you are using is installed, otherwise altering config files might have no effect, because you're editing the wrong one.
+**A note on using [MAMP](http://www.mamp.info/en/index.html):** Apache and PHP are already installed on Macs by default, but require a few tweaks to set up correctly. While MAMP abstracts away this setup, it also installs another version of Apache and PHP, which may cause confusion. As a rule of thumb, always make sure you know where the version of Apache/PHP you are using is installed, otherwise altering config files might have no effect, because you're editing the wrong one.
+
+Setting up your webserver
+=========================
+Firstly, your webserver needs to be set up to serve PHP correctly. Apache and Lighttpd webservers use mod_php to serve PHP by default, and can also be set up to use [FPM](http://php-fpm.org) (recommended). NGINX uses FPM by default.
+
+It is recommended to use a single directory as your webserver's root directory, with all projects as sub-directories of the root. A common default root directory is `~/Sites`, `~/Webroot` or `/Library/WebServer/Documents`, but you can use whatever you want, as long as there is a directory there, and your user and the webserver have access to it.
+
+In your chosen web root, add an `index.php` file with the following content: `<?php phpinfo();`. If you access http://localhost in your web browser, you should see a purple screen with the PHP logo describing the currently installed PHP configuration. If you don't get this, either your web server isn't pointing to the web root (either an error message or a default page like "It works!"), or your web server doesn't know what to do with PHP (outputting the <?php phpinfo(); as plain text).
+
+Some articles that should help you set up your webserver to serve PHP:
