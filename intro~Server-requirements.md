@@ -77,18 +77,26 @@ When working on PHP.Gt applications locally, any local domain can be used but th
 server {
     server_name     ~^(?<site_id>.+)\.dev\.php\.gt$;
     listen 80;
-    root            /home/g105b/Webroot/$site_id/www;
+    root            /Path/To/Webroot/$site_id/www;
 
     location ~ \.php$ {
         include fastcgi_params;
         fastcgi_param SERVER_NAME $host;
         fastcgi_split_path_info ^(.+\.php)(/.+)$;
+
+        # fastcgi_pass for Linux systems. For other systems, see below.
         fastcgi_pass unix:/var/run/php5-fpm.sock;
     }
 
-    rewrite         ^/(([^\.]+)(\.html|\.json)?)?(?:\?(.*))?$ /Go.php?url=$1&ex$
+    rewrite         ^/(([^\.]+)(\.html|\.json)?)?(?:\?(.*))?$ /Go.php?url=$1&ext=$2;
 }
 ```
+
+On Mac OS X systems, PHP-FPM is bound to port 9000 by default, and can be attached to using this command:
+```
+fastcgi_pass   127.0.0.1:9000;
+```
+
 #### Lighttpd
 
 ```
