@@ -5,8 +5,8 @@ Note:
 In acronyms of two or fewer letters (such as ID or IO), both letters are capitalised.  For example:
   * both PascalCase and camelCase: `IDForUser`
 In acronyms of three or more letters (such as HTML), only the first letter would be capitalised (subject to the camelCase rule of having a lowercase letter for the first word).  For example: 
-  * PascalCase: HtmlElement
-  * camelCase: htmlElement
+    * PascalCase: HtmlElement
+    * camelCase: htmlElement
 
 ### Table Names
 Syntax: `<TableCollectionName>_<TableName>`
