@@ -14,10 +14,10 @@ The beta releases begin to act as closure to all initial features. At this point
 ## Beta 2 release - Q3 2013
 The second beta release will be concentrating more on the code outside of the framework, such as shell scripts and APIs. This is to work towards the release of PHP.Gt Cloud Console.
 
-## Beta 3 release (PHP.Gt Cloud Console) - Q4 2013
+## Beta 3 release (PHP.Gt Cloud Console) - 2014
 The Cloud Console is a web based administration tool that automates deployment and hosting. Initially there will be a closed beta access to the Cloud Console, invite only, and free to access. During this stage, all major bugs will be found.
 
-## Beta 4 release - Q1 2014
+## Beta 4 release - 2014
 This final beta release will open the Cloud Console for public use, still in beta quality. Feature requests and bug reports will be concentrated on solely during this period, and depending on how the software is adopted, the final release date for version 1 of PHP.Gt will be announced at the end of January.
 
 ## Version 1 release - ???
