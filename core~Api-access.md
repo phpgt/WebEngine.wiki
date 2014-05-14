@@ -123,7 +123,7 @@ public function getCsvOfProducts($params, $dal, $dalEl) {
     foreach($categoryList as $category) {
         $productList = $dalEl->getAllProductsInCategory(["ID" => $category["ID"]);
         foreach($productList as $product) {
-            $result .= "\n" 
+            $csv .= "\n" 
                 . $category["ID"] . ","
                 . $category["name"] . ","
                 . $product["ID"] . ","
