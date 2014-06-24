@@ -1,6 +1,6 @@
 Introduction
 ============
-* [Intended use](intro~intended-use)
+* [Intended use](intro:intended-use)
 * [Features](intro~features)
 * [Installation](intro~installation)
 
