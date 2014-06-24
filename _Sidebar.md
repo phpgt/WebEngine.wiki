@@ -15,4 +15,8 @@ Core concepts
 Application structure
 =====================
 * [URLs](structure~URLs)
+* [Common HTML (headers & footers)](structure~Common-HTML)
+* [Common PageCode](structure~Common-PageCode)
+* [PageTools](structure~PageTools)
 * 
+* [Client-side assets and the Manifest](structure~Manifest)
