@@ -6,6 +6,6 @@ PHP frameworks offer many features, and often come with steep learning curves. T
 
 ***
 
-If you're new to PHP.Gt, read the [quick start guide](quick-start) first, and work through the beginner tutorials ([Hello, World!](hello-world-tutorial) and [Hello, You!](hello-you-tutorial)) to get the best introduction to the code.
+If you're new to PHP.Gt, read the [quick start guide](quick-start) first, and work through the beginner tutorials ([Hello, World!](hello-world-tutorial) and [Hello, You!](hello-you-tutorial)) to get the best introduction to the toolkit.
 
 The core concepts to know about PHP.Gt are detailed in "The Book", starting with [a journey through code from request to response](from-request-to-response).
