@@ -1,22 +1,20 @@
 Introduction
 ============
-* [Intended use](intro~intended-use)
-* [Features](intro~features)
-* [Installation](intro~installation)
+* [Quick start](quick-start)
+* [Installation](installation)
 
-Core concepts
-=============
-* [Hello, World!](core~Hello-World)
-* [Application architecture](core~Application-architecture)
-* [Creating dynamic pages](core~Dynamic-pages)
-* [From request to response](core~Request-Response)
-* [Non-trivial example application](core~Example-application)
+Tutorials
+=========
+* [Hello, World!](hello-world-tutorial)
+* [Hello, You!](hello-you-tutorial)
+* [Todo list](todo-list-tutorial)
+* [Address book](address-book-tutorial)
 
-Application structure
-=====================
-* [URLs](structure~URLs)
-* [Common HTML (headers & footers)](structure~Common-HTML)
-* [Common PageCode](structure~Common-PageCode)
-* [PageTools](structure~PageTools)
-* 
-* [Client-side assets and the Manifest](structure~Manifest)
+The Book
+========
+* [From Request to Response](request-response)
+* [Laying out your project](project-layout)
+* [Built-in server](built-in-server)
+* [URLs](urls)
+
+# [Class Reference](class-reference)
