@@ -12,9 +12,8 @@ The core concepts to know about PHP.Gt are detailed in "The Book", starting with
 
 Finally, all classes used within PHP.Gt are automatically documented using PHPDoc in the [Class Reference](class-reference).
 
-Support
-=======
-
+Help & Support
+==============
 Use [Stack Overflow](http://stackoverflow.com/questions/tagged/php.gt) to get help with technical issues. Tag your question with `php.gt`, and a developer will answer as quick as possible.
 
 Join the [PHP.Gt developer's community on Google+](https://plus.google.com/communities/100081733478029883187) to keep up to date with news and share your creations.
