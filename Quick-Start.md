@@ -64,3 +64,14 @@ Pages that your application's users will see are called PageViews, and are rende
 You can now view the page by navigating to http://localhost:8080/test
 
 ![PHP.Gt test page](http://i.imgur.com/lvPSLrI.png)
+
+Nothing too fancy just yet...
+
+The same page output can be rendered by using **`src/Page/View/Test.md`** instead of an HTML file, like so:
+
+```markdown
+This is a test page
+===================
+
+It looks and behaves like normal static HTML.
+```
