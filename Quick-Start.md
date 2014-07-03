@@ -26,7 +26,7 @@ The bare essentials
 
 Serving your application
 ------------------------
-Once you've created a directory for your new project, a webserver is required to view the project in a web browser. You can use any webserver of your preference, as described in [Serving your application], but to keep things simple during development, PHP.Gt has a built-in webserver to get you going. 
+Once you've created a directory for your new project, a webserver is required to view the project in a web browser. You can use any webserver of your preference, as described in [[Serving your application]], but to keep things simple during development, PHP.Gt has a built-in webserver to get you going. 
 
 If you've created your project with the command `phpgt create MySite`, you'll be able to serve the application with: 
 ```
