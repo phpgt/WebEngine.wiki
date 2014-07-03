@@ -63,4 +63,4 @@ Pages that your application's users will see are called PageViews, and are rende
 
 You can now view the page by navigating to http://localhost:8080/test
 
-![PHP.Gt test page](http://i.imgur.com/TXqVn1J.png)
+![PHP.Gt test page](http://i.imgur.com/ewnLBkL.png)
