@@ -75,3 +75,10 @@ This is a test page
 
 It looks and behaves like normal static HTML.
 ```
+
+You can write Page Views that are rendered as HTML in the browser in the following pre-processors, depending on your own prefernces.
+
+* [Markdown](http://daringfireball.net/projects/markdown/) 
+* [Haml](http://haml.info/)
+* [jade](http://jade-lang.com/)
+* [Slim](http://slim-lang.com/)
