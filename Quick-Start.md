@@ -92,7 +92,7 @@ PHP that runs in the context of a page is called PageCode. To manipulate the abo
 
 ```php
 <?php
-namespace MyApp\Page\Code;
+namespace MySite\Page\Code;
 class Test extends PageCode {
 
 public function go() {
