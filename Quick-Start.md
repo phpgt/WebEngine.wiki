@@ -51,12 +51,12 @@ Pages that your application's users will see are called PageViews, and are rende
 ```html
 <!doctype html>
 <head>
-    <meta charset="utf-8" />
-    <title>Test Page</title>
+	<meta charset="utf-8" />
+	<title>Test Page</title>
 </head>
 <body>
-    <h1>This is a test page</h1>
-    <p>It looks and behaves like normal static HTML.</p>
+	<h1>This is a test page</h1>
+	<p>It looks and behaves like normal static HTML.</p>
 </body>
 </html>
 ```
@@ -76,9 +76,38 @@ This is a test page
 It looks and behaves like normal static HTML.
 ```
 
-You can write Page Views that are rendered as HTML in the browser in the following pre-processors, depending on your own prefernces.
+The above snippet is Markdown syntax.
+
+You can write Page Views that are rendered as HTML in the browser in the following pre-processors:
 
 * [Markdown](http://daringfireball.net/projects/markdown/) 
 * [Haml](http://haml.info/)
 * [jade](http://jade-lang.com/)
 * [Slim](http://slim-lang.com/)
+
+
+Making pages dynamic
+--------------------
+PHP that runs in the context of a page is called PageCode. To manipulate the above example HTML using the [DOM API](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model), create your PHP script in `src/Page/Code/Test.php`, and add some code to its `go` function:
+
+```php
+<?php
+namespace MyApp\Page\Code;
+class Test extends PageCode {
+
+public function go() {
+	// Modify the heading text.
+	$this->dom["h1"]->textContent .= " (added from PHP)";
+
+	// Add a new paragraph, showing the current time.
+	$this->dom["body"]->appendChild(
+		$this->dom->createElement("p", date("H:i:s"))
+	);
+}
+
+}#
+```
+
+Refreshing the page will display something like this:
+
+![Dynamic test page with PHP.Gt](http://i.imgur.com/Fm7Zhs8.png)
