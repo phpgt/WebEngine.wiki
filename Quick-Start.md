@@ -12,7 +12,7 @@ To install the CLI or GUI PHP.Gt application, paste the following line into your
 curl -sS http://php.gt/install | php
 ```
 
-If you prefer to install PHP.Gt per-project, use composer to add PHP.Gt as a dependency to your applications, and set the composer autoloader to load your application's namespace from the project `src/` directory:
+If you prefer to install PHP.Gt per-project, use [Composer](http://getcomposer.org) to add PHP.Gt as a dependency to your applications, and set the composer autoloader to load your application's namespace from the project `src/` directory:
 
 ```json
 {
