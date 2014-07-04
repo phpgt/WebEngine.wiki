@@ -46,39 +46,9 @@ Now you've got a webserver running, you can navigate to http://localhost:8080 (o
 
 Pages within your application
 -----------------------------
-Pages that your application's users will see are called PageViews, and are rendered as HTML in the browser. The simplest way to create a PageView is to create the file `src/Page/View/Test.html` and type out a basic HTML page, like this:
+Pages that your application's users will see are called PageViews, and are rendered as HTML in the browser. The simplest way to create a PageView is to create the file `src/Page/View/Test.html` and type out a basic HTML page. You will then be able to view the page by navigating to http://localhost:8080/test
 
-```html
-<!doctype html>
-<head>
-	<meta charset="utf-8" />
-	<title>Test Page</title>
-</head>
-<body>
-	<h1>This is a test page</h1>
-	<p>It looks and behaves like normal static HTML.</p>
-</body>
-</html>
-```
-
-You can now view the page by navigating to http://localhost:8080/test
-
-![PHP.Gt test page](http://i.imgur.com/pqo8iBW.png)
-
-Nothing too fancy just yet...
-
-The same page output can be rendered by using **`src/Page/View/Test.md`** instead of an HTML file, like so:
-
-```markdown
-This is a test page
-===================
-
-It looks and behaves like normal static HTML.
-```
-
-The above snippet is Markdown syntax.
-
-You can write Page Views that are rendered as HTML in the browser in the following pre-processors:
+The same page output can be rendered by using **`src/Page/View/Test.md`** instead of an HTML source file. You can write Page Views that are rendered as HTML in the browser using the following pre-processors:
 
 * [Markdown](http://daringfireball.net/projects/markdown/) 
 * [Haml](http://haml.info/)
