@@ -24,6 +24,16 @@ If you prefer to install PHP.Gt per-project, use [Composer](http://getcomposer.o
 The bare essentials
 ===================
 
+Separation of concerns
+----------------------
+The main concept behind developing in PHP.Gt is that your source code respects the technologies that it relies on, through a strong separation of concerns. Each page's markup, each page's code, each database query, and each webservice is stored in its own appropriate file, simplifying the codebase of complex projects and exploiting the technical expertise of the developer(s) working on them.
+
+A web designer working with CSS and HTML doesn't need to know how PHP works, as PHP.Gt handles templating elements within the page and hands them to the developer as a PHP object.
+
+The web developer doesn't care whether the page's source is written in HTML, Haml, Markdown or whatever other markup language pre-processor is used. The developer doesn't care what views or stored procedures a particular database query uses behind-the-scenes, only that the query returns the data he expects.
+
+Learn more: [Laying out your project](project-layout)
+
 Serving your application
 ------------------------
 Once you've created a directory for your new project, a webserver is required to view the project in a web browser. You can use any webserver of your preference, as described in the _[[Serving your application]]_ chapter, but to keep things simple during development, PHP.Gt has a built-in webserver to get you going. 
@@ -55,33 +65,15 @@ The same page output can be rendered by using **`src/Page/View/Test.md`** instea
 * [jade](http://jade-lang.com/)
 * [Slim](http://slim-lang.com/)
 
+You can learn about PageViews in detail by following the [_Hello, World!_ tutorial](hello-world-tutorial).
 
 Making pages dynamic
 --------------------
-PHP that runs in the context of a page is called PageCode. To manipulate the above example HTML using the [DOM API](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model), create your PHP script in `src/Page/Code/Test.php`, and add some code to its `go` function:
+PHP that runs in the context of a page is called PageCode. To manipulate the Test.html PageView on the server, create a PHP script in `src/Page/Code/Test.php`, and add some code to its `go` function that manipulates the [DOM API](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model).
 
-```php
-<?php
-namespace MySite\Page\Code;
-class Test extends PageCode {
+The [_Hello, You!_ tutorial](hello-you-tutorial) gives an in-depth introduction to using PageCode to make pages interactive.
 
-public function go() {
-	// Modify the heading text.
-	$this->dom["h1"]->textContent .= " (added from PHP)";
-
-	// Add a new paragraph, showing the current time.
-	$this->dom["body"]->appendChild(
-		$this->dom->createElement("p", date("H:i:s"))
-	);
-}
-
-}#
-```
-
-Refreshing the page will display something like this:
-
-![Dynamic test page with PHP.Gt](http://i.imgur.com/Fm7Zhs8.png)
-
+The next step is to start using a database to add persistent storage.
 
 Taking things further
 =====================
