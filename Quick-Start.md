@@ -65,8 +65,8 @@ Taking things further
 =====================
 
 > **TODO**
-> Non-trivial application tutorial
-> The book
-> Class reference
-> Get support
-> Dive into the source
+* Non-trivial application tutorial
+* The book
+* Class reference
+* Get support
+* Dive into the source
