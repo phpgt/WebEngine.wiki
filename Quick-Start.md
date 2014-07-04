@@ -22,11 +22,9 @@ Separation of concerns
 ----------------------
 The main concept behind developing in PHP.Gt is that your source code respects the technologies that it relies on, through a strong separation of concerns. Each page's markup, each page's code, each database query, and each webservice is stored in its own appropriate file, simplifying the codebase of complex projects and exploiting the technical expertise of the developer(s) working on them.
 
-A web designer working with CSS and HTML doesn't need to know how PHP works, as PHP.Gt handles templating elements within the page and hands them to the developer as a PHP object.
+Structuring applications in this way makes collaboration more effective. Designers can work on their HTML and CSS, Database administrators can work on their SQL, and developers can work on their PHP, without coupling their coding style onto the other areas of the codebase.
 
-The web developer doesn't care whether the page's source is written in HTML, Haml, Markdown or whatever other markup language pre-processor is used. The developer doesn't care what views or stored procedures a particular database query uses behind-the-scenes, only that the query returns the data he expects.
-
-Learn more: [Laying out your project](project-layout)
+[Learn more about laying out your project](project-layout)
 
 Serving your application
 ------------------------
