@@ -58,13 +58,15 @@ The [_Hello, You!_ tutorial](hello-you-tutorial) gives an in-depth introduction 
 
 The next step is to start using a database to add persistent storage.
 
+> **TODO**
+
+
 Taking things further
 =====================
-The above examples are very trivial and are only the tip of the iceberg of what's possible, but hopefully give you a taste of what developing in PHP.Gt feels like.
 
-It would be a good idea to now follow through the tutorials, which are each aimed to demonstrate one particular aspect of development within PHP.Gt.
-
-* The [_Hello, World!_ tutorial](hello-world-tutorial) given an in-depth demonstration on how to construct PageViews.
-* The [_Hello, You!_ tutorial](hello-you-tutorial) shows how to add interactivity to a simple page, through PageCode.
-* The [_Todo list_ tutorial](todo-list-tutorial) demonstrates how to use simple database queries to add persistence.
-* The [_Address book_ tutorial](address-book-tutorial) is a non-trivial application, developed from start to finish, demonstrating most aspects of developing a typical database-driven application.
+> **TODO**
+> Non-trivial application tutorial
+> The book
+> Class reference
+> Get support
+> Dive into the source
