@@ -30,18 +30,9 @@ Serving your application
 ------------------------
 Once you've created a directory for your new project, a webserver is required to view the project in a web browser. You can use any webserver of your preference, as described in the _[[Serving your application]]_ chapter, but to keep things simple during development, PHP.Gt has a built-in webserver to get you going. 
 
-If you've created your project with the command `phpgt create MySite`, you'll be able to serve the application with: 
-```
-phpgt serve MySite
-```
-(and stop serving by pressing Ctrl+C). If you're using the GUI, click the play button next to the project's name in the list.
+If you've created your project with the command `phpgt create MySite`, you'll be able to serve the application with: `phpgt serve MySite` (and stop serving by pressing Ctrl+C). If you're using the GUI, click the play button next to the project's name in the list.
 
-Alternatively, you can run the PHP.Gt inbuilt webserver manually:
-
-```
-# From your project's root directory:
-vendor/PHP.Gt/bin/gtserver
-```
+Alternatively, you can run the PHP.Gt inbuilt webserver manually, from your project's root directory: `vendor/PHP.Gt/bin/gtserver`
 
 Now you've got a webserver running, you can navigate to http://localhost:8080 (or alternative port if you've used the `--port` flag) and you will see your new project's homepage.
 
