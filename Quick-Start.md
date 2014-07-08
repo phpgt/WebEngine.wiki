@@ -1,16 +1,16 @@
-You can get up and running with local PHP.Gt development very quickly by using the automatic installer and built-in webserver. By using the [[Cloud Console]] you can create deploys that are automatically tested and publically hosted for you. Let's get started as quickly as possible.
+Get up and running very quickly using the automatic installer and built-in webserver. Using the [[Cloud Console]] you can create deployments that are automatically tested and publicly hosted for you. Let's get started as quickly as possible.
 
 ***
 
 Getting PHP.Gt
 ==============
-The simplest way to get PHP.Gt is to run the one-line installer script:
+Install PHP.Gt using the one-line installer script:
 
 ```
 curl -sS http://php.gt/install | php
 ```
 
-Paste the line into your terminal. The script explains what it's doing and pauses before it does it. During the install process, you are asked whether to install cli-phpgt or gui-phpgt, which automate the creation of new projects, serve your applications locally and deploy to live servers, through a simple command-line or graphical user interface.
+Paste this line into your terminal. The script explains what it's doing and pauses before it does it. During the install process, you are asked whether to install cli-phpgt or gui-phpgt, which automate the creation of new projects, serve your applications locally and deploy to live servers, through a simple command-line or graphical user interface.
 
 Read the [installation guide](installation) for details on manual installation.
 
@@ -20,7 +20,7 @@ The bare essentials
 
 Separation of concerns
 ----------------------
-The main concept behind developing in PHP.Gt is that your source code respects the technologies that it relies on, through a strong separation of concerns. Each page's markup, each page's code, each database query, and each webservice is stored in its own appropriate file, simplifying the codebase of complex projects and exploiting the technical expertise of the developer(s) working on them.
+Developing in PHP.Gt means your source code respects the technologies that it relies on, through a strong separation of concerns. Each page's markup, each page's code, each database query, and each webservice is stored in its own appropriate file, simplifying the codebase of complex projects and exploiting the technical expertise of the developers working on them.
 
 Structuring applications in this way makes collaboration more effective. Designers can work on their HTML and CSS, Database administrators can work on their SQL, and developers can work on their PHP, without coupling their coding style onto the other areas of the codebase.
 
@@ -28,14 +28,13 @@ Structuring applications in this way makes collaboration more effective. Designe
 
 Serving your application
 ------------------------
-Once you've created a directory for your new project, a webserver is required to view the project in a web browser. You can use any webserver of your preference, as described in the _[[Serving your application]]_ chapter, but to keep things simple during development, PHP.Gt has a built-in webserver to get you going. 
+Once PHP.Gt is installed you'll need a webserver to serve the pages.  You can use any webserver of your preference, as described in the _[[Serving your application]]_ chapter, but to keep things simple during development, **PHP.Gt has a built-in webserver to get you going**. 
 
 If you've created your project with the command `phpgt create MySite`, you'll be able to serve the application with: `phpgt serve MySite` (and stop serving by pressing Ctrl+C). If you're using the GUI, click the play button next to the project's name in the list.
 
-Alternatively, you can run the PHP.Gt inbuilt webserver manually, from your project's root directory: `vendor/PHP.Gt/bin/gtserver`
+Alternatively, you can run the PHP.Gt inbuilt webserver manually, from your project's root directory using the command: `vendor/PHP.Gt/bin/gtserver`
 
-Now you've got a webserver running, you can navigate to http://localhost:8080 (or alternative port if you've used the `--port` flag) and you will see your new project's homepage.
-
+Now you've got a webserver running, you can navigate to http://localhost:8080 (or alternative port if you've used the `--port` flag) in your browser and you will see your new project's homepage.
 
 Pages within your application
 -----------------------------
