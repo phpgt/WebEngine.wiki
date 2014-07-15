@@ -15,7 +15,8 @@ If your application is being served by a third party webserver such as Apache or
 * example.com/Style/bootstrap.css
 * example.com/Asset/Image/funny-cat.jpg
 * example.com/Asset/Movie/inception.avi
-whereas dynamic requests (to web pages or rest-like services) have no file extension, like so:
+>
+> whereas dynamic requests (to web pages or rest-like services) have no file extension, like so:
 * example.com/my-page
 * example.com/user/52611/settings
 * example.com/docs/from-request-to-response
