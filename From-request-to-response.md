@@ -23,9 +23,12 @@ If your application is being served by a third party webserver such as Apache or
 
 This rule means that production webservers can utilise [caching](https://developers.google.com/speed/articles/caching) and [content delivery networks](https://en.wikipedia.org/wiki/Content_delivery_network) with minimal setup, and dynamic requests to the same URLs can be served differently depending on the type of request made.
 
-For static requests, the webserver will respond with the contents of the file, and the request-response journey ends here. As for dynamic requests, the journey continues on into PHP.Gt's core functionality:
+For static requests, the webserver will respond with the contents of the file, and the request-response journey ends here. As for dynamic requests, this is just the start.
 
 Step 2: Go
 =========
 
-> TODO
+The `Go` class is the entry point for processing PHP.Gt applications, and performs the following tasks in order:
+
+* Initialises the configuration handler to provide default configuration options that can be extended per application.
+* Constructs a PageDispatcher or ServiceDispatcher, depending on the requested URI.
