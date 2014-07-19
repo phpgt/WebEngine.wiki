@@ -5,8 +5,8 @@ In this chapter, we will walk through the whole request-response cycle, describi
 The request-response cycle
 ==========================
 
-* Step 1: Browser makes a request
-* Step 2: The `Go` class instantiates
+* [Step 1: Browser makes a request][step-1]
+* [Step 2: The `Go` class instantiates][step-2]
 
 Step 1: Browser makes a request
 -------------------------------
@@ -38,3 +38,6 @@ The `Go` class is the entry point for processing PHP.Gt applications, and perfor
 
 * Initialises the configuration handler to provide default configuration options that can be extended per application.
 * Constructs a PageDispatcher or ServiceDispatcher, depending on the requested URI.
+
+[step-1]: #step-1-browser-makes-a-request
+[step-1]: #step-2-the-go-class-instantiates
