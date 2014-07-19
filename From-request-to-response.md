@@ -36,8 +36,11 @@ Step 2: The `Go` class instantiates
 
 The `Go` class is the entry point for processing PHP.Gt applications, and performs the following tasks in order:
 
-* Initialises the configuration handler to provide default configuration options that can be extended per application.
-* Constructs a PageDispatcher or ServiceDispatcher, depending on the requested URI.
+1) Initialises the configuration handler to provide default configuration options that can be extended per application.
+2) Checks the request URI against the configured webservice URI prefix.
+3) Constructs either a PageDispatcher or ServiceDispatcher.
+
+The `default.ini` configuration file in the root directory of PHP.Gt holds all default configuration options that can be overridden by individual apps. The Go class reads the `service_uri_prefix` option to determine whether the incoming request is to a Page or a Service. The default option is `/api`.
 
 [step-1]: #step-1-browser-makes-a-request
 [step-2]: #step-2-the-go-class-instantiates
