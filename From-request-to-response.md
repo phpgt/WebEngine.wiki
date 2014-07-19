@@ -2,8 +2,14 @@ Any website or web application runs on the most basic and essential protocol of 
 
 In this chapter, we will walk through the whole request-response cycle, describing the decisions made throughout the process.
 
+The request-response cycle
+==========================
+
+* Step 1: Browser makes a request
+* Step 2: The `Go` class instantiates
+
 Step 1: Browser makes a request
-===========================
+-------------------------------
 Once an HTTP request is made by the browser (by clicking a link to the website, or typing the URL), it is handed to a web server that will do one of two things: serve a static file such as an image (that requires no processing), or hand over the request to PHP.Gt in order to dispatch the relevant response.
 
 If your application is being served by the in-built server, the entry point of code is the `Cli\Gatekeeper` which acts as the server's "router" script. The sole purpose of the Gatekeeper is to invoke the `serve` method on the `Gateway` object, which will make the decision between static/dynamic requests and serve as appropriate.
@@ -25,8 +31,8 @@ This rule means that production webservers can utilise [caching](https://develop
 
 For static requests, the webserver will respond with the contents of the file, and the request-response journey ends here. As for dynamic requests, this is just the start.
 
-Step 2: Go
-=========
+Step 2: The `Go` class instantiates
+-----------------------------------
 
 The `Go` class is the entry point for processing PHP.Gt applications, and performs the following tasks in order:
 
