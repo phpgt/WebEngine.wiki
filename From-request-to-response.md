@@ -40,4 +40,4 @@ The `Go` class is the entry point for processing PHP.Gt applications, and perfor
 * Constructs a PageDispatcher or ServiceDispatcher, depending on the requested URI.
 
 [step-1]: #step-1-browser-makes-a-request
-[step-1]: #step-2-the-go-class-instantiates
+[step-2]: #step-2-the-go-class-instantiates
