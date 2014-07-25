@@ -1,7 +1,7 @@
 Introduction
 ============
 * [[Quick start]]
-* [Installation](installation)
+* [[Installation]]
 
 Tutorials
 =========
@@ -12,10 +12,10 @@ Tutorials
 
 The Book
 ========
-* [From Request to Response](from-request-to-response)
-* [Laying out your project](project-layout)
-* [Built-in server](built-in-server)
-* [URLs](urls)
-* [Coding-guidelines](coding-guidelines)
+* [[From Request to Response]]
+* [[Laying out your project]]
+* [[Built-in server]]
+* [[URLs]]
+* [[Coding guidelines]]
 
-# [Class Reference](class-reference)
+# [[Class Reference]]
