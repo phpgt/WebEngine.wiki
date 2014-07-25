@@ -1,6 +1,6 @@
 Introduction
 ============
-* [Quick start](quick-start)
+* [[Quick start]]
 * [Installation](installation)
 
 Tutorials
