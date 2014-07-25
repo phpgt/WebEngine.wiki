@@ -16,5 +16,6 @@ The Book
 * [Laying out your project](project-layout)
 * [Built-in server](built-in-server)
 * [URLs](urls)
+* [Coding-guidelines](coding-guidelines)
 
 # [Class Reference](class-reference)
