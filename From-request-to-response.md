@@ -35,15 +35,19 @@ For static requests, the webserver will respond with the contents of the file, a
 Step 2: The `Start` class instantiates
 --------------------------------------
 
-The `Start` class is the entry point for processing PHP.Gt applications, and performs the following tasks in order:
+The `Start` class is the entry point for all applications and performs the following tasks in order:
 
 1. Initialises the configuration handler to provide default configuration options that can be extended per application.
 2. Checks the requested URI against the source file it represents on disk, fixing the case and redirecting when necessary. This makes URIs case-insensitive, but forces the browser to only have one point of access for each resource.
 3. Standardises the requested URI against the application's configuration options (in [[config.ini]]), and redirecting when necessary. This makes the URIs structure respect a set of rules without enforcing the rules on the users of the application (for example, it would not be good usability for users to have to remember that URIs end in `.html`, or that they are camelCased or PascalCased).
 4. Constructs the [[`Request`]], [[`Response`]], [[`ApiFactory`]] and [`DatabaseFactory`]] objects, which provide the main structure of applications.
-3. Uses the [[`DispatcherFactory`]] to create either a [[`PageDispatcher`]] or [[`ApiDispatcher`]], depending on the type of request.
+5. Uses the [[`DispatcherFactory`]] to create either a [[`PageDispatcher`]] or [[`ApiDispatcher`]], depending on the type of request.
+6. The `Dispatcher` created has its `process` method called, which will dispatch the response according to the type of request (either a Page or an API).
 
-The `default.ini` configuration file in the root directory of PHP.Gt holds all default configuration options that can be overridden by individual apps. The Go class reads the `service_uri_prefix` option to determine whether the incoming request is to a Page or a Service. The default option is `/api`.
+Step 3: `Dispatcher::process()` called
+--------------------------------------
+Test
 
 [step-1]: #step-1-browser-makes-a-request
 [step-2]: #step-2-the-go-class-instantiates
+[step-3]: #step-3-dispatcher-process-called
