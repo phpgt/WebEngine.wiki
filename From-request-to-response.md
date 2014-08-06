@@ -7,6 +7,7 @@ The request-response cycle
 
 * [Step 1: Browser makes a request][step-1]
 * [Step 2: The `Start` class instantiates][step-2]
+* [Step 3: `Dispatcher::process()` called][step-3]
 
 Step 1: Browser makes a request
 -------------------------------
@@ -46,8 +47,14 @@ The `Start` class is the entry point for all applications and performs the follo
 
 Step 3: `Dispatcher::process()` called
 --------------------------------------
-Test
+The `Dispatcher` is an [abstract class](http://php.net/manual/language.oop5.abstract.php) defining the required methods associated with processing the request and dispatching the response in the correct order, according to the type of request made. Currently there are two types of Dispatcher, the [[`PageDispatcher`]] and the [[`ApiDispatcher`]], which are instantiated by the [[`DispatcherFactory`]], which uses the [[`Request`]] object to determine the type of request being made.
+
+A shared method across Dispatcher types is `process`, which is called directly from the `Start` class. This method calls the abstract methods `getPath`, `loadSource` and `createResponseContent`, which are implemented by the inheriting classes. 
+
+* `getPath` - First, the path on disk of the source content needs to be located by providing the current request URI to this method.
+* `loadSource` - Once the path is located, this method gets the serialised content which will either be a raw HTML string, or a concatenation or compilation of pre-processed file types (for example, returning the HTML source for a [[Markdown]] or [[HAML]] file).
+* `createResponseContent` - With the source loaded, a [[ResponseContent]] is created which represents the ??mutatable?? object ??representing?? the response. For page responses, this will be a [[DOM Document]] and for API responses, this will be a [[Structured Data Object]]
 
 [step-1]: #step-1-browser-makes-a-request
 [step-2]: #step-2-the-go-class-instantiates
-[step-3]: #step-3-dispatcher-process-called
+[step-3]: #step-3-dispatcherprocess-called
