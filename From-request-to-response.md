@@ -41,13 +41,13 @@ The `Start` class is the entry point for all applications and performs the follo
 1. Initialises the configuration handler to provide default configuration options that can be extended per application.
 2. Checks the requested URI against the source file it represents on disk, fixing the case and redirecting when necessary. This makes URIs case-insensitive, but forces the browser to only have one point of access for each resource.
 3. Standardises the requested URI against the application's configuration options (in [[config.ini]]), and redirecting when necessary. This makes the URIs structure respect a set of rules without enforcing the rules on the users of the application (for example, it would not be good usability for users to have to remember that URIs end in `.html`, or that they are camelCased or PascalCased).
-4. Constructs the [[`Request`]], [[`Response`]], [[`ApiFactory`]] and [`DatabaseFactory`]] objects, which provide the main structure of applications.
-5. Uses the [[`DispatcherFactory`]] to create either a [[`PageDispatcher`]] or [[`ApiDispatcher`]], depending on the type of request.
+4. Constructs the [[Request]], [[Response]], [[ApiFactory]] and [DatabaseFactory]] objects, which provide the main structure of applications.
+5. Uses the [[DispatcherFactory]] to create either a [[PageDispatcher]] or [[ApiDispatcher]], depending on the type of request.
 6. The `Dispatcher` created has its `process` method called, which will dispatch the response according to the type of request (either a Page or an API).
 
 Step 3: `Dispatcher::process()` called
 --------------------------------------
-The `Dispatcher` is an [abstract class](http://php.net/manual/language.oop5.abstract.php) defining the required methods associated with processing the request and dispatching the response in the correct order, according to the type of request made. Currently there are two types of Dispatcher, the [[`PageDispatcher`]] and the [[`ApiDispatcher`]], which are instantiated by the [[`DispatcherFactory`]], which uses the [[`Request`]] object to determine the type of request being made.
+The `Dispatcher` is an [abstract class](http://php.net/manual/language.oop5.abstract.php) defining the required methods associated with processing the request and dispatching the response in the correct order, according to the type of request made. Currently there are two types of Dispatcher, the [[PageDispatcher]] and the [[ApiDispatcher]], which are instantiated by the [[DispatcherFactory]], which uses the [[Request]] object to determine the type of request being made.
 
 A shared method across Dispatcher types is `process`, which is called directly from the `Start` class. This method calls the abstract methods `getPath`, `loadSource` and `createResponseContent`, which are implemented by the inheriting classes. 
 
