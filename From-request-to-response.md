@@ -41,7 +41,7 @@ The `Start` class is the entry point for all applications and performs the follo
 1. Initialises the configuration handler to provide default configuration options that can be extended per application.
 2. Checks the requested URI against the source file it represents on disk, fixing the case and redirecting when necessary. This makes URIs case-insensitive, but forces the browser to only have one point of access for each resource.
 3. Standardises the requested URI against the application's configuration options (in [[config.ini]]), and redirecting when necessary. This makes the URIs structure respect a set of rules without enforcing the rules on the users of the application (for example, it would not be good usability for users to have to remember that URIs end in `.html`, or that they are camelCased or PascalCased).
-4. Constructs the [[Request]], [[Response]], [[ApiFactory]] and [DatabaseFactory]] objects, which provide the main structure of applications.
+4. Constructs the [[Request]], [[Response]], [[ApiFactory]] and [[DatabaseFactory]] objects, which provide the main structure of applications.
 5. Uses the [[DispatcherFactory]] to create either a [[PageDispatcher]] or [[ApiDispatcher]], depending on the type of request.
 6. The `Dispatcher` created has its `process` method called, which will dispatch the response according to the type of request (either a Page or an API).
 
