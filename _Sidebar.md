@@ -2,6 +2,7 @@ Introduction
 ============
 * [[Quick start]]
 * [[Installation]]
+* [[Cloud Console]]
 
 Tutorials
 =========
