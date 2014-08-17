@@ -32,7 +32,7 @@ Once installed you'll need a webserver to serve the pages of your applications. 
 
 If you've created your project with the command `phpgt create MySite`, you'll be able to serve the application with: `phpgt serve MySite` (and stop serving by pressing Ctrl+C). If you're using the GUI, click the play button next to the project's name in the list.
 
-Alternatively, you can run the inbuilt webserver manually, from your project's root directory using the command: `vendor/PHP.Gt/bin/server`
+Alternatively, you can run the inbuilt webserver manually, from your project's root directory using the command: `vendor/PHP.Gt/bin/serve`
 
 Now you've got a webserver running, you can navigate to http://localhost:8080 (or alternative port if you've used the `--port` flag) in your browser and you will see your new project's homepage.
 
