@@ -6,11 +6,11 @@ PHP frameworks offer many features, but often come with steep learning curves. T
 
 ***
 
-If you're new to PHP.Gt, read the [quick start guide](quick-start) first, and work through the beginner tutorials ([Hello, World!](hello-world-tutorial) and [Hello, You!](hello-you-tutorial)) to get the best introduction to the toolkit.
+If you're new to here, read the [quick start guide](quick-start) first, and work through the beginner tutorials ([Hello, World!](hello-world-tutorial) and [Hello, You!](hello-you-tutorial)) to get the best introduction to the toolkit.
 
-The core concepts to know about PHP.Gt are detailed in "The Book", starting with [a journey through code from request to response](from-request-to-response).
+The core concepts to know are detailed in "The Book", starting with [a journey through code from request to response](from-request-to-response).
 
-Finally, all classes used within PHP.Gt are automatically documented using PHPDoc in the [Class Reference](class-reference).
+Finally, all classes in the core source code are automatically documented using PHPDoc in the [Class Reference](class-reference).
 
 Help & Support
 ==============
@@ -18,4 +18,4 @@ Use [Stack Overflow](http://stackoverflow.com/questions/tagged/php.gt) to get he
 
 Join the [PHP.Gt developer's community on Google+](https://plus.google.com/communities/100081733478029883187) to keep up to date with news and share your creations.
 
-Report bugs on the [PHP.Gt issue tracker within Github](https://github.com/BrightFlair/PHP.Gt/issues).
+Report bugs on the [Github issue tracker](https://github.com/BrightFlair/PHP.Gt/issues).
