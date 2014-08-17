@@ -2,9 +2,9 @@ Get up and running very quickly using the automatic installer and built-in webse
 
 ***
 
-Getting PHP.Gt
-==============
-Install PHP.Gt using the one-line installer script:
+Installing
+==========
+Install using the one-line installer script:
 
 ```
 curl -sS http://php.gt/install | php
@@ -28,11 +28,11 @@ Structuring applications in this way makes collaboration more effective. Designe
 
 Serving your application
 ------------------------
-Once PHP.Gt is installed you'll need a webserver to serve the pages.  You can use any webserver of your preference, as described in the _[[Serving your application]]_ chapter, but to keep things simple during development, **PHP.Gt has a built-in webserver to get you going**. 
+Once installed you'll need a webserver to serve the pages of your applications. You can use any webserver of your preference, as described in the _[[Serving your application]]_ chapter, but to keep things simple during development, **use the built-in webserver to get you going fast**. No need to install rewrite rules, and no need to change your current computer setup. 
 
 If you've created your project with the command `phpgt create MySite`, you'll be able to serve the application with: `phpgt serve MySite` (and stop serving by pressing Ctrl+C). If you're using the GUI, click the play button next to the project's name in the list.
 
-Alternatively, you can run the PHP.Gt inbuilt webserver manually, from your project's root directory using the command: `vendor/PHP.Gt/bin/gtserver`
+Alternatively, you can run the inbuilt webserver manually, from your project's root directory using the command: `vendor/PHP.Gt/bin/server`
 
 Now you've got a webserver running, you can navigate to http://localhost:8080 (or alternative port if you've used the `--port` flag) in your browser and you will see your new project's homepage.
 
