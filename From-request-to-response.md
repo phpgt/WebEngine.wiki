@@ -1,4 +1,4 @@
-Any website or web application runs on the most basic and essential protocol of the Internet, [HTTP](https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol), and PHP.Gt aims to respect and build upon how the protocol is intended to be used, providing a set of optional tools for interfacing with the request coming from the user's browser, and building a response to be send back as a web page or other structured content.
+Any website or web application runs on the most basic and essential protocol of the Internet, [HTTP](https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol), and this protocol is to be respected and built upon, providing the developer (you) a set of optional tools for interfacing the request coming from the user's browser with the response to be sent back as a web page or other structured content.
 
 In this chapter, we will walk through the whole request-response cycle, describing the decisions made throughout the process.
 
