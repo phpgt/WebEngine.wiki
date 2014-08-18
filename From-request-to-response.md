@@ -47,6 +47,8 @@ A shared method across Dispatcher types is `process`, which is called directly f
 * `loadSource` - Once the path is located, this method gets the serialised content which will either be a raw HTML string, or a concatenation or compilation of pre-processed file types (for example, returning the HTML source for a [[Markdown]] or [[HAML]] file).
 * `createResponseContent` - With the source loaded, a [[ResponseContent]] is created which represents the ??mutatable?? object ??representing?? the response. For page responses, this will be a [[DOM Document]] and for API responses, this will be a [[Structured Data Object]]
 
+> **TODO...**
+
 [step-1]: #step-1-browser-makes-a-request
 [step-2]: #step-2-the-go-class-instantiates
 [step-3]: #step-3-dispatcherprocess-called
