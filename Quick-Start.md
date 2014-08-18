@@ -55,17 +55,31 @@ PHP that runs in the context of a page is called PageCode. To manipulate the Tes
 
 The [_Hello, You!_ tutorial](hello-you-tutorial) gives an in-depth introduction to using PageCode to make pages interactive.
 
-The next step is to start using a database to add persistent storage.
+The next step is to start using a database to add persistent storage. A quick but complete example is shown in the [_TODO list_ tutorial](todo-list-tutorial).
 
-> **TODO**
-
+Where you go from here is up to you.
 
 Taking things further
 =====================
+When you've found your feet with the simplistic tutorials, it's advised to read through the multiple parts of the [_Address book_ tutorial], which starts with a blank canvas and produces a fully polished, production ready address book / contacts list application.
 
-> **TODO**
-* Non-trivial application tutorial
-* The book
-* Class reference
-* Get support
-* Dive into the source
+To take an in-depth crash course, read through _The Book_, starting with [[From request to response]]. The book is designed to explain the behind-the-scenes decisions for what runs your applications and is laid out in a semi-chronological structure to help ease understanding.
+
+The _Class reference_ is auto-generated from the PHPDoc block comments throughout the source, and is intended as full internal reference material.
+
+Get support
+-----------
+Use [Stack Overflow](http://stackoverflow.com/questions/tagged/php.gt) to get help with technical issues. Tag your question with `php.gt`, and a developer will answer as quick as possible.
+
+Join the [PHP.Gt developer's community on Google+](https://plus.google.com/communities/100081733478029883187) to keep up to date with news and share your creations.
+
+Report bugs on the [Github issue tracker](https://github.com/BrightFlair/PHP.Gt/issues).
+
+Dive into the source
+--------------------
+We're open to pull requests, but there are some things to know before you submit your features or bugfixes:
+
+* Read through the [[Coding guidelines]] first. Consistency is key.
+* All features must be underpinned with Unit and/or Assertion tests. Specifically, [PHPUnit](http://phpunit.de/) and [Behat/Mink](http://docs.behat.org/en/v2.5/cookbook/behat_and_mink.html) are used as the testing frameworks.
+* Each code push or pull request is tested on build servers running at [Travis CI](https://travis-ci.org/BrightFlair/PHP.Gt).
+* Code quality is maintained on [Scrutinizer-CI](https://scrutinizer-ci.com/g/BrightFlair/PHP.Gt/). As your pull request is made, take a look at the [pull request inspections](https://scrutinizer-ci.com/g/BrightFlair/PHP.Gt/inspections?type=github_pr&orderField=created&orderType=desc) to see how your code affects the overall score.
