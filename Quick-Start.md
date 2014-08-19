@@ -38,7 +38,7 @@ Now you've got a webserver running, you can navigate to http://localhost:8080 (o
 
 Pages within your application
 -----------------------------
-Pages that your application's users will see are called PageViews, and are rendered as HTML in the browser. The simplest way to create a PageView is to create the file `src/Page/View/Test.html` and type out a basic HTML page. You will then be able to view the page by navigating to http://localhost:8080/test
+Pages that your application's users will see are called Page Views, and are rendered as HTML in the browser. The simplest way to create a Page View is to create the file `src/Page/View/Test.html` and type out a basic HTML page. You will then be able to view the page by navigating to http://localhost:8080/test
 
 The same page output can be rendered by using **`src/Page/View/Test.md`** instead of an HTML source file. You can write Page Views that are rendered as HTML in the browser using the following pre-processors:
 
@@ -47,13 +47,13 @@ The same page output can be rendered by using **`src/Page/View/Test.md`** instea
 * [jade](http://jade-lang.com/)
 * [Slim](http://slim-lang.com/)
 
-You can learn about PageViews in detail by following the [_Hello, World!_ tutorial](hello-world-tutorial).
+You can learn about Page Views in detail by following the [_Hello, World!_ tutorial](hello-world-tutorial).
 
 Making pages dynamic
 --------------------
-PHP that runs in the context of a page is called PageCode. To manipulate the Test.html PageView on the server, create a PHP script in `src/Page/Code/Test.php`, and add some code to its `go` function that manipulates the [DOM API](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model).
+PHP that runs in the context of a page is called Page Logic. To manipulate the Test.html Page View on the server, create a PHP script in `src/Page/Logic/Test.php`, and add some code to its `go` function that manipulates the [DOM API](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model).
 
-The [_Hello, You!_ tutorial](hello-you-tutorial) gives an in-depth introduction to using PageCode to make pages interactive.
+The [_Hello, You!_ tutorial](hello-you-tutorial) gives an in-depth introduction to using Page Logic to make pages interactive.
 
 The next step is to start using a database to add persistent storage. A quick but complete example is shown in the [_TODO list_ tutorial](todo-list-tutorial).
 
