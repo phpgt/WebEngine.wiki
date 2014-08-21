@@ -30,6 +30,7 @@ An example `composer.json`:
 ```
 
 > TODO:
+* installing using git or a zip/tarball
 * laying out your new blank project
 * serving the project
 * using your own webserver
