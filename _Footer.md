@@ -1,16 +1,1 @@
-<table>
-<tr>
-<td>
-    [Ask a question](http://stackoverflow.com/questions/tagged/php.gt)
-</td>
-<td>
-    [Developer's community](https://plus.google.com/communities/100081733478029883187)
-</td>
-<td>
-    [Report an issue](https://github.com/BrightFlair/PHP.Gt/issues)
-</td>
-</table> 
-
-***
-
-PHP.Gt is bought to you by [Bright Flair Ltd.](http://brightflair.com)
+[Website](http://php.gt) | [Packagist](https://packagist.org/packages/brightflair/php.gt) | [Travis](https://travis-ci.org/BrightFlair/PHP.Gt) | [Scrutinizer](https://scrutinizer-ci.com/g/BrightFlair/PHP.Gt/) | Copyright © 2011-2014 [Bright Flair Ltd.](http://brightflair.com)
