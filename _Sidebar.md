@@ -15,7 +15,7 @@ The Book
 ========
 * [[Serving your application]]
 * [[From Request to Response]]
-* [[Laying out your project]]
+* [[Project layout]]
 * [[Built-in server]]
 * [[URLs]]
 * [[Coding guidelines]]
