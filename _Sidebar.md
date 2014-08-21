@@ -13,6 +13,7 @@ Tutorials
 
 The Book
 ========
+* [[Serving your application]]
 * [[From Request to Response]]
 * [[Laying out your project]]
 * [[Built-in server]]
