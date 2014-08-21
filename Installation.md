@@ -28,3 +28,10 @@ An example `composer.json`:
     "prefer-stable": true
 }
 ```
+
+> TODO:
+* laying out your new blank project
+* serving the project
+* using your own webserver
+* blueprints for other projects
+* behind the scenes: composer create-project brightflair/gt-blueprint-blank:* <project name>
