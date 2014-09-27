@@ -13,8 +13,8 @@ Tutorials
 
 The Book
 ========
-* [[Serving your application]]
 * [[From Request to Response]]
+* [[Serving your application]]
 * [[Project layout]]
 * [[Built-in server]]
 * [[URLs]]
