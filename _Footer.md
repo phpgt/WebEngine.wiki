@@ -1,1 +1,1 @@
-[Website](http://php.gt) | [Packagist](https://packagist.org/packages/brightflair/php.gt) | [Travis](https://travis-ci.org/BrightFlair/PHP.Gt) | [Scrutinizer](https://scrutinizer-ci.com/g/BrightFlair/PHP.Gt/) | Copyright © 2011-2014 [Bright Flair Ltd.](http://brightflair.com)
+[Website](http://www.php.gt) | [Packagist](https://packagist.org/packages/brightflair/php.gt) | [Travis](https://travis-ci.org/BrightFlair/PHP.Gt) | [Scrutinizer](https://scrutinizer-ci.com/g/BrightFlair/PHP.Gt/) | Copyright © 2011-2014 [Bright Flair Ltd.](http://www.brightflair.com)
