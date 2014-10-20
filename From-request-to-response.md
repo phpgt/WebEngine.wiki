@@ -13,12 +13,12 @@ Step 1: Browser makes a request
 -------------------------------
 Once an HTTP request is made by the browser (by clicking a link to the website, or typing the URL), it is handed to a web server that will do one of two things: serve a static file such as an image (that requires no processing), or hand over the request to PHP.Gt in order to dispatch the relevant response within an application.
 
-If your application is being served by the in-built server, the entry point of code is the `Cli\Gatekeeper` which acts as the server's "router" script. The sole purpose of the Gatekeeper is to invoke the `serve` method on the `Gateway` object, which will make the decision between static/dynamic requests and serve as appropriate.
+If your application is being served by the in-built server, the entry point of code is the `Cli\Gatekeeper` which acts as the server's "router" script. The sole purpose of the Gatekeeper is to invoke the `serve` method on the `Gateway` object, which will make the decision between static/dynamic requests and serve appropriately.
 
-If your application is being served by a third party webserver such as Apache or nginx, it is the job of the webserver to detect static vs dynamic requests using the following simple rule:
+If your application is being served by a third party webserver such as Apache or nginx, it is the job of the webserver to detect static vs. dynamic requests using the following simple rule:
 
-> If the requested file exists in the document root, serve it. 
-> 
+> If the requested file exists in the document root, serve it.
+>
 > If the requested file does not exist in the document root, pass the request to PHP.Gt.
 
 This rule means that production webservers can utilise [caching](https://developers.google.com/speed/articles/caching) and [content delivery networks](https://en.wikipedia.org/wiki/Content_delivery_network) with minimal setup, and dynamic requests to the same URLs can be served differently depending on the type of request made.
@@ -41,7 +41,7 @@ Step 3: `Dispatcher::process()` called
 --------------------------------------
 The `Dispatcher` is an [abstract class](http://php.net/manual/language.oop5.abstract.php) defining the required methods associated with processing the request and dispatching the response in the correct order, according to the type of request made. Currently there are two types of Dispatcher, the [[PageDispatcher]] and the [[ApiDispatcher]], which are instantiated by the [[DispatcherFactory]], which uses the [[Request]] object to determine the type of request being made.
 
-A shared method across Dispatcher types is `process`, which is called directly from the `Start` class. This method calls the abstract methods `getPath`, `loadSource` and `createResponseContent`, which are implemented by the inheriting classes. 
+A shared method across Dispatcher types is `process`, which is called directly from the `Start` class. This method calls the abstract methods `getPath`, `loadSource` and `createResponseContent`, which are implemented by the inheriting classes.
 
 * `getPath` - First, the path on disk of the source content needs to be located by providing the current request URI to this method.
 * `loadSource` - Once the path is located, this method gets the serialised content which will either be a raw HTML string, or a concatenation or compilation of pre-processed file types (for example, returning the HTML source for a [[Markdown]] or [[HAML]] file).

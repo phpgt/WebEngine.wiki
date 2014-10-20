@@ -31,6 +31,7 @@ An example `composer.json`:
 
 > TODO:
 * installing using git or a zip/tarball
+* Use the blank blueprint composer install command
 * laying out your new blank project
 * serving the project
 * using your own webserver
