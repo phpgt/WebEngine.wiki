@@ -17,6 +17,7 @@ The Book
 * [[Serving your application]]
 * [[Project layout]]
 * [[Built-in server]]
+* [[Pages]]
 * [[URLs]]
 * [[Coding guidelines]]
 
