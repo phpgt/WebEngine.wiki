@@ -1,6 +1,9 @@
+
+
 As a page request is made, the flow of decisions made by the `FileOrganiser` is as follows:
 
 1) Does the `static-fingerprint` file exist?
+
 	* *Yes*? Go to step 2.
 	* *No*? Go to step 5.
 
@@ -28,4 +31,5 @@ As a page request is made, the flow of decisions made by the `FileOrganiser` is 
 
 	* *Yes*? Done!
 	* *No*? Go to step 10.
+
 10) Copy and compile the required files into the fingerprinted www directories.
