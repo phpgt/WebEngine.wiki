@@ -7,7 +7,10 @@ The request-response cycle
 
 * [Step 1: Browser makes a request][step-1]
 * [Step 2: The `Start` class instantiates][step-2]
-* [Step 3: `Dispatcher::process()` called][step-3]
+* [Step 3: `Dispatcher`][step-3]
+* [Step 4: `Logic` classes called][step-4]
+* [Step 5: Static file organisation][step-5]
+* [Step 6: `ResponseContent::flush()`][step-6]
 
 Step 1: Browser makes a request
 -------------------------------
@@ -37,8 +40,8 @@ The `Start` class is the entry point for all applications and performs the follo
 5. Uses the [[DispatcherFactory]] to create either a [[PageDispatcher]] or [[ApiDispatcher]], depending on the type of request.
 6. The `Dispatcher` created has its `process` method called, which will dispatch the response according to the type of request (either a Page or an API).
 
-Step 3: `Dispatcher::process()` called
---------------------------------------
+Step 3: `Dispatcher`
+--------------------
 The `Dispatcher` is an [abstract class](http://php.net/manual/language.oop5.abstract.php) defining the required methods associated with processing the request and dispatching the response in the correct order, according to the type of request made. Currently there are two types of Dispatcher, the [[PageDispatcher]] and the [[ApiDispatcher]], which are instantiated by the [[DispatcherFactory]], which uses the [[Request]] object to determine the type of request being made.
 
 A shared method across Dispatcher types is `process`, which is called directly from the `Start` class. This method calls the abstract methods `getPath`, `loadSource` and `createResponseContent`, which are implemented by the inheriting classes.
@@ -51,8 +54,20 @@ A shared method across Dispatcher types is `process`, which is called directly f
 * `Manifest` and `FileOrganiser` objects for static files
 * `ResponseContent::flush()`
 
+Step 4: `Logic` classes called
+------------------------------
+
+Step 5: Static file organisation
+--------------------------------
+
+Step 6: `ResponseContent::flush()`
+----------------------------------
+
 > **TODO...**
 
 [step-1]: #step-1-browser-makes-a-request
 [step-2]: #step-2-the-go-class-instantiates
-[step-3]: #step-3-dispatcherprocess-called
+[step-3]: #step-3-dispatcher
+[step-4]: #step-4-logic-classes-called
+[step-5]: #step-5-static-file-organisation
+[step-6]: #step-6-responsecontentflush
