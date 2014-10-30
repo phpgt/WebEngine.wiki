@@ -57,8 +57,21 @@ A shared method across Dispatcher types is `process`, which is called directly f
 Step 4: `Logic` classes called
 ------------------------------
 
+> **TODO...**
+
 Step 5: Static file organisation
 --------------------------------
+The `Manifest` and `FileOrganiser` classes are used to organise static files (files that are available on the client-side, that are not dynamically rendered by PHP, such as JavaScript, Stylesheets and images).
+
+### The `Manifest`
+
+The `Manifest` is used to represent the current page's static file requirements, as laid out in the html head section. Each head across the application that has a different combination of static resources is handled individually, identified by a fingerprint. This allows pre-processed files such as SCSS Stylesheets to be compiled once, without interfering with any other pages' pre-processed files.
+
+### The `FileOrganiser`
+
+There are two jobs the `FileOrganiser` accomplishes: firstly to copy and compile the `Manifest`'s requirements, and secondly to copy the other static files into the www directory when required.
+
+To learn more about the logical flow used by the `Manifest` and `FileOrganiser` classes, see the [[static file fingerprinting]] page.
 
 Step 6: `ResponseContent::flush()`
 ----------------------------------
