@@ -66,7 +66,7 @@ Step 6: `ResponseContent::flush()`
 > **TODO...**
 
 [step-1]: #step-1-browser-makes-a-request
-[step-2]: #step-2-the-go-class-instantiates
+[step-2]: #step-2-the-start-class-instantiates
 [step-3]: #step-3-dispatcher
 [step-4]: #step-4-logic-classes-called
 [step-5]: #step-5-static-file-organisation
