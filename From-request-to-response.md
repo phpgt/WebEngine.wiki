@@ -49,10 +49,10 @@ A shared method across Dispatcher types is `process`, which is called directly f
 * `getPath` - First, the path on disk of the source content needs to be located by providing the current request URI to this method.
 * `loadSource` - Once the path is located, this method gets the serialised content which will either be a raw HTML string, or a concatenation or compilation of pre-processed file types (for example, returning the HTML source for a [[Markdown]] or [[HAML]] file).
 * `createResponseContent` - With the source loaded, a [[ResponseContent]] is created which represents the ??mutatable?? object ??representing?? the response. For page responses, this will be a [[DOM Document]] and for API responses, this will be a [[Structured Data Object]]
-* `LogicFactory::create`
-* `Logic` objects `go()`
-* `Manifest` and `FileOrganiser` objects for static files
-* `ResponseContent::flush()`
+* `LogicFactory::create` - > TODO
+* `Logic` objects `go()` - > TODO
+* `Manifest` and `FileOrganiser` objects for static files - > TODO
+* `ResponseContent::flush()` - > TODO
 
 Step 4: `Logic` classes called
 ------------------------------
