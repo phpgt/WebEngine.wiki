@@ -19,6 +19,8 @@ The Book
 * [[Built-in server]]
 * [[Pages]]
 * [[URLs]]
+* [[Client side files]]
+* [[Static file fingerprinting]]
 * [[Coding guidelines]]
 
 # [[Class Reference]]
