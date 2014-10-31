@@ -58,3 +58,7 @@ As a page request is made, the flow of decisions made by the `FileOrganiser` is 
 * *No*? Go to step 10.
 
 10) Copy and compile the required files into the fingerprinted www directories.
+
+*******
+
+When your application's [[configuration file]] sets production to true, static files within the `src/` directory are not checked. *If the `static-fingerprint` file exists in production, it is assumed that all static files are valid*, removing the necessity to recursively hash directories on each request.
