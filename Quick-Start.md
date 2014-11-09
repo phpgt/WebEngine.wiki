@@ -10,10 +10,15 @@ Install using the one-line installer script:
 curl -sSL http://php.gt/install | php
 ```
 
-Paste this line into your terminal. The script explains what it's doing and pauses before it does it. During the install process, you are asked whether to install cli-phpgt or gui-phpgt, which automate the creation of new projects, serve your applications locally and deploy to live servers, through a simple command-line or graphical user interface.
+Then use the following commands to get going:
+```
+gt-create MyProject        # Creates a blank project in the current directory
+gt-serve MyProject         # Serves your new project on localhost:8080
+```
+
+Paste the curl request into your terminal. [The script](http://php.gt/install) clones the repository to your system and globally aliases the scripts in the `bin` directory which are used to automate the creation of new projects, serve your applications locally and deploy to servers.
 
 Read the [installation guide](installation) for details on manual installation.
-
 
 The bare essentials
 ===================
@@ -30,7 +35,7 @@ Serving your application
 ------------------------
 Once installed you'll need a webserver to serve the pages of your applications. You can use any webserver of your preference, as described in the _[[Serving your application]]_ chapter, but to keep things simple during development, **use the built-in webserver to get you going fast**. No need to install rewrite rules, and no need to change your current computer setup. 
 
-If you've created your project with the command `phpgt create MySite`, you'll be able to serve the application with: `phpgt serve MySite` (and stop serving by pressing Ctrl+C). If you're using the GUI, click the play button next to the project's name in the list.
+If you've created your project with the command `gt-create MySite`, you'll be able to serve the application with: `gt-serve MySite` (and stop serving by pressing Ctrl+C). If you're using the GUI, click the play button next to the project's name in the list.
 
 Alternatively, you can run the inbuilt webserver manually, from your project's root directory using the command: `vendor/PHP.Gt/bin/serve`
 
@@ -38,9 +43,9 @@ Now you've got a webserver running, you can navigate to http://localhost:8080 (o
 
 Pages within your application
 -----------------------------
-Pages that your application's users will see are called Page Views, and are rendered as HTML in the browser. The simplest way to create a Page View is to create the file `src/Page/View/Test.html` and type out a basic HTML page. You will then be able to view the page by navigating to http://localhost:8080/test
+Pages that your application's users will see are called Page Views, and are rendered as HTML in the browser. The simplest way to create a Page View is to create the file `src/Page/test.html` and type out a basic HTML page. You will then be able to view the page by navigating to http://localhost:8080/test
 
-The same page output can be rendered by using **`src/Page/View/Test.md`** instead of an HTML source file. You can write Page Views that are rendered as HTML in the browser using the following pre-processors:
+The same page output can be rendered by using **`src/Page/test.md`** instead of an HTML source file. You can write Page Views that are rendered as HTML in the browser using the following pre-processors:
 
 * [Markdown](http://daringfireball.net/projects/markdown/) 
 * [Haml](http://haml.info/)
@@ -51,7 +56,7 @@ You can learn about Page Views in detail by following the [_Hello, World!_ tutor
 
 Making pages dynamic
 --------------------
-PHP that runs in the context of a page is called Page Logic. To manipulate the Test.html Page View on the server, create a PHP script in `src/Page/Logic/Test.php`, and add some code to its `go` function that manipulates the [DOM API](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model).
+PHP that runs in the context of a page is called Page Logic. To manipulate the Test.html Page View on the server, create a PHP script in `src/Page/test.php`, and add some code to its `go` function that manipulates the [DOM API](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model).
 
 The [_Hello, You!_ tutorial](hello-you-tutorial) gives an in-depth introduction to using Page Logic to make pages interactive.
 
