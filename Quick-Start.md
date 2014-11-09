@@ -12,8 +12,8 @@ curl -sSL http://php.gt/install | php
 
 Then use the following commands to get going:
 ```
-gt-create MyProject  # Creates a blank project in the current directory
-gt-serve MyProject   # Serves your new project on localhost:8080
+gt-create MyProject  # Creates a blank project
+gt-serve MyProject   # Serves your new project to localhost:8080
 ```
 
 Paste the curl request into your terminal. [The script](http://php.gt/install) clones the repository to your system and globally aliases the scripts in the `bin` directory which are used to automate the creation of new projects, serve your applications locally and deploy to servers.
