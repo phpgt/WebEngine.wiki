@@ -5,8 +5,6 @@ Get up and running very quickly using the automatic installer and built-in webse
 Installing
 ==========
 
-Before you get going, you need PHP installed on your system. PHP is installed by default on Mac OSX.
-
 Install automatically by using the one-line installer (paste into terminal):
 
 ```
@@ -20,6 +18,8 @@ gt-serve MyProject   # Serves your new project to localhost:8080
 ```
 
 Paste the readfile command into your terminal. [The script](http://php.gt/install) clones the repository to your system and globally aliases the scripts in the `bin` directory which are used to automate the creation of new projects, serve your applications locally and deploy to servers.
+
+In order to use PHP.Gt, you need PHP installed on your system. PHP is installed by default on Mac OSX.
 
 For details on how to manually install, read the [installation guide](installation).
 
