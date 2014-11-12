@@ -7,7 +7,7 @@ Installing
 Install using the one-line installer script:
 
 ```
-php -r "readfile('https://getcomposer.org/installer');" | php
+php -r "readfile('http://php.gt/install');" | php
 ```
 
 Then use the following commands to get going:
