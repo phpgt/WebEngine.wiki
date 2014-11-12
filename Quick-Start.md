@@ -5,7 +5,7 @@ Get up and running very quickly using the automatic installer and built-in webse
 Installing
 ==========
 
-Before you get going, you need PHP installed on your system before you can use the automatic installer. PHP is installed by default on Mac OSX.
+Before you get going, you need PHP installed on your system. PHP is installed by default on Mac OSX.
 
 Install automatically by using the one-line installer (paste into terminal):
 
