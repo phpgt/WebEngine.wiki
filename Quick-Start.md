@@ -35,11 +35,11 @@ Structuring applications in this way makes collaboration more effective. Designe
 
 Serving your application
 ------------------------
-Once installed you'll need a webserver to serve the pages of your applications. You can use any webserver of your preference, as described in the _[[Serving your application]]_ chapter, but to keep things simple during development, **use the built-in webserver to get you going fast**. No need to install rewrite rules, and no need to change your current computer setup.
+All websites and web applications require a webserver to serve the requests. You can use any webserver of your preference, as described in the _[[Serving your application]]_ chapter, but to keep things simple during development, **use the built-in webserver to get going fast**. No need to install rewrite rules, and no need to change your current computer setup. The built-in server will not have any impact on any current server setup, such as MAMP, nginx, etc.
 
 If you've created your project with the command `gt-create MySite`, you'll be able to serve the application with: `gt-serve MySite` (and stop serving by pressing Ctrl+C). If you're using the GUI, click the play button next to the project's name in the list.
 
-Alternatively, you can run the inbuilt webserver manually, from your project's root directory using the command: `vendor/PHP.Gt/bin/serve`
+Alternatively, you can run the inbuilt webserver manually, from your project's root directory using the command: `vendor/brightflair/php.gt/bin/serve`
 
 Now you've got a webserver running, you can navigate to http://localhost:8080 (or alternative port if you've used the `--port` flag) in your browser and you will see your new project's homepage.
 
