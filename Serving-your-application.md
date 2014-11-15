@@ -1,3 +1,5 @@
+# Built-in server
+
 # NGINX
 
 ## Minimal NGINX configuration
@@ -20,3 +22,19 @@ server {
     }
 }
 ```
+
+## Secure (HTTPS) NGINX configuration
+
+...
+
+# Lighttpd
+
+...
+
+## Minimal lighttpd configuration
+
+...
+
+## Secure (HTTPS) Lighttpd configuration
+
+...
