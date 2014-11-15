@@ -43,7 +43,3 @@ To test your project, create an `index.html`, and place it into the `src/Page` d
 To learn more about what files and directories do what within your application, read the [[Project layout]] chapter.
 
 You can use a third-party server to serve your application, which is highly recommended in production. Read more about [[Serving your application]].
-
-TODO:
-
-* behind the scenes: composer create-project brightflair/gt-blueprint-blank:* <project name>
