@@ -11,17 +11,16 @@ Install automatically by using the one-line installer (paste into terminal):
 php -r "readfile('http://php.gt/install');" | php
 ```
 
-Then, use the following commands to get going:
+[The script](http://php.gt/install) uses [Composer](http://getcomposer.org) to install all sources to your system, then globally aliases the scripts in the `bin` directory which are used to automate the creation of new projects, serve your applications locally and deploy to servers.
+
+Once the install script has completed, the following commands will be available inside the terminal:
+
 ```
-gt-create MyProject  # Creates a blank project
-gt-serve MyProject   # Serves your new project to localhost:8080
+gt-create MyProject  # Creates a blank project called "MyProject"
+gt-serve MyProject   # Serves your new project on localhost:8080
 ```
 
-Paste the readfile command into your terminal. [The script](http://php.gt/install) clones the repository to your system and globally aliases the scripts in the `bin` directory which are used to automate the creation of new projects, serve your applications locally and deploy to servers.
-
-In order to use PHP.Gt, you need PHP installed on your system. PHP is installed by default on Mac OSX.
-
-For details on how to manually install, read the [installation guide](installation).
+If you would prefer to install manually, read the [installation guide](installation).
 
 The bare essentials
 ===================
@@ -36,7 +35,7 @@ Structuring applications in this way makes collaboration more effective. Designe
 
 Serving your application
 ------------------------
-Once installed you'll need a webserver to serve the pages of your applications. You can use any webserver of your preference, as described in the _[[Serving your application]]_ chapter, but to keep things simple during development, **use the built-in webserver to get you going fast**. No need to install rewrite rules, and no need to change your current computer setup. 
+Once installed you'll need a webserver to serve the pages of your applications. You can use any webserver of your preference, as described in the _[[Serving your application]]_ chapter, but to keep things simple during development, **use the built-in webserver to get you going fast**. No need to install rewrite rules, and no need to change your current computer setup.
 
 If you've created your project with the command `gt-create MySite`, you'll be able to serve the application with: `gt-serve MySite` (and stop serving by pressing Ctrl+C). If you're using the GUI, click the play button next to the project's name in the list.
 
@@ -50,7 +49,7 @@ Pages that your application's users will see are called Page Views, and are rend
 
 The same page output can be rendered by using **`src/Page/test.md`** instead of an HTML source file. You can write Page Views that are rendered as HTML in the browser using the following pre-processors:
 
-* [Markdown](http://daringfireball.net/projects/markdown/) 
+* [Markdown](http://daringfireball.net/projects/markdown/)
 * [Haml](http://haml.info/)
 * [jade](http://jade-lang.com/)
 * [Slim](http://slim-lang.com/)
