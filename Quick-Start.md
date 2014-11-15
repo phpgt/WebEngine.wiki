@@ -1,4 +1,4 @@
-Get up and running very quickly using the automatic installer and built-in webserver. Using the [[Cloud Console]] you can create deployments that are automatically tested and publicly hosted for you. Let's get started as quickly as possible.
+Get up and running very quickly using the automatic installer and built-in webserver. Let's get started as quickly as possible.
 
 ***
 
