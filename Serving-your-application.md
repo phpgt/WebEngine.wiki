@@ -31,10 +31,22 @@ server {
 
 ...
 
-## Minimal lighttpd configuration
+## Minimal Lighttpd configuration
 
 ...
 
 ## Secure (HTTPS) Lighttpd configuration
+
+...
+
+# Apache
+
+...
+
+## Minimal Apache configuration
+
+...
+
+## Secure Apache configuration
 
 ...
