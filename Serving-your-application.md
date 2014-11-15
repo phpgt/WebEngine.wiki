@@ -1,4 +1,6 @@
-### Basic NGINX configuration
+# NGINX
+
+## Minimal NGINX configuration
 
 ```
 server {
