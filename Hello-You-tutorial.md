@@ -3,6 +3,35 @@ Adding logic to your pages
 
 This tutorial will start at the point the [[Hello World tutorial]] left off: with a single HTML page outputting the traditional phrase "Hello, World!". The Hello World tutorial's completed code is hosted at http://github.com/BrightFlair/hello-world-tutorial.
 
+Passing data from the page
+--------------------------
+
+Having PHP code inline within HTML is strictly forbidden, as it couples presentation view data with the computational business logic of your application.
+
+At some point, it becomes necessary to bridge the gap between HTML and PHP: the web browser has already been built to do this through the use of **forms**. Let's update the `index.html` markup to include a simple HTML form that takes your name as a parameter, and is submitted using a button.
+
+```html
+<!doctype html>
+
+<h1>Hello, World!</h1>
+
+<form>
+    <label>
+        Your name:
+        <input name="your-name" />
+    </label>
+    <button>Submit</button>
+</form>
+```
+
+The outcome of this tutorial will be to replace the word "World" with the supplied name. In order to replace "World", we will surround it in a span tag, making it easy to reference using standard [DOM](http://wikipedia.org/wiki/Document_Object_Model) methods.
+
+Let's change the `h1` to wrap the placeholder word with a `span`:
+
+```html
+<h1>Hello, <span>World</span>!</h1>
+```
+
 Page View & Page Logic
 ----------------------
 
