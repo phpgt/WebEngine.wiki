@@ -91,3 +91,7 @@ A good idea now is to experiment with the project you've just created. What else
 * Add another page to say "Goodbye, World!" and link them together
 
 This tutorial's completed code is hosted at http://github.com/BrightFlair/hello-world-tutorial - check out the simple example code, and also the [other branches of the repository](http://github.com/BrightFlair/hello-world-tutorial/branches) to see some different approaches.
+
+***
+
+Up next: [[Hello You tutorial]]
