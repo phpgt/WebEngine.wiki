@@ -28,7 +28,7 @@ At some point, it becomes necessary to bridge the gap between HTML and PHP: the 
 
 The outcome of this tutorial will be to replace the word "World" with the supplied name. In order to replace "World", we will surround it in a span tag, making it easy to reference using standard [DOM](http://wikipedia.org/wiki/Document_Object_Model) methods.
 
-### Step 2: Add placeholder
+### Step 2: Add placeholder element
 
 Let's change the `h1` to wrap the placeholder word with a `span`:
 
@@ -47,7 +47,7 @@ The `go()` method is called before the page is rendered and allows you to intera
 > 
 > Namespaces must be [PSR-4 compliant](http://www.php-fig.org/psr/psr-4/).
 
-### Step 3: Create Page Logic
+### Step 3: Create Page Logic script
 
 Create a new file containing the boilerplate Page Logic class for the `index` page:
 
