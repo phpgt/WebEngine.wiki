@@ -78,4 +78,30 @@ The `querySelector()` method takes one parameter, any CSS selector. Therefore to
 $this->document->querySelector("h1>span")->textContent = "changed";
 ```
 
-The last 
+### Step 4: React to form input
+
+By default, html forms send their data over the URL in querystring parameters (the part of the address after the '?' character). Alternatively, forms can be set to use HTTP POST (keeping the URL clean), but either way we can access these variables in PHP using the `$_GET` and `$_POST` variables and react to them. [Read more about the basics of reading URL parameters](http://php.net/manual/reserved.variables.get.php)
+
+The name attribute of our HTML input element is "`your-name`", which we can check on in our Page Logic. If the value is not empty, we will simply set the `textContent` of the `span` to the supplied content.
+
+```php
+<?php
+namespace App\Page;
+
+class Index extends \Gt\Page\Logic {
+
+public function go() {
+	// First, check that the form has been submitted.
+	if(!empty($_GET["your-name"])) {
+		// Store a reference to the output element.
+		$outputEl = $this->document->querySelector("h1>span");
+		// Set its textContent to the supplied data.
+		$outputEl->textContent = $_GET["your-name"];
+	}
+}
+
+}#
+```
+
+We now have an interactive page that greets you!
+
