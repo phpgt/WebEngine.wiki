@@ -69,5 +69,5 @@ For this example, we will use the `querySelector()` method and `textContent` pro
 The `querySelector()` method takes one parameter, any CSS selector. Therefore to reference the `span` in question, we can use `$this->document->querySelector("h1>span")` and update its content like so:
 
 ```php
-$this->document->querySelector("h1>span")->textContent = "changed content";
+$this->document->querySelector("h1>span")->textContent = "changed";
 ```
