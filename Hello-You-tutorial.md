@@ -59,3 +59,15 @@ public function go() {
 
 }#
 ```
+
+As you can see, the class is an extension of the `\Gt\Page\Logic` class, which provides the class with a number of useful features.
+
+One of the most notable features of a Page Logic is access to the Page's DOM. We can use standard DOM methods to manipulate the contents of the page.
+
+For this example, we will use the `querySelector()` method and `textContent` property to get reference to the `span` in the HTML and alter its content.
+
+The `querySelector()` method takes one parameter, any CSS selector. Therefore to reference the `span` in question, we can use `$this->document->querySelector("h1>span")` and update its content like so:
+
+```php
+$this->document->querySelector("h1>span")->textContent = "changed content";
+```
