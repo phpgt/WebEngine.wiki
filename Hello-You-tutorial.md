@@ -8,7 +8,7 @@ Page View & Page Logic
 
 Pages that consist of HTML source (or other markup) are called Page Views, and strictly contain no PHP code.
 
-Code that executes in context of a page is called Page Logic. To add Logic to a View, create a PHP script with the same name as the View. The contents of the Logic script is a class definition with at least one method, `go()`.
+Code that executes in context of a page is called **Page Logic**. To add Logic to a View, create a PHP script with the same name as the View. For example, the `index.html` view has its logic in the optional `index.php` script. The contents of the Logic script is a class definition with at least one method, `go()`.
 
 The `go()` method is called before the page is rendered and allows you to interact with the page via PHP and execute your required logic, calling other classes and functions where required.
 
