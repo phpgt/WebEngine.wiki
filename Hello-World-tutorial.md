@@ -15,7 +15,7 @@ php -r "readfile('http://php.gt/install');" | php
 
 Once installed, you have the `gt-create` and `gt-serve` commands available in your terminal.
 
-### Step 1: create
+### Step 2: create
 
 Navigate to a directory in your computer where you would like to keep your Hello World project and execute the following command:
 
