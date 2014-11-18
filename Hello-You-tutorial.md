@@ -8,6 +8,8 @@ Passing data from the page
 
 Having PHP code inline within HTML is strictly forbidden, as it couples presentation view data with the computational business logic of your application.
 
+### Step 1: Add a form to the page
+
 At some point, it becomes necessary to bridge the gap between HTML and PHP: the web browser has already been built to do this through the use of **forms**. Let's update the `index.html` markup to include a simple HTML form that takes your name as a parameter, and is submitted using a button.
 
 ```html
@@ -26,6 +28,8 @@ At some point, it becomes necessary to bridge the gap between HTML and PHP: the 
 
 The outcome of this tutorial will be to replace the word "World" with the supplied name. In order to replace "World", we will surround it in a span tag, making it easy to reference using standard [DOM](http://wikipedia.org/wiki/Document_Object_Model) methods.
 
+### Step 2: Add placeholder
+
 Let's change the `h1` to wrap the placeholder word with a `span`:
 
 ```html
@@ -43,7 +47,9 @@ The `go()` method is called before the page is rendered and allows you to intera
 > 
 > Namespaces must be [PSR-4 compliant](http://www.php-fig.org/psr/psr-4/).
 
-The boilerplate Page Logic class for the `index` page looks like this:
+### Step 3: Create Page Logic
+
+Create a new file containing the boilerplate Page Logic class for the `index` page:
 
 `src/page/index.php`
 
@@ -71,3 +77,5 @@ The `querySelector()` method takes one parameter, any CSS selector. Therefore to
 ```php
 $this->document->querySelector("h1>span")->textContent = "changed";
 ```
+
+The last 
