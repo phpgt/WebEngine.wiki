@@ -12,5 +12,5 @@ Just like your application's pages have a View (the HTML) and Logic, your applic
 
 Or for interacting with another API mechanism (CSV, mongo, Google Sheets, etc):
 
-* `src/Api/v1/Shop/Category.php`
+* `src/Api/v1/Shop/Category/listItems.php`
 * `src/Api/v1/Shop/Category.php` - `Category::listItems()`
