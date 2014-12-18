@@ -21,6 +21,7 @@ The Book
 * [[URLs]]
 * [[Client side files]]
 * [[Static file fingerprinting]]
+* [[Application API]]
 * [[Coding guidelines]]
 
 # [[Class Reference]]
