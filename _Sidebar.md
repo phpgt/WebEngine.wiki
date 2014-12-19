@@ -20,8 +20,8 @@ The Book
 * [[Pages]]
 * [[URLs]]
 * [[Client side files]]
-* [[Static file fingerprinting]]
 * [[APIs]]
+* [[Static file fingerprinting]]
 * [[Coding guidelines]]
 
 # [[Class Reference]]
