@@ -4,6 +4,16 @@ An API in your application is a set of Logic files used to standardise data mani
 
 Just like your application's pages have a View (the HTML) and Logic, your application's API has a View (the JSON or XML response) and Logic (the SQL or PHP code that interfaces with the data).
 
+Components of an API
+====================
+
+An API consists of the following chain of objects within the `\Gt\Api` namespace:
+
+* `Accessor` - the object interfaced from within the Page Logic via `$this->api`
+* `Component` - 
+* `Endpoint` - 
+* `Payload` - 
+
 Creating an API
 ===============
 
