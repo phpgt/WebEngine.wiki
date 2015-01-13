@@ -77,5 +77,5 @@ AppRoot
 |---bower.json
 |---composer.json
 |---config.ini
-|---ReadMe.md
+`---ReadMe.md
 ```
