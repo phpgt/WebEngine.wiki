@@ -96,7 +96,7 @@ A good idea now is to experiment with the project you've just created. What else
 * Flesh out the HTML and add a stylesheet to add a bit of colour... why not try a pre-processor like Scss or Less?
 * Add another page to say "Goodbye, World!" and link them together.
 
-This tutorial's completed code is hosted at http://github.com/BrightFlair/hello-world-tutorial - check out the simple example code, and also the [other branches of the repository](http://github.com/BrightFlair/hello-world-tutorial/branches) to see some different approaches.
+This tutorial's completed code is hosted at http://github.com/BrightFlair/tutorial-hello-world - check out the simple example code, and also the [other branches of the repository](http://github.com/BrightFlair/tutorial-hello-world/branches) to see some different approaches.
 
 ***
 
