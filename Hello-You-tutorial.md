@@ -80,7 +80,7 @@ $this->document->querySelector("h1>span")->textContent = "changed";
 
 ### Step 4: React to form input
 
-By default, html forms send their data over the URL in querystring parameters (the part of the address after the '?' character). Alternatively, forms can be set to use HTTP POST (keeping the URL clean), but either way we can access these variables in PHP using the `$_GET` and `$_POST` variables and react to them. [Read more about the basics of reading URL parameters](http://php.net/manual/reserved.variables.get.php)
+By default, html forms send their data over the URL in querystring parameters (the part of the address after the '?' character). Alternatively, forms can be set to use HTTP POST (keeping the URL clean), but either way we can access these variables in PHP using the `$_GET` and `$_POST` variables and react to them. [Read more about the basics of reading URL parameters](http://php.net/manual/reserved.variables.get.php).
 
 The name attribute of our HTML input element is "`your-name`", which we can check on in our Page Logic. If the value is not empty, we will simply set the `textContent` of the `span` to the supplied content.
 
