@@ -43,7 +43,7 @@ Code that executes in context of a page is called **Page Logic**. To add Logic t
 
 The `go()` method is called before the page is rendered and allows you to interact with the page via PHP and execute your required logic, calling other classes and functions where required.
 
-> The Page Logic's [namespace](http://php.net/manual/language.namespaces.php) is the Page directory prefixed with your application's namespace (by default, "`App`"). See below for an example.
+> The Page Logic's [namespace](http://php.net/manual/language.namespaces.php) is the Page directory prefixed with your application's namespace (by default, "`App`"). See below for an example, or read the [[project configuration]] page for how to change this.
 > 
 > Namespaces must be [PSR-4 compliant](http://www.php-fig.org/psr/psr-4/).
 
