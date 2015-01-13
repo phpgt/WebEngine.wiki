@@ -100,4 +100,4 @@ This tutorial's completed code is hosted at http://github.com/BrightFlair/hello-
 
 ***
 
-Up next: [[Hello You tutorial]]
+Up next: [[Hello You tutorial]].
