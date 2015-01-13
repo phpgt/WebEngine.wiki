@@ -11,7 +11,7 @@ AppRoot
 
 Without an html file inside the `AppRoot/src/Page` directory, your project will not serve anything apart from a 404 error.
 
-> Directories and files are case-insensitive, but the recommended approach is explained in the [[coding guidelines]]
+> Directories and files are case-insensitive, but the recommended approach is explained in the [[coding guidelines]].
 
 A complex project that utilises all directories could look like this:
 
