@@ -62,15 +62,20 @@ AppRoot
 |       |---contact.scss
 |       `---shop.scss
 `---test
-    |---Acceptance
-    |   |---Behat
-    |   |   `---FeatureContext.php
-    |   |---Features
-    |   |   |---buy-item.feature
-    |   |   |---contact-form.feature
-    |   |   `---navigation.feature
-    |   `---behat.yml
-    `---Unit
-        |---ContactForm.test.php
-        `---ShoppingCart.test.php
+|   |---Acceptance
+|   |   |---Behat
+|   |   |   `---FeatureContext.php
+|   |   |---Features
+|   |   |   |---buy-item.feature
+|   |   |   |---contact-form.feature
+|   |   |   `---navigation.feature
+|   |   `---behat.yml
+|   `---Unit
+|       |---ContactForm.test.php
+|       `---ShoppingCart.test.php
+|---.travis.yml
+|---bower.json
+|---composer.json
+|---config.ini
+|---ReadMe.md
 ```
