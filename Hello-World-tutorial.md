@@ -62,7 +62,7 @@ Once there is a `composer.phar` file in your project's root directory, run `./co
 
 ### Step 2: Lay out the project
 
-All project source files are kept within the `src/` subdirectory of the project root. Create a `src/` directory and within it, create a `page/` directory. The Page directory will hold all of your Page View and Page Logic files, but for this tutorial we only require one file: `index.html`.
+All project source files are kept within the `src/` subdirectory of the project root. Create a `src/` directory and within it, create a `Page/` directory. The Page directory will hold all of your Page View and Page Logic files, but for this tutorial we only require one file: `index.html`.
 
 Create the index HTML file within the Page directory so that the path is `HelloWorld/src/page/index.html`, and fill it with the most minimal markup possible:
 
