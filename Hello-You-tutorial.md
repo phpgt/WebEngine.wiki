@@ -113,7 +113,7 @@ A good idea now is to experiment with the project you've just created. What else
 * Remove the `h1` element until the form is submitted, so that the project only greets you once you have supplied a name.
 * Use HTTP POST to submit the form rather than passing the data as URL querystring parameters.
 
-This tutorial's completed code is hosted at http://github.com/BrightFlair/hello-you-tutorial - check out the simple example code, and also the [other branches of the repository](http://github.com/BrightFlair/hello-you-tutorial/branches) to see some different approaches.
+This tutorial's completed code is hosted at http://github.com/BrightFlair/tutorial-hello-you- check out the simple example code, and also the [other branches of the repository](http://github.com/BrightFlair/tutorial-hello-you/branches) to see some different approaches.
 
 ***
 
