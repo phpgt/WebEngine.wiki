@@ -42,7 +42,7 @@ Creating the project manually
 
 ### Step 1: Compose the project's dependencies
 
-Create a directory on your computer called HelloWorld, which will be the project's root directory.
+Create a directory on your computer called HelloWorld, which will be the project's root directory. This directory can be put anywhere, as explained in [[project layout]].
 
 Inside the root directory, create a `composer.json` and specify `brightflair/php.gt` as the only requirement.
 
