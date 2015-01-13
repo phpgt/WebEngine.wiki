@@ -1,7 +1,7 @@
 Adding logic to your pages
 ==========================
 
-This tutorial will start at the point the [[Hello World tutorial]] left off: with a single HTML page outputting the traditional phrase "Hello, World!". The Hello World tutorial's completed code is hosted at http://github.com/BrightFlair/hello-world-tutorial.
+This tutorial will start at the point the [[Hello World tutorial]] left off: with a single HTML page outputting the traditional phrase "Hello, World!". The Hello World tutorial's completed code is hosted at http://github.com/BrightFlair/tutorial-hello-world.
 
 Passing data from the page
 --------------------------
