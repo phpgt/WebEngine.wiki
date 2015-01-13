@@ -51,7 +51,7 @@ The `go()` method is called before the page is rendered and allows you to intera
 
 Create a new file containing the boilerplate Page Logic class for the `index` page:
 
-`src/page/index.php`
+`src/Page/index.php`
 
 ```php
 <?php
