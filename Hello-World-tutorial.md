@@ -79,11 +79,11 @@ The project can now be served by running the `gt-serve` script within the vendor
 
 From the application root directory, run `vendor/bin/gt-serve`, which will start an HTTP server on http://localhost:8080
 
-> Creating an application yourself using Composer to grab the dependencies does not _install_ anything, so the `gt-serve` command (and others) have to be accessed within the vendor bin directory. If you want to use Composer but still have access to the helper commands from any folder, you can install them by running the `gt-install` command from within the vendor bin, or running the [automatic installer script](Installation).
+Requesting the URL in your browser will give you the "Hello, World!" message as written in `index.html`.
+
+> Creating an application yourself using Composer to grab the dependencies does not _install_ anything, so the `gt-serve` command (and others) have to be accessed within the vendor bin directory. If you want to use Composer but still have access to the helper commands from any folder, you can install them by running the `gt-install` command from within the vendor bin directory, or running the [automatic installer script](Installation).
 >
 > Even though the `gt-serve` command will then be run from a directory that is not kept up-to-date, if you have used Composer in your project, your project's vendor files will be used to serve your application.
-
-Requesting the URL in your browser will give you the "Hello, World!" message as written in `index.html`.
 
 Taking things further
 =====================
