@@ -5,6 +5,6 @@ A bare-bones project looks like this:
 ```
 AppRoot
 |---src
-|   +---Page
-|       +----index.html
+|   |---Page
+|       |----index.html
 ```
