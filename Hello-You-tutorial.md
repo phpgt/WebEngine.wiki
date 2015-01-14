@@ -20,7 +20,7 @@ At some point, it becomes necessary to bridge the gap between HTML and PHP: the 
 <form>
     <label>
         Your name:
-        <input name="your-name" />
+        <input name="your-name" required />
     </label>
     <button>Submit</button>
 </form>
