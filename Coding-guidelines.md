@@ -44,3 +44,11 @@ Namespaces are used to avoid class name collisions, which can be avoided in most
 
 Indentation and whitespace
 ==========================
+
+* Tabs should be used for indentation. 
+    * The tab character is specifically designed for indenting.
+    * Tabs allow developers to adjust the indentation size without affecting source code.
+    * It's impossible to half-indent something with tabs.
+* All trailing whitespace should be banished.
+    * A [git hook](https://www.kernel.org/pub/software/scm/git/docs/v1.6.1.3/githooks.html) could be used to achieve this.
+    * [Sublime Text](http://sublimetext.com) users can use the [Trailing Spaces](https://packagecontrol.io/packages/TrailingSpaces) package.
