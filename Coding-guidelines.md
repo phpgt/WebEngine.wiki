@@ -23,7 +23,9 @@ Classes and namespaces
 ======================
 Throughout all projects, [Composer](http://getcomposer.org) is used to autoload classes. The autoloader is set up automatically for you, so you can reference classes within your project without having to use `require`, `include`, etc.
 
-All classes you create within your project should be stored within the `src/Class` directory, organised however you wish, in compliance with the [PSR-4](http://www.php-fig.org/psr/psr-4/) standard. The `src/Class` directory is already set up as an autoloader source.
+All classes you create within your project should be stored within the `src/Class` directory, organised however you wish, in compliance with the [PSR-4](http://www.php-fig.org/psr/psr-4/) standard.
+
+ The `src/Class` directory is already set up as an autoloader source. As an example, the `MyStore` online shop's `Product` class can be defined in `src/Class/Shop/Product.php`, and accessed from anywhere using the fully-qualified class name `\MyStore\Shop\Product`.
 
 Class naming conventions
 ------------------------
