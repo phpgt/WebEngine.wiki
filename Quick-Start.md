@@ -62,7 +62,7 @@ PHP that runs in the context of a page is called Page Logic. To manipulate the T
 
 The [_Hello, You!_ tutorial](hello-you-tutorial) gives an in-depth introduction to using Page Logic to make pages interactive.
 
-The next step is to start using a database to add persistent storage. A quick but complete example is shown in the [_TODO list_ tutorial](todo-list-tutorial).
+The next step is to start using a data source to add persistent storage. A quick but complete example is shown in the [_TODO list_ tutorial](todo-list-tutorial).
 
 Where you go from here is up to you.
 
