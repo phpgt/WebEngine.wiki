@@ -88,5 +88,5 @@ We're open to pull requests, but there are some things to know before you submit
 
 * Read through the [[Coding guidelines]] first. Consistency is key.
 * All features must be underpinned with Unit and/or Assertion tests. Specifically, [PHPUnit](http://phpunit.de/) and [Behat/Mink](http://docs.behat.org/en/v2.5/cookbook/behat_and_mink.html) are used as the testing frameworks.
-* Each code push or pull request is tested on build servers running at [Travis CI](https://travis-ci.org/BrightFlair/PHP.Gt) and [Circle CI](https://circleci.com/gh/BrightFlair/PHP.Gt)
+* Each code push or pull request is tested on build servers running at [Travis CI](https://travis-ci.org/BrightFlair/PHP.Gt) and [Circle CI](https://circleci.com/gh/BrightFlair/PHP.Gt).
 * Code quality is maintained on [Scrutinizer-CI](https://scrutinizer-ci.com/g/BrightFlair/PHP.Gt/). As your pull request is made, take a look at the [pull request inspections](https://scrutinizer-ci.com/g/BrightFlair/PHP.Gt/inspections?type=github_pr&orderField=created&orderType=desc) to see how your code affects the overall score.
