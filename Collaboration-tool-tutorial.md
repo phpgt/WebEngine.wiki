@@ -4,3 +4,4 @@ The application will be built for multiple platforms, including mobile. Subseque
 
 > Tutorial TODO:
 * [ ] Markdown editor (bower package)
+* [ ] PHP.Gt database access layer (composer package)
