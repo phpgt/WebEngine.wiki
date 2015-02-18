@@ -9,7 +9,7 @@ Tutorials
 * [Hello, World!](hello-world-tutorial)
 * [Hello, You!](hello-you-tutorial)
 * [Todo list](todo-list-tutorial)
-* [Address book](address-book-tutorial)
+* [Collaboration tool](collaboration-tool-tutorial)
 
 The Book
 ========
