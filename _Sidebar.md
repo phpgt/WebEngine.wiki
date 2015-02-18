@@ -6,7 +6,7 @@ Introduction
 
 Tutorials
 =========
-* [Hello, World!](hello-world-tutorial)
+* [[Hello, World! tutorial]]
 * [Hello, You!](hello-you-tutorial)
 * [Todo list](todo-list-tutorial)
 * [Collaboration tool](collaboration-tool-tutorial)
