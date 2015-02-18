@@ -68,7 +68,7 @@ Where you go from here is up to you.
 
 Taking things further
 =====================
-When you've found your feet with the simplistic tutorials, it's advised to read through the multiple parts of the [_Address book_ tutorial](address-book-tutorial), which starts with a blank canvas and produces a fully polished, production ready address book / contacts list application.
+When you've found your feet with the simplistic tutorials, it's advised to read through the multiple parts of the [[_Collaboration Tool_ tutorial]], which starts with a blank canvas and produces a fully polished, production ready application for collaborating on lists and documents.
 
 To take an in-depth crash course, read through _The Book_, starting with [[From request to response]]. The book is designed to explain the behind-the-scenes decisions for what runs your applications and is laid out in a semi-chronological structure to help ease understanding.
 
