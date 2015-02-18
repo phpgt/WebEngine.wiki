@@ -2,4 +2,5 @@ For this final tutorial, we will take a step further to produce a fully-polished
 
 The application will be built for multiple platforms, including mobile. Subsequent parts of the tutorial work on packaging and deploying the application to mobile app stores, and adding offline capability.
 
-// TODO
+> Tutorial TODO:
+* [ ] Markdown editor (bower package)
