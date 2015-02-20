@@ -4,28 +4,19 @@ Now we've seen how to produce barebones applications, we will concentrate on bui
 
 The todo list application will be intentionally simple: a minimal page with only the minimum functionality of creating, retrieving, updating and deleting.
 
-## Step 1: Design the application
+## Step 1: Markup the page
 
-Before we begin touching any code, it is a good idea to outline the scope of what this application should do, and how it should do it. A simple wireframe below can be used to explain the functionality required before any HTML is written:
+A typical application design workflow will involve the creation of a mock-up HTML page containing dummy data, with stylesheets applied - so that's what we'll do first.
 
-```
-+---------------------------------------------------+
-|                                                   |
-| +---+                                             |
-| | ✔ |   code application               [Delete]   |
-| +---+                                             |
-| +---+                                             |
-| | ✔ |   refactor code                  [Delete]   |
-| +---+                                             |
-| +---+                                             |
-| |   |   expunge all                    [Delete]   |
-| +---+                                             |
-| +---+                                             |
-| |   |   repeat                         [Delete]   |
-| +---+                                             |
-|        +-------------------------------+          |
-|        |New task name...               [ Add  ]   |
-|        +-------------------------------+          |
-|                                                   |
-+---------------------------------------------------+
+The tasks will need to be output into a list, so we will use a `<ul>` (unordered list) to contain the tasks, and each task will be contained within a `<li>` (list item). Inside the `<li>` will be a form for taking user input, and four user interface elements: 
+
+ 1. An update button
+ 2. A delete button
+ 3. A "check" toggle button
+ 4. A text input box, for outputting and inputting the task name.
+
+Minimal markup:
+
+```html
+
 ```
