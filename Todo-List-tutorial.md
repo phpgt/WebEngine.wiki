@@ -39,3 +39,6 @@ Minimal markup:
     </li>
 </ul>
 ```
+
+> ### On usability:
+The order of the elements within the form is important to understand. As this application's primary action is to add tasks using the text input box, this should be possible by pressing the return key after typing the name of the task. Because there are multiple buttons in the form, the web browser will press the _first_ button when the enter key is pressed, therefore the primary _update_ button should appear first in the form.
