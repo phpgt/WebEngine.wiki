@@ -30,7 +30,7 @@ Minimal markup:
 </header>
 
 <ul>
-    <li data-template="task">
+    <li>
         <form method="post">
             <input class="index" type="hidden" name="index" />
             <input name="title" value="" />
