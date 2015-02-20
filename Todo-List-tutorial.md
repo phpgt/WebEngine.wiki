@@ -18,13 +18,19 @@ The tasks will need to be output into a list, so we will use a `<ul>` (unordered
 Minimal markup:
 
 ```html
+<!doctype html>
+<meta charset="utf-8" />
+<title>Todo list</title>
+<link rel="stylesheet" href="/Style/tutorial-todo-list.scss" />
+
 <header>
     <h1>
         <span>Todo list</span>
     </h1>
 </header>
+
 <ul>
-    <li>
+    <li data-template="task">
         <form method="post">
             <input class="index" type="hidden" name="index" />
             <input name="title" value="" />
