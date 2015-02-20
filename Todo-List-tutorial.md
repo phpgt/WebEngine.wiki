@@ -18,6 +18,11 @@ The tasks will need to be output into a list, so we will use a `<ul>` (unordered
 Minimal markup:
 
 ```html
+<header>
+    <h1>
+        <span>Todo list</span>
+    </h1>
+</header>
 <ul>
     <li>
         <form method="post">
