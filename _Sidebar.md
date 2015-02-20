@@ -16,7 +16,7 @@ The Book
 * [[From Request to Response]]
 * [[Serving your application]]
 * [[Project layout]]
-* [[Built-in server]]
+* [[Web servers]]
 * [[Pages]]
 * [[URLs]]
 * [[Client side files]]
