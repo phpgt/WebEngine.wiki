@@ -111,9 +111,9 @@ Handling user input first, before any other logic, is good practice as usually u
 
 After our `switch` statement, we have some placeholder logic for outputting the individual tasks. We will firstly output dummy data here.
 
-## Step 3: Use dummy data
+## Step 3: Work with dummy data
 
-At the `TODO 1` comment, we can create some dummy data to output to the list. Each element in the `$taskList` array will be an associative array with the `title` and `done` keys, so we can see how the data outputs to the page.
+At the `TODO 1` comment, we can create some dummy data to output to the list. Each element in the `$taskList` array will be an associative array with the `title` and `done` keys, so we can define some data without using a data source just yet.
 
 Fill `$taskList` with some dummy data of your choice. For example:
 
@@ -124,4 +124,16 @@ $taskList = [
     ["title" => "code app",     "done" => false],
     ["title" => "profit",       "done" => false],
 ];
+```
+
+Remember the `<li>` element in the Page View? It has all the necessary child elements to be used for every task in the data list. This is known as [[templating]], and means that the markup you created containing the `<li>` can be re-used for every task in the data list. There are two supported mechanisms for extracting elements into templates, but the simplest is by adding the `data-template` attribute to any HTML element. Read more in the [[templating]] chapter.
+
+To lift the `<li>` from the page and store it an a template, add the `data-template` attribute with a value of `task` (the template's name). Within your Page Logic you will then be able to obtain a copy of the original element by its template name.
+
+```html
+...
+
+<ul>
+    <li data-template="task">
+        ...
 ```
