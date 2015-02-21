@@ -21,6 +21,7 @@ The tasks will need to be output into a list, so we will use a `<ul>` (unordered
 
 Minimal markup:
 
+`index.html`
 ```html
 <!doctype html>
 <meta charset="utf-8" />
@@ -57,3 +58,40 @@ Minimal markup:
 > The order of the elements within the form is important to understand. As this application's primary action is to add tasks using the text input box, this should be possible by pressing the return key after typing the name of the task. Because there are multiple buttons in the form, the web browser will press the _first_ button when the enter key is pressed, therefore the primary _update_ button should appear first in the form.
 
 ![PHP.Gt todo list tutorial. Screenshot 1.](http://i.imgur.com/kBFzUWM.png)
+
+## Step 2. Begin adding logic
+
+If you look at the Page View we have just created, you will notice that in the form there are buttons, and each button has a name attribute of 'action', with the value attribute set to what the button's action is. Having all user actions sent to the Page Logic in this way means a simple and tidy approach can be used to switch between actions. In fact, we will use [PHP's `switch` statement](http://php.net/manual/en/control-structures.switch.php) for this:
+
+`index.php`
+```php
+<?php
+namespace App\Page;
+
+class Index extends \Gt\Page\Logic {
+
+public function go() {
+    // Handle user input first:
+    if(isset($_POST["action"])) {
+        switch($_POST["action"]) {
+        case "add":
+            // TODO: Implement add action.
+            break;
+
+        case "delete":
+            // TODO: Implement delete action.
+            break;
+
+        case "update":
+            // TODO: Implement update action.
+            break;
+
+        case "check":
+            // TODO: Implement check action.
+            break;
+        }
+    }
+}
+
+}#
+```
