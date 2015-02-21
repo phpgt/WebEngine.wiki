@@ -189,4 +189,4 @@ The styles added by the stylesheet will accomplish three main objectives:
 
 As the contents of the stylesheet is purely for visual enhancement and not functionality, we won't go into the detail of the decisions behind the style. The fully-commented stylesheet can be viewed [in the tutorial's git repository](missing-link).
 
-![PHP.Gt todo list tutorial. Screenshot 3.](http://i.imgur.com/YWX1bMv.png)
+![PHP.Gt todo list tutorial. Screenshot 3.](http://i.imgur.com/6HRwQhO.png)
