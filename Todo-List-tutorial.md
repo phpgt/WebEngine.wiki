@@ -1,19 +1,23 @@
 # Adding persistent storage
 
-Now we've seen how to produce barebones applications, we will concentrate on building a more complete and functional interactive application. This tutorial will build a quick but complete Todo List tool, utilising persistent storage to remember your users' Todos.
+Now we've seen how to produce barebones applications, we will concentrate on building a more complete and functional interactive application. This tutorial will build a quick but complete Todo List tool, utilising persistent storage to remember your users' Todos for when they return to the application.
 
-The todo list application will be intentionally simple: a minimal page with only the minimum functionality of creating, retrieving, updating and deleting.
+The todo list application will be intentionally simple: a minimal page with only the minimum functionality of creating, retrieving, updating and deleting. An SQL database will not be used in this tutorial, rather a CSV file will be used as a Data Source.
+
+> When creating relatively simple applications, a database isn't always necessary as the data source. Using flat files is much quicker to set up and, when done right, doesn't have any negative impacts in terms of security or speed.
+>
+> That being said, flat files are limited by design. As soon as an application requires concurrent access to a data source, or requires any sort of data manipulation, a database becomes a requirement.
 
 ## Step 1: Markup the page
 
 A typical application design workflow will involve the creation of a mock-up HTML page containing dummy data, with stylesheets applied - so that's what we'll do first.
 
-The tasks will need to be output into a list, so we will use a `<ul>` (unordered list) to contain the tasks, and each task will be contained within a `<li>` (list item). Inside the `<li>` will be a form for taking user input, and four user interface elements: 
+The tasks will need to be output into a list, so we will use a `<ul>` (unordered list) to contain the tasks, and each task will be contained within a `<li>` (list item). Inside the `<li>` will be a `<form>` for taking user input, and four user interface elements: 
 
- 1. A text input box, for outputting and inputting the task name.
- 2. An update button
- 3. A delete button
- 4. A "check" toggle button
+ 1. A text input box, for outputting and inputting the task names.
+ 2. An update button, for changing the task names.
+ 3. A delete button.
+ 4. A "check" toggle button.
 
 Minimal markup:
 
@@ -54,4 +58,4 @@ Minimal markup:
 > ### On usability:
 The order of the elements within the form is important to understand. As this application's primary action is to add tasks using the text input box, this should be possible by pressing the return key after typing the name of the task. Because there are multiple buttons in the form, the web browser will press the _first_ button when the enter key is pressed, therefore the primary _update_ button should appear first in the form.
 
-![PHP.Gt Todo List application screenshot 1](http://i.imgur.com/CjR0vcE.png)
+![PHP.Gt todo list tutorial. Screenshot 1.](http://i.imgur.com/kBFzUWM.png)
