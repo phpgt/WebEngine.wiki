@@ -163,4 +163,16 @@ foreach ($taskList as $i => $task) {
 }
 ```
 
-![PHP.Gt todo list tutorial. Screenshot 2.](http://i.imgur.com/t0XwTrz.png)
+The dummy data in the $taskList array will now be output to the list on the page, but before we go any further, one last `<li>` needs to be added to the bottom of the list which will be used for adding new tasks.
+
+After the `foreach` loop, we can output one last element. The `update` button can be renamed to `add`, and the text input box can be set to auto-focus.
+
+```php
+// Output 'add' row:
+$li = $this->template->get("task");
+$li->querySelector("button[value='update']")->value = "add";
+$li->querySelector("input[name='title']")->setAttribute("autofocus", true);
+$li->appendTemplate();
+```
+
+![PHP.Gt todo list tutorial. Screenshot 2.](http://i.imgur.com/Ljtzc7a.png)
