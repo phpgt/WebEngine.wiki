@@ -145,20 +145,20 @@ To add the element back to the page within your Page Logic, you firstly obtain a
 Within the `foreach` loop at the TODO 6 comment, we will firstly get the templated `<li>`, then output the task number and its title to the relevant `<input>` elements, mark the task as done or not, then finally add the templated element back onto the page.
 
 ```php
-    foreach ($taskList as $i => $task) {
-        // Obtain a clone of the original <li>.
-        $li = $this->template->get("task");
-        // Output the task details:
-        $li->querySelector(".index")->value = $i;
-        $li->querySelector("input[name='title']")->value = $task["title"];
+foreach ($taskList as $i => $task) {
+    // Obtain a clone of the original <li>.
+    $li = $this->template->get("task");
+    // Output the task details:
+    $li->querySelector(".index")->value = $i;
+    $li->querySelector("input[name='title']")->value = $task["title"];
 
-        // If the task is done, mark it as done on the page.
-        if($task["done"]) {
-            $li->classList->add("done");
-            $li->querySelector("[value='check']")->textContent = "Uncheck";
-        }
-
-        // Add the template back to the page.
-        $li->appendTemplate();
+    // If the task is done, mark it as done on the page.
+    if($task["done"]) {
+        $li->classList->add("done");
+        $li->querySelector("[value='check']")->textContent = "Uncheck";
     }
+
+    // Add the template back to the page.
+    $li->appendTemplate();
+}
 ```
