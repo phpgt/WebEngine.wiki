@@ -191,6 +191,31 @@ The styles added by the stylesheet will accomplish three main objectives:
 2. Display icons instead of the full-text button descriptions.
 3. Hide the buttons that are not in use.
 
-As the contents of the stylesheet is purely for visual enhancement and not functionality, we won't go into the detail of the decisions behind the style. The fully-commented stylesheet can be viewed [in the tutorial's git repository](missing-link).
+As the contents of the stylesheet is purely for visual enhancement and not functionality, we won't go into the detail of the decisions behind the style, however the fully-commented stylesheet can be viewed [in the tutorial's git repository](missing-link).
 
 ![PHP.Gt todo list tutorial. Screenshot 3.](http://i.imgur.com/6HRwQhO.png)
+
+## Step 5: Use a real Data Source
+
+When we refer to a Data Source, we are talking about any persistent data storage mechanism. There are many natively supported mechanisms, and you can define your own. If you were to want to add a database connection to store the todo items, you would need to run a MySQL server and connect to it using the MySQL Data Source, however the simplicity of this application does not require what an SQL database offers, so the `Csv` Data Source class will be used to store and manipulate tasks in a flat CSV file.
+
+First, we need to instantiate the source, which in the case of a `Csv` DataSource represents a named subdirectory within your application's `data/` directory. Then, we can get a reference to a single `.csv` file by getting a "table".
+
+Replace the dummy data with the following two lines:
+
+```php
+$data = new \Gt\Data\Source\Csv("todo-app");
+$taskList = $data->getTable("taskList");
+```
+
+Refresh the page and you will see the dummy data disappear, so now we need to hook up the buttons in the forms to add and manipulate our own live data.
+
+## Step 6: Add interactivity
+
+The Data Store, or table, now represented by the `$taskList` object has the following functions available:
+
+* `add()` - adds a new row, appending it to the CSV file.
+* `get()` - gets an existing row, either by row index or iteratively (used by `foreach`).
+* `update()` - updates an existing row, either by row index or by matching ID field.
+* `delete()` - removes an existing row, either by row index or by reference.
+
