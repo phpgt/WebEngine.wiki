@@ -25,7 +25,6 @@ Minimal markup:
 <!doctype html>
 <meta charset="utf-8" />
 <title>Todo list</title>
-<link rel="stylesheet" href="/Style/tutorial-todo-list.scss" />
 
 <header>
     <h1>
@@ -55,7 +54,6 @@ Minimal markup:
 </ul>
 ```
 
-> ### On usability:
-The order of the elements within the form is important to understand. As this application's primary action is to add tasks using the text input box, this should be possible by pressing the return key after typing the name of the task. Because there are multiple buttons in the form, the web browser will press the _first_ button when the enter key is pressed, therefore the primary _update_ button should appear first in the form.
+> The order of the elements within the form is important to understand. As this application's primary action is to add tasks using the text input box, this should be possible by pressing the return key after typing the name of the task. Because there are multiple buttons in the form, the web browser will press the _first_ button when the enter key is pressed, therefore the primary _update_ button should appear first in the form.
 
 ![PHP.Gt todo list tutorial. Screenshot 1.](http://i.imgur.com/kBFzUWM.png)
