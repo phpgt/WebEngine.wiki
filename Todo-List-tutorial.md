@@ -162,3 +162,5 @@ foreach ($taskList as $i => $task) {
     $li->appendTemplate();
 }
 ```
+
+![PHP.Gt todo list tutorial. Screenshot 2.](http://i.imgur.com/t0XwTrz.png)
