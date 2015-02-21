@@ -119,9 +119,9 @@ Fill `$taskList` with some dummy data of your choice. For example:
 
 ```php
 $taskList = [
-    ["title" => "brew coffee", "done" => true],
-    ["title" => "drink coffee", "done" => true],
-    ["title" => "code app", "done" => false],
-    ["title" => "profit", "done" => false],
+    ["title" => "brew coffee",  "done" => true ],
+    ["title" => "drink coffee", "done" => true ],
+    ["title" => "code app",     "done" => false],
+    ["title" => "profit",       "done" => false],
 ];
 ```
