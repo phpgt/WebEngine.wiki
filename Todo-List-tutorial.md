@@ -176,3 +176,17 @@ $li->appendTemplate();
 ```
 
 ![PHP.Gt todo list tutorial. Screenshot 2.](http://i.imgur.com/Ljtzc7a.png)
+
+## Step 4: Add some style
+
+A simple SCSS file will be used to add some style to the application. SCSS is handled natively, without the need of third-party compilation software. All you need to start using SCSS is to add a `<link>` element as you would for normal CSS files.
+
+The styles added by the stylesheet will accomplish three main objectives:
+
+1. Re-order the buttons, so the check-toggle button appears to the left of the list items.
+2. Display icons instead of the full-text button descriptions.
+3. Hide the buttons that are not in use.
+
+As the contents of the stylesheet is purely for visual enhancement and not functionality, we won't go into the detail of the decisions behind the style. The fully-commented stylesheet can be viewed [in the tutorial's git repository](missing-link).
+
+![PHP.Gt todo list tutorial. Screenshot 3.](http://i.imgur.com/YWX1bMv.png)
