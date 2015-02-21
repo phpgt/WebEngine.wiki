@@ -61,7 +61,7 @@ Minimal markup:
 
 ## Step 2. Begin adding logic
 
-If you look at the Page View we have just created, you will notice that in the form there are buttons, and each button has a name attribute of 'action', with the value attribute set to what the button's action is. Having all user actions sent to the Page Logic in this way means a simple and tidy approach can be used to switch between actions. In fact, we will use [PHP's `switch` statement](http://php.net/manual/en/control-structures.switch.php) for this:
+If you look at the Page View we have just created, you will notice that in the form there are buttons, and each button has a `name` attribute of 'action', with the `value` attribute set to what the button's action is. Having all user actions sent to the Page Logic in this way means a simple and tidy approach can be used to switch between actions. In fact, we will use [PHP's `switch` statement](http://php.net/manual/en/control-structures.switch.php) for this:
 
 `index.php`
 ```php
@@ -107,6 +107,21 @@ public function go() {
 }#
 ```
 
-Handling user input first, before any other logic, is good practice as usually user input will affect the data or response output in some way.
+Handling user input first, before any other logic, is good practice as usually user input will affect the data or response output in some way. If user input was handled after the data was output, you may need to refresh the page to see the changes you have just made in the application.
 
-After our `switch` statement, we have some placeholder logic for outputting the individual tasks.
+After our `switch` statement, we have some placeholder logic for outputting the individual tasks. We will firstly output dummy data here.
+
+## Step 3: Use dummy data
+
+At the `TODO 1` comment, we can create some dummy data to output to the list. Each element in the `$taskList` array will be an associative array with the `title` and `done` keys, so we can see how the data outputs to the page.
+
+Fill `$taskList` with some dummy data of your choice. For example:
+
+```php
+$taskList = [
+    ["title" => "brew coffee", "done" => true],
+    ["title" => "drink coffee", "done" => true],
+    ["title" => "code app", "done" => false],
+    ["title" => "profit", "done" => false],
+];
+```
