@@ -208,7 +208,7 @@ $data = new \Gt\Data\Source\Csv("todo-app");
 $taskList = $data->getTable("taskList");
 ```
 
-Refresh the page and you will see the dummy data disappear, so now we need to hook up the buttons in the forms to add and manipulate our own live data.
+Refresh the page and you will see the dummy data disappear, but a blank CSV file will be created in your application's `data/` directory, so now we need to hook up the buttons in the forms to add and manipulate our own live data.
 
 ## Step 6: Add interactivity
 
@@ -216,6 +216,53 @@ The Data Store, or table, now represented by the `$taskList` object has the foll
 
 * `add()` - adds a new row, appending it to the CSV file.
 * `get()` - gets an existing row, either by row index or iteratively (used by `foreach`).
-* `update()` - updates an existing row, either by row index or by matching ID field.
-* `delete()` - removes an existing row, either by row index or by reference.
+* `updateRow()` - updates an existing row, either by row index or by matching ID field.
+* `deleteRow()` - removes an existing row, either by row index or by reference.
 
+There are other functions exposed on the `$taskList` object, but these four functions are all we need to fully complete our todo list application.
+
+Rows from the data source are treated as [associative arrays](http://php.net/manual/en/language.types.array.php), where the key is the column name and the value is the field contents. To explain this best, let's have a look how the `add` case in our Page Logic should be implemented:
+
+```php
+case "add":
+    $taskList->add([
+        "done" => false,
+        "title" => $_POST["title"],
+        "dateTimeCreated" => date("Y-m-d H:i:s"),
+    ]);
+    break;
+```
+
+The title of the task is passed in via the [`$_POST`](http://php.net/manual/en/reserved.variables.post.php) global variable, which we can pass directly to the `add()` function of our `$taskList` object. `done` is set to `false`, so that newly created tasks aren't completed by default, and as a bit of useful information we save the current date-time string, to help adding extra functionality later if we want to.
+
+Every task item in the list on the page has a hidden input field to indicate the task's index (its position in the list), so this value is also sent in the `$_POST` data. With it, we can easily delete a row:
+
+```php
+case "delete":
+    $taskList->deleteRow($_POST["index"]);
+    break;
+```
+
+Updating a row is simple as well:
+
+```php
+case "update":
+$taskList->updateRow($_POST["index"], [
+    "title" => $_POST["title"],
+]);
+break;
+```
+
+Finally, we need to handle the `check` action. This is the most complex action, as it requires a bit of logic in order to allow toggling the done state.
+
+```php
+case "check":
+    // Get the task we are updating.
+    $currentTask = $taskList->get($_POST["index"]);
+    // Toggle the done field.
+    $currentTask["done"] = !$currentTask["done"];
+    // Update the row with toggled done field.
+    $taskList->updateRow($_POST["index"], $currentTask);
+    break;
+}
+```
