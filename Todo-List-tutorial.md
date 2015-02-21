@@ -266,3 +266,17 @@ case "check":
     break;
 }
 ```
+
+We now have a fully working todo list that saves the tasks in a persistent data source.
+
+# Taking things further
+
+The project as it stands would not be suitable for serving online to the world -- all users would be editing the same list, which would be confusing, and as flat files are not designed for concurrent access, the website would get slow if a lot of users were interacting with it at once.
+
+Here are some ideas to improve the application:
+
+* Use a [cookie](http://php.net/manual/en/features.cookies.php) to remember unique users, serving users their own individual todo lists.
+* Implement a 'soft delete' or 'undo' feature to bring deleted todos back into the list.
+* Implement task sorting, firstly using up/down buttons, then moving to drag-and-drop using JavaScript.
+
+Up next: [[Collaboration tool tutorial]]
