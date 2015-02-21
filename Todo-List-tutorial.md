@@ -181,6 +181,10 @@ $li->appendTemplate();
 
 A simple SCSS file will be used to add some style to the application. SCSS is handled natively, without the need of third-party compilation software. All you need to start using SCSS is to add a `<link>` element as you would for normal CSS files.
 
+```html
+<link rel="stylesheet" href="/Style/tutorial-todo-list.scss" />
+```
+
 The styles added by the stylesheet will accomplish three main objectives:
 
 1. Re-order the buttons, so the check-toggle button appears to the left of the list items.
