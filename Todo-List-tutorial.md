@@ -71,29 +71,30 @@ namespace App\Page;
 class Index extends \Gt\Page\Logic {
 
 public function go() {
+    // TODO 1: Make $taskList read from a persistent data source.
+    // (for now, just use an array).
+    $taskList = [];
+
     // Handle user input first:
     if(isset($_POST["action"])) {
         switch($_POST["action"]) {
         case "add":
-            // TODO 1: Implement add action.
+            // TODO 2: Implement add action.
             break;
 
         case "delete":
-            // TODO 2: Implement delete action.
+            // TODO 3: Implement delete action.
             break;
 
         case "update":
-            // TODO 3: Implement update action.
+            // TODO 4: Implement update action.
             break;
 
         case "check":
-            // TODO 4: Implement check action.
+            // TODO 5: Implement check action.
             break;
         }
     }
-
-    // TODO 5: Make $taskList read from a persistent data source.
-    $taskList = [];
 
     // Output task list:
     foreach ($taskList as $task) {
