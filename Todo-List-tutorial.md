@@ -75,23 +75,37 @@ public function go() {
     if(isset($_POST["action"])) {
         switch($_POST["action"]) {
         case "add":
-            // TODO: Implement add action.
+            // TODO 1: Implement add action.
             break;
 
         case "delete":
-            // TODO: Implement delete action.
+            // TODO 2: Implement delete action.
             break;
 
         case "update":
-            // TODO: Implement update action.
+            // TODO 3: Implement update action.
             break;
 
         case "check":
-            // TODO: Implement check action.
+            // TODO 4: Implement check action.
             break;
         }
     }
+
+    // TODO 5: Make $taskList read from a persistent data source.
+    $taskList = [];
+
+    // Output task list:
+    foreach ($taskList as $task) {
+        // TODO 6: Output task to list on page.
+    }
+
+    // TODO 7: Output one extra empty task, for adding new ones.
 }
 
 }#
 ```
+
+Handling user input first, before any other logic, is good practice as usually user input will affect the data or response output in some way.
+
+After our `switch` statement, we have some placeholder logic for outputting the individual tasks.
