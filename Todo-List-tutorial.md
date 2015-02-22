@@ -282,4 +282,6 @@ Here are some ideas to improve the application:
 * Implement task sorting, firstly using up/down buttons, then moving to drag-and-drop using JavaScript.
 * Enhance the UI with CSS animations and JavaScript loading indicators.
 
+This tutorial's completed code is hosted at http://github.com/BrightFlair/tutorial-todo-list - check out the simple example code, and also the [other branches of the repository](http://github.com/BrightFlair/tutorial-todo-list/branches) to see some different approaches.
+
 Up next: [[Collaboration tool tutorial]]
