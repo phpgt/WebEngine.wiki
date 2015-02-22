@@ -269,6 +269,8 @@ case "check":
 
 We now have a fully working todo list that saves the tasks in a persistent data source.
 
+![PHP.Gt todo list tutorial. Screencast of final product.](http://i.imgur.com/7WAPWhz.gif)
+
 # Taking things further
 
 The project as it stands would not be suitable for serving online to the world -- all users would be editing the same list, which would be confusing, and as flat files are not designed for concurrent access, the website would get slow if a lot of users were interacting with it at once.
