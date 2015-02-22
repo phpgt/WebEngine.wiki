@@ -31,7 +31,7 @@ An example `composer.json`:
 ```json
 {
     "require": {
-        "brightflair/php.gt": "2.0.*"
+        "brightflair/php.gt": "2.*"
     }
 }
 ```
