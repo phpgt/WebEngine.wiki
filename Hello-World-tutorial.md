@@ -51,7 +51,7 @@ Inside the root directory, create a `composer.json` and specify `brightflair/php
 ```json
 {
     "require": {
-        "brightflair/php.gt": "2.0.*"
+        "brightflair/php.gt": "dev-master"
     }
 }
 ```
