@@ -264,7 +264,6 @@ case "check":
     // Update the row with toggled done field.
     $taskList->updateRow($_POST["index"], $currentTask);
     break;
-}
 ```
 
 We now have a fully working todo list that saves the tasks in a persistent data source.
