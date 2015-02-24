@@ -11,13 +11,15 @@ Tutorials
 * [Todo list](todo-list-tutorial)
 * [Collaboration tool](collaboration-tool-tutorial)
 
-The Book
-========
+User Guide
+==========
 * [[From Request to Response]]
 * [[Serving your application]]
 * [[Project layout]]
 * [[Web servers]]
 * [[Pages]]
+* [[Headers and footers]]
+* [[Templating]]
 * [[URLs]]
 * [[Client side files]]
 * [[APIs]]
