@@ -70,7 +70,7 @@ Taking things further
 =====================
 When you've found your feet with the simplistic tutorials, it's advised to read through the multiple parts of the [_Collaboration Tool_ tutorial](Collaboration-Tool-tutorial), which starts with a blank canvas and produces a fully polished, production ready application for collaborating on lists and documents.
 
-To take an in-depth crash course, read through _The Book_, starting with [[From request to response]]. The book is designed to explain the behind-the-scenes decisions for what runs your applications and is laid out in a semi-chronological structure to help ease understanding.
+To take an in-depth crash course, read through the _User guide_, starting with [[From request to response]]. The user guide is designed to explain the behind-the-scenes decisions for what runs your applications and is laid out in a semi-chronological structure to help ease understanding.
 
 The _Class reference_ is auto-generated from the PHPDoc block comments throughout the source, and is intended as full internal reference material.
 
