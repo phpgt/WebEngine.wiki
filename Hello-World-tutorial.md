@@ -93,7 +93,7 @@ The obvious next step is to add some interactivity to the page. The [[Hello You 
 A good idea now is to experiment with the project you've just created. What else can be done with a single static page? Here are some ideas:
 
 * Change the `index.html` file to `index.md` and use Markdown to send out your message.
-* Flesh out the HTML and add a stylesheet to add a bit of colour... why not try a pre-processor like Scss or Less?
+* Flesh out the HTML and add a stylesheet to add a bit of colour... why not try a pre-processor like Scss or Less? Read how in the [[Client side files]] chapter.
 * Add another page to say "Goodbye, World!" and link them together.
 
 This tutorial's completed code is hosted at http://github.com/BrightFlair/tutorial-hello-world - check out the simple example code, and also the [other branches of the repository](http://github.com/BrightFlair/tutorial-hello-world/branches) to see some different approaches.
