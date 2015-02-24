@@ -78,6 +78,8 @@ The `querySelector()` method takes one parameter, any CSS selector. Therefore to
 $this->document->querySelector("h1>span")->textContent = "changed";
 ```
 
+Now is a good time to serve your project to see the changed text.
+
 ### Step 4: React to form input
 
 By default, html forms send their data over the URL in querystring parameters (the part of the address after the '?' character). Alternatively, forms can be set to use HTTP POST (keeping the URL clean), but either way we can access these variables in PHP using the `$_GET` and `$_POST` variables and react to them. [Read more about the basics of reading URL parameters](http://php.net/manual/reserved.variables.get.php).
