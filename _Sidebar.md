@@ -9,6 +9,7 @@ Tutorials
 * [Hello, World!](hello-world-tutorial)
 * [Hello, You!](hello-you-tutorial)
 * [Todo list](todo-list-tutorial)
+* [Blog website](blog-website-tutorial)
 * [Collaboration tool](collaboration-tool-tutorial)
 
 User Guide
