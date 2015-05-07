@@ -97,7 +97,7 @@ public function go() {
     }
 
     // Output task list:
-    foreach ($taskList as $task) {
+    foreach ($taskList as $i => $task) {
         // TODO 6: Output task to list on page.
     }
 
