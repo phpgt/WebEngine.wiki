@@ -140,7 +140,7 @@ To lift the `<li>` from the page and store it an a template, add the `data-templ
 
 Once the `<li>` has the `data-template` attribute it will be removed from the page. Refresh the browser now, and you'll see the `<li>` disappear.
 
-To add the element back to the page within your Page Logic, you firstly obtain a reference to it using `$this->template->get("task")`, which returns a clone of the original element, then call the `appendTemplate()` function on it, which will attach it in place where it originally existed (although you could put it anywhere you wanted).
+To add the element back to the page within your Page Logic, you firstly obtain a reference to it using `$this->template->get("task")`, which returns a clone of the original element, then call the `insertTemplate()` function on it, which will attach it in place where it originally existed (although you could put it anywhere you wanted).
 
 Within the `foreach` loop at the TODO 6 comment, we will firstly get the templated `<li>`, then output the task number and its title to the relevant `<input>` elements, mark the task as done or not, then finally add the templated element back onto the page.
 
@@ -159,7 +159,7 @@ foreach ($taskList as $i => $task) {
     }
 
     // Add the template back to the page.
-    $li->appendTemplate();
+    $li->insertTemplate();
 }
 ```
 
@@ -172,7 +172,7 @@ After the `foreach` loop, we can output one last element. The `update` button ca
 $li = $this->template->get("task");
 $li->querySelector("button[value='update']")->value = "add";
 $li->querySelector("input[name='title']")->setAttribute("autofocus", true);
-$li->appendTemplate();
+$li->insertTemplate();
 ```
 
 ![PHP.Gt todo list tutorial. Screenshot 2.](http://i.imgur.com/Ljtzc7a.png)
