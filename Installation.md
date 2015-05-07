@@ -30,15 +30,17 @@ An example `composer.json`:
 
 ```json
 {
+    "minimum-stability": "dev",
+
     "require": {
-        "brightflair/php.gt": "2.*"
+        "brightflair/php.gt": "dev-master"
     }
 }
 ```
 
 Once the `composer.json` file is in place, the `install` command will download and install all packages required to run your application, placing the individual code bases inside the `vendor` subdirectory.
 
-To test your project, create an `index.html`, and place it into the `src/Page` directory within your project's root. To serve the file, navigate to the project's root in the terminal and run `vendor/brightflair/php.gt/bin/serve`, then you can visit http://localhost:8080 in your browser and view the newly-created page. Any errors will be displayed in the terminal running the server.
+To test your project, create an `index.html`, and place it into the `src/Page` directory within your project's root. To serve the file, navigate to the project's root in the terminal and run `vendor/bin/serve`, then you can visit http://localhost:8080 in your browser and view the newly-created page. Any errors will be displayed in the terminal running the server.
 
 To learn more about what files and directories do what within your application, read the [[Project layout]] chapter.
 
