@@ -22,6 +22,8 @@ Manual installation
 ===================
 The functionality of the main codebase is installed using [Composer](https://getcomposer.org/), packed at https://packagist.org/packages/brightflair/php.gt . Composer is a tool for dependency management for PHP, which allows projects to declare the dependent libraries they need, and the libraries are installed and loaded automatically behind the scenes.
 
+The first thing you need to do to create a project manually is create a directory for the project to live in. Pick somewhere on your system and type `mkdir MyProject`, then `cd MyProject`.
+
 See https://getcomposer.org/download/ for details on how to install Composer. Once composer is installed, the first (and often only) thing you specify in the `composer.json` file within your project's root directory is the `require` key. You're simply telling Composer which packages your project depends on.
 
 The `brightflair/php.gt` package needs to be added to the `require` block of your project's Composer configuration, pointing to at least version 2.0.0 .
@@ -38,7 +40,7 @@ An example `composer.json`:
 }
 ```
 
-Once the `composer.json` file is in place, the `install` command will download and install all packages required to run your application, placing the individual code bases inside the `vendor` subdirectory.
+Once the `composer.json` file is in place, the `install` command will download and install all packages required to run your application, placing the individual code bases inside the `vendor` subdirectory. If you have downloaded the Composer phar file to your project directory, install PHP.Gt as a dependency using `./composer.phar install`.
 
 To test your project, create an `index.html`, and place it into the `src/Page` directory within your project's root. To serve the file, navigate to the project's root in the terminal and run `vendor/bin/serve`, then you can visit http://localhost:8080 in your browser and view the newly-created page. Any errors will be displayed in the terminal running the server.
 
