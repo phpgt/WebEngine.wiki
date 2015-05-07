@@ -22,7 +22,7 @@ Manual installation
 ===================
 The functionality of the main codebase is installed using [Composer](https://getcomposer.org/), packed at https://packagist.org/packages/brightflair/php.gt . Composer is a tool for dependency management for PHP, which allows projects to declare the dependent libraries they need, and the libraries are installed and loaded automatically behind the scenes.
 
-The first thing you need to do to create a project manually is create a directory for the project to live in. Pick somewhere on your system and type `mkdir MyProject`, then `cd MyProject`.
+The first thing you need to do to create a project manually is make the directory for the project to live in. Pick somewhere on your system and type `mkdir MyProject`, then `cd MyProject` to enter that directory.
 
 See https://getcomposer.org/download/ for details on how to install Composer. Once composer is installed, the first (and often only) thing you specify in the `composer.json` file within your project's root directory is the `require` key. You're simply telling Composer which packages your project depends on.
 
@@ -43,6 +43,16 @@ An example `composer.json`:
 Once the `composer.json` file is in place, the `install` command will download and install all packages required to run your application, placing the individual code bases inside the `vendor` subdirectory. If you have downloaded the Composer phar file to your project directory, install PHP.Gt as a dependency using `./composer.phar install`.
 
 To test your project, create an `index.html`, and place it into the `src/Page` directory within your project's root. To serve the file, navigate to the project's root in the terminal and run `vendor/bin/serve`, then you can visit http://localhost:8080 in your browser and view the newly-created page. Any errors will be displayed in the terminal running the server.
+
+### Quick recap
+
+To manually install, perform these steps:
+
+1. Make a directory for your project: `mkdir MyProject && cd MyProject`
+2. Install Composer: `php -r "readfile('https://getcomposer.org/installer');" | php`
+3. Add PHP.Gt as a dependency: `echo "{minimum-stability:'dev', require:{'brightflair/php.gt': 'dev-master'}}" > componser.json`
+4. Install dependencies: `./composer.phar install`
+5. Serve: `vendor/bin/serve`
 
 To learn more about what files and directories do what within your application, read the [[Project layout]] chapter.
 
