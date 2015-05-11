@@ -32,8 +32,6 @@ An example `composer.json`:
 
 ```json
 {
-    "minimum-stability": "dev",
-
     "require": {
         "brightflair/php.gt": "dev-master"
     }
@@ -50,7 +48,7 @@ To manually install, perform these steps:
 
 1. Make a directory for your project: `mkdir MyProject && cd MyProject`
 2. Install Composer: `php -r "readfile('https://getcomposer.org/installer');" | php`
-3. Add PHP.Gt as a dependency: `echo '{"minimum-stability":"dev","require":{"brightflair/php.gt": "dev-master"}}' > composer.json`
+3. Add PHP.Gt as a dependency: `echo '{"require":{"brightflair/php.gt": "dev-master"}}' > composer.json`
 4. Install dependencies: `./composer.phar install`
 5. Serve: `vendor/bin/serve`
 
