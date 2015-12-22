@@ -11,7 +11,7 @@ Install automatically by using the one-line installer (paste into terminal):
 php -r "readfile('http://php.gt/install');" | php
 ```
 
-[The script](http://php.gt/install) uses [Composer](http://getcomposer.org) to install all sources to your system, then globally aliases the scripts in the `bin` directory which are used to automate the creation of new projects, serve your applications locally and deploy to servers.
+[The script](http://php.gt/install) uses [Composer](http://getcomposer.org) to install all sources to your system, then aliases the scripts in the `bin` directory which are used to automate the creation of new projects, serve your applications locally and deploy to servers.
 
 Once the install script has completed, the following commands will be available inside the terminal:
 
