@@ -13,16 +13,16 @@ The core concept behind PHP.Gt is that every component within your application s
 
 Separate areas of concern:
 
-+ **Page View** - the representation of a page template, in HTML (or an HTML preprocessor).
-+ **Page logic** - the business logic that makes views dynamic, in PHP.
-+ **Database** - the database queries, views or procedured, in SQL or PHP.
++ **Page View** - the representation of a page or template, in HTML (or an HTML preprocessor).
++ **Page Logic** - the business logic that makes Views dynamic, in PHP.
++ **Database** - the database queries, views or procedures, in SQL (or PHP query builder).
 + **Webservice View and Logic** - the same concept of Page View and Page Logic, but for building webservice requests rather than pages, in JSON and PHP.
 + **Class** - the separate areas of functionality that build up your application's core logic, in PHP.
 + **Client side files** - the source code for pages' JavaScript and CSS (or preprocessors).
 
 This approach means that as a developer, all you need to know is where to put the files. The webengine automates areas of development that are typically repetitive or longwinded, such as preprocessing client side files, creating dynamic URLs, or executing and processing prepared statements in the database.
 
-Views are supplied to the Logic scripts using standardised object oriented techniques, such as the DOM. Database queries can be SQL files with named placeholders, or dynamic queries built in PHP.
+Each area of concern is connected by the webengine for easy access by the developer. For example, the PHP Page Logic code has context of the relevant HTML Page View via the DOM. SQL queries can be called and variables injected from the Page Logic code thanks to the database wrapper.
 
 Getting started.
 ================
