@@ -1,15 +1,15 @@
 <img align="right" src="https://raw.githubusercontent.com/BrightFlair/PHP.Gt/master/Logo.png" alt="PHP.Gt logo" />
 
-Welcome to PHP.Gt — a lightweight **PHP 7** application development toolkit aimed at streamlining development and respecting web technologies.
+Welcome to the PHP.Gt webengine — a lightweight **PHP 7** application development toolkit aimed at streamlining development and respecting web technologies.
 
-PHP frameworks offer many features, but often come with steep learning curves or imposing rules. The motivation behind PHP.Gt is the belief that what a framework can offer can be achieved by **eliminating code rather than adding more**.
+PHP frameworks offer many features, but often come with steep learning curves or imposing rules. The motivation behind this project is the belief that what a framework can offer can be achieved by **eliminating code rather than adding more**.
 
 ***
 
-What makes PHP.Gt different?
-============================
+What makes this project different?
+==================================
 
-The core concept behind PHP.Gt is that every component within your application should be developed within its own context, usually within its own file on disk, so that the webengine can automatically hook everything up and make the magic happen. There is a strong separation of concerns promoted throughout the webengine and within applications built upon it.
+The core concept is that every component within your application should be developed within its own context, usually within its own file on disk, so that the webengine can automatically hook everything up and make the magic happen. There is a strong separation of concerns promoted throughout the webengine and within applications built upon it.
 
 Separate areas of concern:
 
