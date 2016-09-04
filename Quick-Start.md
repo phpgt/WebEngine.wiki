@@ -2,19 +2,20 @@ Get up and running very quickly using the automatic installer and built-in webse
 
 ***
 
-Installing.
-===========
+Installing from a blueprint.
+============================
 
-> The automated installation script is being redeveloped for version 3, and is currently unavailable for public use. Please see the [public Trello board][trello] for updates.
-
-Once the installation script has completed, the following commands are available from the terminal:
+Composer is used to manage dependencies, and can also be used to create new projects from a blueprint. With Composer installed on your system, start a new project with a blueprint to get you started:
 
 ```
-gt-create MyProject  # Creates a blank project called "MyProject"
-gt-serve MyProject   # Serves your new project on localhost:8080
+# The simplest bare-bones project possible:
+composer create-project phpgt/hello-world my-project
+
+# A three page site (home / about us / contact)
+composer create-project phpgt/simple-site my-project
 ```
 
-If you would prefer to install manually, read the [installation guide](installation).
+If you would prefer to create and install your project manually, read the [installation guide](installation).
 
 The bare essentials.
 ====================
