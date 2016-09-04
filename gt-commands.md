@@ -17,3 +17,7 @@ If Composer has been used to create your project, the project commands will be a
 ## `gt-deploy`.
 
 // TODO.
+
+## `gt-release`.
+
+// TODO.
