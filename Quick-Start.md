@@ -9,13 +9,13 @@ Composer is used to manage dependencies, and can also be used to create new proj
 
 ```
 # The simplest bare-bones project possible:
-composer create-project phpgt/hello-world my-project
+composer create-project phpgt/blueprint-hello-world my-project
 
 # A three page site (home / about us / contact)
-composer create-project phpgt/simple-site my-project
+composer create-project phpgt/blueprint-brochure my-project
 ```
 
-If you would prefer to create and install your project manually, read the [installation guide](installation).
+For more information regarding creating and installing projects, read the [installation guide](installation).
 
 The bare essentials.
 ====================
