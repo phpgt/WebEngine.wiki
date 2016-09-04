@@ -8,20 +8,10 @@ Automatic installation.
 The quickest way of getting started is to run the following self-installer script by pasting it into your terminal:
 
 ```
+php -r "readfile('https://php.gt/install');" | php
 ```
 
-Installing from a blueprint.
-============================
-
-Composer is used to manage dependencies, and can also be used to create new projects from a blueprint. With Composer installed on your system, start a new project with a blueprint to get you started:
-
-```
-# The simplest bare-bones project possible:
-composer create-project phpgt/blueprint-hello-world my-project
-
-# A three page site (home / about us / contact)
-composer create-project phpgt/blueprint-brochure my-project
-```
+The script automatically configures your computer and explains its intentions before making any changes. In a nutshell, it ensures [Composer](https://getcomposer.org) is installed, then globally aliases some commands starting with `gt-*`. 
 
 For more information regarding creating and installing projects, read the [installation guide](installation).
 
