@@ -5,10 +5,9 @@ Get up and running very quickly using the automatic installer and built-in webse
 Installing
 ==========
 
-> The automated installation script is being redeveloped for version 3, and is currently unavailable for public use. Please see the [public Trello board][trello] for updates. 
-[The script](http://php.gt/install) uses [Composer](http://getcomposer.org) to install all sources to your system, then aliases the scripts in the `bin` directory which are used to automate the creation of new projects, serve your applications locally and deploy to servers.
+> The automated installation script is being redeveloped for version 3, and is currently unavailable for public use. Please see the [public Trello board][trello] for updates.
 
-Once the install script has completed, the following commands will be available inside the terminal:
+Once the installation script has completed, the following commands are available from the terminal:
 
 ```
 gt-create MyProject  # Creates a blank project called "MyProject"
