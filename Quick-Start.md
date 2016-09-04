@@ -76,7 +76,7 @@ If your question is specific to a part of the web engine, please use the appropr
 
 + [PHP.Gt DOM](http://stackoverflow.com/questions/tagged/phpgt-dom)
 + [PHP.Gt CSRF](http://stackoverflow.com/questions/tagged/phpgt-csrf)
-+ [PHP.Gt DB](http://stackoverflow.com/questions/tagged/phpgt-db)
++ [PHP.Gt Database](http://stackoverflow.com/questions/tagged/phpgt-database)
 
 Join the [PHP.Gt developer's community on Google+](https://plus.google.com/communities/100081733478029883187) to keep up to date with news and share your creations.
 
