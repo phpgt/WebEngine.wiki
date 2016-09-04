@@ -2,7 +2,7 @@ Introduction
 ============
 * [[Quick start]]
 * [[Installation]]
-* [[Cloud Console]]
+* [[Project commands]]
 
 Tutorials
 =========
