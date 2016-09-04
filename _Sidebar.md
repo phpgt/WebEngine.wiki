@@ -2,7 +2,7 @@ Introduction
 ============
 * [[Quick start]]
 * [[Installation]]
-* [[Project commands]]
+* [[gt commands]]
 
 Tutorials
 =========
