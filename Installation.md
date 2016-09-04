@@ -9,11 +9,11 @@ php -r "readfile('https://php.gt/install');" | php
 Once the install script has completed, the following commands will be available inside the terminal:
 
 ```
-gt-create my-project blog	# Creates a project called "my-project" with the "blog" blueprint.
-gt-serve my-project		# Serves your new project on localhost:8080.
-gt-test my-project		# Runs all unit and acceptance tests.
-gt-deploy my-project		# Deploys your project, according to the project config.
-gt-release my-project v1.0.5	# Stages a new live release for your project from the latest deployment.
+gt-create my-project blog       # Creates a project called "my-project" with the "blog" blueprint.
+gt-serve my-project             # Serves your new project on localhost:8080.
+gt-test my-project              # Runs all unit and acceptance tests.
+gt-deploy my-project            # Deploys your project, according to the project config.
+gt-release my-project v1.0.5    # Stages a new live release for your project from the latest deployment.
 ```
 
 When you create a new project using `gt-create`, the project's files will be created within a new directory, named with the project's name, in the current working directory of your terminal.
