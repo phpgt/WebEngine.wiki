@@ -5,12 +5,7 @@ Get up and running very quickly using the automatic installer and built-in webse
 Installing
 ==========
 
-Install automatically by using the one-line installer (paste into terminal):
-
-```
-php -r "readfile('https://php.gt/install');" | php
-```
-
+> The automated installation script is being redeveloped for version 3, and is currently unavailable for public use. Please see the [public Trello board][trello] for updates. 
 [The script](http://php.gt/install) uses [Composer](http://getcomposer.org) to install all sources to your system, then aliases the scripts in the `bin` directory which are used to automate the creation of new projects, serve your applications locally and deploy to servers.
 
 Once the install script has completed, the following commands will be available inside the terminal:
@@ -90,3 +85,5 @@ We're open to pull requests, but there are some things to know before you submit
 * All features must be underpinned with Unit and/or Assertion tests. Specifically, [PHPUnit](http://phpunit.de/) and [Behat/Mink](http://docs.behat.org/en/v2.5/cookbook/behat_and_mink.html) are used as the testing frameworks.
 * Each code push or pull request is tested on build servers running at [Travis CI](https://travis-ci.org/BrightFlair/PHP.Gt) and [Circle CI](https://circleci.com/gh/BrightFlair/PHP.Gt).
 * Code quality is maintained on [Scrutinizer-CI](https://scrutinizer-ci.com/g/BrightFlair/PHP.Gt/). As your pull request is made, take a look at the [pull request inspections](https://scrutinizer-ci.com/g/BrightFlair/PHP.Gt/inspections?type=github_pr&orderField=created&orderType=desc) to see how your code affects the overall score.
+
+[trello]: https://php.gt/trello
