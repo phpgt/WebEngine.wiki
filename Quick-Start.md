@@ -25,7 +25,7 @@ Developing in the PHP.Gt web engine means your source code respects the technolo
 
 Structuring applications in this way makes collaboration more effective. Designers can work on their HTML and CSS, Database administrators can work on their SQL, and developers can work on their PHP, without coupling their coding style onto the other areas of the codebase.
 
-[Learn more about laying out your project](project-layout)
+[Learn more about laying out your project](project-layout).
 
 Serving your application
 ------------------------
