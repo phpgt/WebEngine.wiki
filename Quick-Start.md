@@ -2,6 +2,14 @@ Get up and running very quickly using the automatic installer and built-in webse
 
 ***
 
+Automatic installation.
+=======================
+
+The quickest way of getting started is to run the following self-installer script by pasting it into your terminal:
+
+```
+```
+
 Installing from a blueprint.
 ============================
 
