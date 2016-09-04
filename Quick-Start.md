@@ -21,7 +21,7 @@ The bare essentials
 
 Separation of concerns
 ----------------------
-Developing in PHP.Gt means your source code respects the technologies that it relies on, through a strong separation of concerns. Each page's markup, each page's code, each database query, and each webservice is stored in its own appropriate file, simplifying the codebase of complex projects and exploiting the technical expertise of the developers working on them.
+Developing in the PHP.Gt web engine means your source code respects the technologies that it relies on, through a strong separation of concerns. Each page's markup, each page's code, each database query, and each webservice is stored in its own appropriate file, simplifying the codebase of complex projects and exploiting the technical expertise of the developers working on them.
 
 Structuring applications in this way makes collaboration more effective. Designers can work on their HTML and CSS, Database administrators can work on their SQL, and developers can work on their PHP, without coupling their coding style onto the other areas of the codebase.
 
