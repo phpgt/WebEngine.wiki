@@ -1,5 +1,7 @@
 The following one-liner can be used to install the automated tools and environment:
 
+> **WARNING!** This repository is undergoing a major rewrite to version 3. Most of the code is being extracted into its own repositories under the PhpGt organisation. **Things are being intentionally broken - please do not use for production code yet**.
+
 ```
 php -r "readfile('https://php.gt/install');" | php
 ```
