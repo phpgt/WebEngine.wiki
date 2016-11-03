@@ -1,5 +1,7 @@
 <img align="right" src="https://raw.githubusercontent.com/BrightFlair/PHP.Gt/master/logo.png" alt="PHP.Gt logo" />
 
+> **WARNING!** This repository is undergoing a major rewrite to version 3. Most of the code is being extracted into its own repositories under the PhpGt organisation. **Things are being intentionally broken - please do not use for production code yet**.
+
 Welcome to the PHP.Gt webengine — a lightweight **PHP 7** application development toolkit aimed at streamlining development and respecting web technologies.
 
 PHP frameworks offer many features, but often come with steep learning curves or imposing rules. The motivation behind this project is the belief that what a framework can offer can be achieved by **eliminating code rather than adding more**.
