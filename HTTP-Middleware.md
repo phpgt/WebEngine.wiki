@@ -2,7 +2,11 @@ The fundamental purpose of any PHP framework is to provide a mechanism for gener
 
 Whilst the _framework_ code of PHP.Gt WebEngine is not expected to be used outside of WebEngine projects, it is still important to implement PSR-15 as it provides a common understanding of the request-response lifecycle.
 
-As described in _[[Request-Response Lifecycle]]_, the entrypoint from the webserver is the go.php script. This simply instantiates a new `Lifecycle` object and calls the `start()` method.
+As described in _[[Request-Response Lifecycle]]_, the entrypoint from the webserver is the `go.php` script. This simply instantiates a new `Lifecycle` object and calls the `start()` function.
+
+## PSR-15 and the `Lifecycle` object
+
+There are two interfaces defined in PSR-15: `MiddlewareInterface` and `RequestHandlerInterface`. The relationship between the two is that the `MiddlewareInterface` defines a `process` function that takes a `Request` and a `RequestHandlerInterface` object, and returns a `ResponseInterface`.
 
 [fig]: http://www.php-fig.org/
 [psr-15]: https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-15-request-handlers.md
