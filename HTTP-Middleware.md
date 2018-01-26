@@ -8,5 +8,7 @@ As described in _[[Request-Response Lifecycle]]_, the entrypoint from the webser
 
 There are two interfaces defined in PSR-15: `MiddlewareInterface` and `RequestHandlerInterface`. The relationship between the two is that the `MiddlewareInterface` defines a `process` function that takes a `Request` and a `RequestHandlerInterface` object, and returns a `ResponseInterface`.
 
+The `Lifecycle` object of WebEngine is responsible for creating the Request and Response by instantiating the required objects that bind the application together.
+
 [fig]: http://www.php-fig.org/
 [psr-15]: https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-15-request-handlers.md
