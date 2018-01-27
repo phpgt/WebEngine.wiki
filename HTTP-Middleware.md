@@ -10,5 +10,15 @@ There are two interfaces defined in PSR-15: `MiddlewareInterface` and `RequestHa
 
 The `Lifecycle` object of WebEngine is responsible for creating the Request and Response by instantiating the required objects that bind the application together.
 
+### `MiddlewareInterface` input/output
+
+A `MiddlewareInterface` outputs the actual page response, but to do that its `process` function needs to be supplied with a `Request` and `RequestHandler`. 
+
+In WebEngine, the `Lifecycle` class implements `MiddlewareInterface`, and the `Dispatcher` class implements `RequestHandlerInterface`.
+
+The `Lifecycle` class instantiates the objects required to handle the request, then passes the `Request` and `Dispatcher` objects to its `process` function.
+
+
+
 [fig]: http://www.php-fig.org/
 [psr-15]: https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-15-request-handlers.md
