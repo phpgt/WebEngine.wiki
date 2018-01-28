@@ -16,17 +16,10 @@ A `MiddlewareInterface` outputs the actual page response, but to do that its `pr
 
 In WebEngine, the `Lifecycle` class implements `MiddlewareInterface`, and the `Dispatcher` class implements `RequestHandlerInterface`.
 
-+ Lifecycle (MiddlewareInterface)
-    + ::process()
-        + Request (ServerRequestInterface)
-            + ServerInfo
-            + Input
-        + Dispatcher (RequestHandlerInterface)
-            + Request
-
-The `Lifecycle` class instantiates the objects required to handle the request, then passes the `Request` and `Dispatcher` objects to its `process` function.
-
-
++ Lifecycle controls the whole request-response lifecycle.
++ Request built using `ServerInfo` and `Input` objects.
++ Dispatcher for Page/API is instantiated, implementing `RequestHandlerInterface`.
++ `Lifecycle::process` takes two parameters: Request and RequestHandler (Dispatcher).
 
 [fig]: http://www.php-fig.org/
 [psr-15]: https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-15-request-handlers.md
