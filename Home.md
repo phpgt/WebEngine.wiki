@@ -41,7 +41,7 @@ Getting started
 
 If you're new to WebEngine, read the [quick start guide](quick-start) first, and work through the beginner tutorials ([Hello, World!](hello-world-tutorial) and [Hello, You!](hello-you-tutorial)) to get the best introduction to the toolkit.
 
-The core concepts to know are detailed in "The Book", starting with [the request-response lifecycle](request-response-lifecycle).
+The core concepts to know are detailed in the "User guide", starting with [the request-response lifecycle](request-response-lifecycle).
 
 Help & Support
 ==============
