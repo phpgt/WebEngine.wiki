@@ -1,4 +1,4 @@
-*Docs are being rewritten for v3, please sit tight!*
+# *Docs are being rewritten for v3, please sit tight!*
 
 <img align="right" src="https://raw.githubusercontent.com/BrightFlair/PHP.Gt/master/logo.png" alt="PHP.Gt logo" />
 
