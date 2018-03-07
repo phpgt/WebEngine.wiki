@@ -13,6 +13,7 @@ Tutorials
 + [Todo list](todo-list-tutorial)
 + [Collaboration tool](collaboration-tool-tutorial)
 + [Twitter clone](twitter-clone-tutorial)
++ [Chat app](chat-app-tutorial)
 
 User guide
 ==========
