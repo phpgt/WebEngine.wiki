@@ -11,6 +11,7 @@ Tutorials
 + [Hello, World!](hello-world-tutorial)
 + [Hello, You!](hello-you-tutorial)
 + [Todo list](todo-list-tutorial)
++ [Coin counter](coin-counter-tutorial)
 + [Collaboration tool](collaboration-tool-tutorial)
 + [Twitter clone](twitter-clone-tutorial)
 
