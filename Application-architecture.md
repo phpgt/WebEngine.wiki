@@ -13,7 +13,7 @@ For context, a tree diagram of an example large application with many source fil
 Model View Controller (MVC)
 ---------------------------
 
-When describing software architecture of any framework, the topic of [MVC][mvc] will come up. MVC is a broad architectural pattern that describes three areas of responsibility that any software application should be split into:
+When describing software architecture of any framework, the topic of [MVC][mvc] will always come up. MVC is a broad architectural pattern that describes three areas of responsibility that any software application should be split into:
 
 + Model: A model can be described as how the application stores its data, and in what form. For example, an object that represents a record in a database can be classified as a "model" object.
 + View: The view represents the output of an application. On the web, a view is is webpage, or the components that build up that page.
