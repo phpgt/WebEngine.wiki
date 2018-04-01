@@ -4,6 +4,7 @@ Introduction
 + [[Quick start]]
 + [[Installation]]
 + [[Command line]]
++ [[Blueprints]]
 
 Tutorials
 =========
