@@ -21,6 +21,7 @@ User guide
 + [[Request-response lifecycle]]
 + [[Serving your application]]
 + [[Project layout]]
++ [[Application architecture]]
 + [[Web servers]]
 + [[URLs]]
 + [[Page view]]
