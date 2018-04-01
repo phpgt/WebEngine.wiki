@@ -44,13 +44,25 @@ Using the metaphor of a pyramid in software design promotes clean dependency tre
 
 This style of dependency injection greatly improves the testability, maintainability and readability, producing robust code that isn't fragile to change.
 
-### WebEngine example
-
-The Page Logic of your application should not know or care whether the database is being queried using SQLite, Postgres or MySQL. The units of business logic should not know or care whether they are being used within a web application or controlled in a terminal.
+## Layer boundaries
 
 The business logic of an application can be seen as the policies and action the business would perform even if there was not an automated software system. A perfect software design would keep these classes in their own code repository and the project would depend on them using Composer. This makes versioning of logic much simpler, allows for better isolated unit testing, and errors would typically be caught earlier. However, this may be overkill for small projects. Keep in mind that the business logic should be coded in a style that allows it to be extracted into its own repository should the need arise, but be mindful of unnecessary early overcomplication.
 
 It's too easy to cheat the layers of an application's architecture if development is started from the base up. To enhance each layer's quality, build from the tip down as far as is feasible. Designing the static HTML page views first allows functionality to progressively enhance a static website towards a full dynamic application, and also allows an applications graphic and user interface design to be build in a reactive manner, rather than as a passing thought at the end of a project.
+
+### WebEngine example
+
+Starting at the very tip of the pyramid, the views for a WebEngine application can be seen as the HTML pages or components of pages. These can be written in standard HTML so they can be read by any web framework. There are times when markup is required to indicate dynamic content, but this should be done using W3C standards compliant HTML, which can be understood by any system. Typically a designer or client-side developer will construct the page view files.
+
+In an ideal project, the units of the business application can be build as a totally separate system; an API of business logic that can be run within any framework. On smaller projects, the units will be written in the `src/class` directory, organised by namespace, or on larger projects could even be stored in separate repositories and worked on by other teams. The code that makes up the unit layer consists of a code version of the business's existing policies and processes.
+
+Entities of the application represent sit between the "Model" and "Controller" of an MVC system, and can be stored in the `src/class/Entity` directory, for example. With the knowledge of the units that make up the system, the server-side developer(s) can code entities of the system. These are object representations of the data that is persisted - `User`, `Vehicle`, `Customer`, `Order`, `Payment`, etc. Entities will have methods that automate and simplify the interactions between different parts of the system.
+
+To tie everything together, the Logic Layer sits between the "Controller" and "View" of an MVC system. The Logic Layer is the entrypoint of the code. Within the `src/page` directory, the logic script that matches the current page is executed. For example, a request to `/shop/categories` can be handled by the `go()` function within `src/page/shop/categories.php`.
+
+// TODO: Explain the binding of controller to view.
+ 
+The Page Logic of your application should not know or care whether the database is being queried using SQLite, Postgres or MySQL. The units of business logic should not know or care whether they are being used within a web application or controlled in a terminal.
 
 [mvc]: https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller
 [clean-architecture-book]: https://www.safaribooksonline.com/library/view/clean-architecture-a/9780134494272/
