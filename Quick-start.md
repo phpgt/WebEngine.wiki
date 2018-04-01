@@ -1,9 +1,9 @@
 Install
 =======
 
-PHP.Gt relies on [Composer][composer] as the installation medium. Using Composer ensures you have the correct versions of PHP and extensions installed.
+For alternative installation instructions, see the [[installation]] page.
 
-Read the [Introduction to Composer][composer-intro] article for more information.
+PHP.Gt relies on [Composer][composer] as the installation medium. Using Composer ensures you have the correct versions of PHP and extensions installed.
 
 With Composer installed, run `composer global require phpgt/cli` to install the command line interface (CLI) for PHP.Gt. This will make the `gt` command available to your terminal, which includes the helper commands required for creating new projects and running them.
 
