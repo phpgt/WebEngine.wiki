@@ -1,7 +1,7 @@
 Install
 =======
 
-PHP.Gt relies on [Composer][composer] is the installation medium. Using Composer ensures you have the correct versions of PHP and extensions installed.
+PHP.Gt relies on [Composer][composer] as the installation medium. Using Composer ensures you have the correct versions of PHP and extensions installed.
 
 Read the [Introduction to Composer][composer-intro] article for more information.
 
