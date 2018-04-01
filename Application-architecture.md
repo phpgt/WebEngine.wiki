@@ -58,11 +58,11 @@ In an ideal project, the units of the business application can be build as a tot
 
 Entities of the application represent sit between the "Model" and "Controller" of an MVC system, and can be stored in the `src/class/Entity` directory, for example. With the knowledge of the units that make up the system, the server-side developer(s) can code entities of the system. These are object representations of the data that is persisted - `User`, `Vehicle`, `Customer`, `Order`, `Payment`, etc. Entities will have methods that automate and simplify the interactions between different parts of the system.
 
-To tie everything together, the Logic Layer sits between the "Controller" and "View" of an MVC system. The Logic Layer is the entrypoint of the code. Within the `src/page` directory, the logic script that matches the current page is executed. For example, a request to `/shop/categories` can be handled by the `go()` function within `src/page/shop/categories.php`.
+To tie everything together, the Logic Layer sits between the "Controller" and "View" of an MVC system. The Logic Layer is the entrypoint of the code for each page request. Within the `src/page` directory, the logic script that matches the current URL is executed. For example, a request to `/shop/categories` can be handled by the `go()` function within `src/page/shop/categories.php`.
 
-// TODO: Explain the binding of controller to view.
+The `go()` function within a Page Logic class should aim to do as little as possible itself. Instead it should be as abstract as possible, passing just the required data to the correct functions and classes that are used to construct the whole dynamic response. The calls of the `go()` function would typically include classes that handle user input, load data from data sources and inject data into the page view via the DOM.
  
-The Page Logic of your application should not know or care whether the database is being queried using SQLite, Postgres or MySQL. The units of business logic should not know or care whether they are being used within a web application or controlled in a terminal.
+As with all layers of the pyramid, the Page Logic of your application should not know or care whether the database is being queried using SQLite, Postgres or MySQL. The units of business logic should not know or care whether they are being used within a web application or controlled in a terminal.
 
 [mvc]: https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller
 [clean-architecture-book]: https://www.safaribooksonline.com/library/view/clean-architecture-a/9780134494272/
