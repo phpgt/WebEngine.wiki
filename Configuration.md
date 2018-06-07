@@ -51,23 +51,6 @@ key=gghhiijjkkll
 
 Only the keys that need to be overridden on the production environment need to be present in the `config.prod.ini` file. All other keys will be inherited.
 
-Environment variables
----------------------
-
-As an alternative to overriding config keys in separate ini files, keys can be set as [environment variables][env-var] on the system. This can be done in the server configuration file or exported during system boot process.
-
-Example of setting `database.password` variable on **nginx** - `nginx.conf`:
-
-```nginx
-location ~ \.php$ {
-	fastcgi_pass	unix:/var/run/php/php7.2-fpm.sock;
-	fastcgi_param	database_password	super-secret-passw0rd;
-	include		fastcgi_params;
-}
-```
-
-**Important note:** environment variables cannot contain periods, so `database.password` must be replaced by `database_password`. As all environment variables must be stored within ini sections, **the text before the first underscore is always treated as the section name**.
-
 Accessing configuration variables
 ---------------------------------
 
@@ -107,15 +90,48 @@ To simply get a single value from within the section, pass its key to the `get` 
 $databasePassword = $dbConfigSection->get("password");
 ```
 
-Configuring production servers
-------------------------------
+Environment variables
+---------------------
 
-// Store in web server.
+As an alternative to overriding config keys in separate ini files, keys can be set as [environment variables][env-var] on the system. This can be done in the server configuration file or exported during system boot process.
+
+**Important note:** environment variables cannot contain periods, so `database.password` must be replaced by `database_password`. As all environment variables must be stored within ini sections, **the text before the first underscore is always treated as the section name**.
+
+If you choose to use environment variables, the best place to set them is in the server's configuration file.
+
+Example of setting `database.password` variable on **nginx** - `nginx.conf`:
+
+```nginx
+location ~ \.php$ {
+	fastcgi_pass	unix:/var/run/php/php7.2-fpm.sock;
+	fastcgi_param	database_password	super-secret-passw0rd;
+	include		fastcgi_params;
+}
+```
+
+Generating ini files
+--------------------
+
+As part of your deployment process, you may want to set configuration variables depending on the build pipeline. A common use case is to set an environment variable according to the current branch being deployed.
+
+To achieve this kind of dynamic configuration, it is possible to generate ini files by calling the `config-generate` script which takes two or more arguments:
+
+1) The suffix; either "dev", "deploy" or "prod"
+2) Each individual config key-value pair, wrapped in quotes
+
+For example, to create a `config.prod.ini` file that overrides the database host and example-api key, run the following command:
+
+```bash
+vendor/bin/config-generate prod "database.host=live-db.example.com" "example-api.key=gghhiijjkkll"
+```
 
 Ini types
 ---------
 
-// Bool (on off, etc)
+When PHP.Gt/Config parses the ini file, it uses the [`INI_SCANNER_TYPED` scanner mode][parse-ini-file], allowing for boolean, integer and null values to be preserved.
+
+String values "true", "on" and "yes" are converted to TRUE. "false", "off", "no" and "none" are considered FALSE. "null" is converted to NULL in typed mode. Also, all numeric strings are converted to integer type if it is possible.
+
 
 [parse-ini-file]: http://php.net/manual/en/function.parse-ini-file.php
 [env-var]: https://en.wikipedia.org/wiki/Environment_variable
