@@ -35,7 +35,11 @@ From within a Logic class, `$this->config` is set to an instance of the `Config`
 
 ### `Config::get`
 
-The `get` method allows the use of dot-notation to grab the value of some config by name.
+The `get` method allows the use of dot-notation to grab the value of some config by name. For example, to obtain the `password` value from the `[database]` section of the above example file:
+
+```php
+$this->config->get("database.password");
+```
 
 Configuring production servers
 ------------------------------
