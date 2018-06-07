@@ -31,7 +31,7 @@ Accessing configuration variables
 
 Throughout WebEngine, global variables are not permitted. Config values can usually be seen as global state, meaning that they can be read from anywhere in your code (or your code's dependencies). Rather than passing around important API keys and database passwords to every class in the application, a single instance of the `Config` class is passed to your [[Page Logic]] entrypoint, allowing you to decide which classes of the application get passed the configuration, and which sections of the configuration they have access to.
 
-From within a Logic class, `$this->config` is set to an instance of the `Config` object. The config object has two mechanisms for retrieving config data: `get` and `getSection`.
+From within a Logic class, `$this->config` is set to an instance of the `Config` object. The config object has two mechanisms for retrieving config data: `get` and `getSection`. Both functions retrieve the pre-parsed and overridden values.
 
 ### `Config::get`
 
@@ -40,6 +40,11 @@ The `get` method allows the use of dot-notation to grab the value of some config
 ```php
 $this->config->get("database.password");
 ```
+
+### `Config::getSection`
+
+The `getSection` function promotes proper encapsulation // TODO
+
 
 Configuring production servers
 ------------------------------
