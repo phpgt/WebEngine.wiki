@@ -2,8 +2,8 @@ Configuration files are used to store data that can change between environments,
 
 All configuration files for WebEngine applications are stored in the project's root directory as `.ini` files, and a default config is supplied by WebEngine to set all config values to meaningful defaults.
 
-Config override order
----------------------
+Configuration override order
+----------------------------
 
 Multiple config files can exist which introduce new config values or override existing values. All values can also be overridden by setting environment variables on the server.
 
@@ -19,7 +19,7 @@ The following order is used to override configuration values:
 Configuration file contents
 ---------------------------
 
-// Sections.
+The ini file format that WebEngine uses is the default format understood by [PHP's `parse_ini_file` function][parse-ini-file].
 
 Environment variables
 ---------------------
@@ -56,3 +56,4 @@ Ini types
 
 // Bool (on off, etc)
 
+[parse-ini-file]: http://php.net/manual/en/function.parse-ini-file.php
