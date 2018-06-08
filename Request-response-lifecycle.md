@@ -43,3 +43,13 @@ Within the `start` function, all core objects are created:
 [go.php]: https://github.com/PhpGt/WebEngine/blob/master/go.php
 [Lifecycle.php]: https://github.com/PhpGt/WebEngine/blob/master/src/Lifecycle.php
 [composer]: https://getcomposer.org/doc/00-intro.md
+[serverinfo]: https://github.com/PhpGt/Http/blob/master/src/ServerInfo.php
+[config]: https://github.com/PhpGt/Config
+[input]: https://github.com/PhpGt/Input
+[cookiehandler]: https://github.com/PhpGt/Cookie
+[sessionhandler]: https://github.com/PhpGt/Session
+[database]: https://github.com/PhpGt/Database
+[request]: https://github.com/PhpGt/Http/blob/master/src/Request.php
+[router]: https://github.com/PhpGt/WebEngine/blob/master/src/Route/Router.php
+[dispatcher]: https://github.com/PhpGt/WebEngine/blob/master/src/Dispatch/Dispatcher.php
+[response]: https://github.com/PhpGt/Http/blob/master/src/Response.php
