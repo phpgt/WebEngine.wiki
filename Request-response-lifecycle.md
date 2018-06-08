@@ -40,9 +40,43 @@ Within the `start` function, all core objects are created:
 + [`Dispatcher`][dispatcher] - an object that creates and calls your code in the correct order.
 + [`Response`][response] - a PSR-7 compliant representation of the outgoing HTTP response.
 
+With the above objects created, the `Lifecycle` object passes them to areas of WebEngine and your code where required. Let's continue the journey...
+
+Step 3: Protection of global variables
+--------------------------------------
+
+As the `Lifecycle` class is at the very beginning of the request/response lifecycle, it has a very important job of [protecting the use of global variables](protected-globals).
+
+Step 4: Attach autoloaders
+--------------------------
+
+// TODO.
+
+Step 5: Router
+--------------
+
+// TODO.
+
+Step 6: Dispatcher
+------------------
+
+// TODO.
+
+Step 7: Process
+---------------
+
+`Lifecycle` implements `MiddlewareInterface`, a well-known definition for HTTP Server Request Handlers ([PSR-15][psr-15]). This interface comes with the the `process` method whose job is simply to take a [PSR-7][psr-7] `Request` object and return a PSR-7 `Response` object.
+
+Step 8: Finish
+--------------
+
+The last step is the simplest. After all of the above has been completed, the `finish` function's only job is to `echo` the body of the response to the browser.
+
 [go.php]: https://github.com/PhpGt/WebEngine/blob/master/go.php
 [Lifecycle.php]: https://github.com/PhpGt/WebEngine/blob/master/src/Lifecycle.php
 [composer]: https://getcomposer.org/doc/00-intro.md
+[psr-15]: https://www.php-fig.org/psr/psr-15/
+[psr-7]: https://www.php-fig.org/psr/psr-7/
 [serverinfo]: https://github.com/PhpGt/Http/blob/master/src/ServerInfo.php
 [config]: https://github.com/PhpGt/Config
 [input]: https://github.com/PhpGt/Input
