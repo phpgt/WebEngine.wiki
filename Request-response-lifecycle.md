@@ -22,5 +22,24 @@ Next, the Composer autoloader is loaded. This allows object oriented code to be 
 
 Finally, now the Composer autoloader is in place, we can utilise the benefits of object oriented code by instantiating our first object - the Lifecycle object. We call the `start()` function of the `Lifecycle` object to jump into object oriented code. From here on, all executed code is done in a structured, predictable and understandable manner, thanks to Composer's autoloading namespaces.
 
+Step 2: The start of the Lifecycle
+----------------------------------
+
+[The `Lifecycle` class][Lifecycle.php] initialises and calls the core elements of PHP.Gt that make up the WebEngine. The `start` function abstracts this as much as possible, giving you a high-level overview of what's going on. 
+
+Within the `start` function, all core objects are created:
+
++ [`ServerInfo`][serverinfo] - an object oriented representation of `$_SERVER` superglobal.
++ [`Config`][config] - loads configuration variables from `.ini` files and environment variables.
++ [`Input`][input] - the object for accessing user input (GET / POST parameters).
++ [`CookieHandler`][cookiehandler] - an object oriented representation of `$_COOKIE` superglobal.
++ [`SessionHandler`][sessionhandler] - an object oriented representation of `$_SESSION` superglobal.
++ [`Database`][database] - the object for accessing the database.
++ [`Request`][request] - a [PSR-7 compliant] representation of the incoming HTTP request.
++ [`Router`][router] - an object that matches the incoming request to the correct area of your code.
++ [`Dispatcher`][dispatcher] - an object that creates and calls your code in the correct order.
++ [`Response`][response] - a PSR-7 compliant representation of the outgoing HTTP response.
+
 [go.php]: https://github.com/PhpGt/WebEngine/blob/master/go.php
+[Lifecycle.php]: https://github.com/PhpGt/WebEngine/blob/master/src/Lifecycle.php
 [composer]: https://getcomposer.org/doc/00-intro.md
