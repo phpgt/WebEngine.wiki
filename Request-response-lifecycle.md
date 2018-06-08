@@ -42,32 +42,47 @@ Within the `start` function, all core objects are created:
 
 With the above objects created, the `Lifecycle` object passes them to areas of WebEngine and your code where required. Let's continue the journey...
 
-Step 3: Protection of global variables
+Step X: Configuration
+---------------------
+
+// TODO.
+
+Step X: Session handler
+-----------------------
+
+// TODO.
+
+Step X: Protection of global variables
 --------------------------------------
 
 As the `Lifecycle` class is at the very beginning of the request/response lifecycle, it has a very important job of [protecting the use of global variables](protected-globals).
 
-Step 4: Attach autoloaders
+Step X: Attach autoloaders
 --------------------------
 
 // TODO.
 
-Step 5: Router
+Step X: Request
+---------------
+
+// TODO.
+
+Step X: Router
 --------------
 
 // TODO.
 
-Step 6: Dispatcher
+Step X: Dispatcher
 ------------------
 
 // TODO.
 
-Step 7: Process
+Step X: Process
 ---------------
 
 `Lifecycle` implements `MiddlewareInterface`, a well-known definition for HTTP Server Request Handlers ([PSR-15][psr-15]). This interface comes with the the `process` method whose job is simply to take a [PSR-7][psr-7] `Request` object and return a PSR-7 `Response` object.
 
-Step 8: Finish
+Step X: Finish
 --------------
 
 The last step is the simplest. After all of the above has been completed, the `finish` function's only job is to `echo` the body of the response to the browser.
