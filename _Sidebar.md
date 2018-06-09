@@ -29,6 +29,7 @@ User guide
 + [[Headers and footers]]
 + [[Custom HTML elements]]
 + [[Page logic]]
++ [[API view logic]]
 + [[Protected globals]]
 + [[User input]]
 + [[Cookies]]
