@@ -5,3 +5,9 @@ All commands are made through the `gt` command:
 + `gt create ApplicationName Namespace [BluePrintName]` - create a new application named ApplicationName, using the Namespace provided, based on the [optional blueprint](blueprints).
 + `gt run` - serve the application and run a build watcher on client side files. This command is a combination of `gt serve` and `gt build`. Configured through [config.ini](configuration).
 + `gt serve [--port PORT]` - serve the application. Default port is 8080.
++ `gt build [--watch]` - build the client side assets, optionally watching the directory. Configured through [build.json](build system).
++ `gt test [--type UNIT|ACCEPTANCE]` - run all unit/acceptance tests, returning with an exit code of 0 on success.
+
+Commands that are in development:
+
++ `gt deploy ENVIRONMENT` - deploy code to the specified environment, as configured through config.ini.
