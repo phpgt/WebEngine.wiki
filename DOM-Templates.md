@@ -57,7 +57,7 @@ In the example above you can see the use of the `<main-menu>` tag and how its co
 
 ### What are valid names for custom components?
 
-A component **must have a hyphen in its name**. This requirement is [defined by the Worldwide Web Consortium (W3C)][w3c-hyphenated-components].
+A component **must have a hyphen in its name**. This requirement is [defined by the Worldwide Web Consortium (W3C)][w3c-hyphenated-components] and is imposed so that no matter what you name your custom components, they will never clash with any future version of HTML's tags.
 
 // TODO: Reference imported components with `.c-` class.
 
