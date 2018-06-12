@@ -1,4 +1,4 @@
-> The configuration repository is maintained at https://github.com/PhpGt/Config
+> The configuration repository is separately maintained at https://github.com/PhpGt/Config
 
 Configuration files are used to store data that can change between environments, such as database connection details, API keys, timezone information, and so on. It is common practice to have different configuration values based on the environment where the application is running.
 
