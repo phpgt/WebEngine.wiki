@@ -7,7 +7,57 @@ Directly manipulating the DOM in your code can lead to tightly coupling the logi
 Custom HTML components
 ----------------------
 
-// TODO: Break up large documents into named components.
+The programming principal of ["Don't Repeat Yourself" (DRY)][dry] aims to reduce the repetition of software patterns. As web developers we use it all the time with [object oriented programming][oop], writing code once that can be reused elsewhere.
+
+When writing HTML, it is common to build complex components out of multiple elements such as menus, concertinas and popup windows, and it would be great to adhere to the DRY principal with HTML. There are upcoming standards to implement HTML templates in the browser, but having template functionality available on the server allows your application's logic to prerender all page content before the browser has to download a single byte.
+
+Custom HTML components look `<like-this>` and allow developers to create their own HTML tags, and reuse them across their whole application.
+
+At render time, custom components will be replaced with their expanded HTML. To define a component, create a file named with the component's name in the `page/_component` directory, and then reference its name in an HTML tag anywhere within the application's HTML to use it.
+
+### Example `<main-menu>` component:
+
+`page/_component/main-menu.html`:
+
+```html
+<ul>
+	<li>
+		<a href="/">Home</a>
+	</li>
+	<li>
+		<a href="/about">About</a>
+	</li>
+	<li>
+		<a href="/contact">Contact</a>
+	</li>
+</ul>
+```
+
+`page/index.html`:
+
+```html
+<!doctype html>
+<html>
+<head>
+	<meta charset="utf-8" />
+	<title>Custom component example</title>
+</head>
+<body>
+	<main-menu></main-menu>
+
+	<article>
+		<h1>Look at the main menu above!</h1>
+		<p>...</p>
+	</article>
+</body>
+</html>
+```
+
+In the example above you can see the use of the `<main-menu>` tag and how its contents is defined within the matching `src/page/_component/main-menu.html` file.
+
+### What are valid names for custom components?
+
+A component **must have a hyphen in its name**. This requirement is [defined by the Worldwide Web Consortium (W3C)][w3c-hyphenated-components].
 
 // TODO: Reference imported components with `.c-` class.
 
@@ -38,3 +88,7 @@ The `data-bind` attribute and the `bind` function
 ### Binding data within attributes using `{curly braces}`
 
 // TODO: Curly avoided to prevent reinventing markup language, unavoidable when data is to be bound _within_ attributes.
+
+[dry]: https://en.wikipedia.org/wiki/Don%27t_repeat_yourself
+[oop]: https://en.wikipedia.org/wiki/Object-oriented_programming
+[w3c-hyphenated-components]: https://w3c.github.io/webcomponents/spec/custom/#prod-potentialcustomelementname
