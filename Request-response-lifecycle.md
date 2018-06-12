@@ -45,12 +45,14 @@ With the above objects created, the `Lifecycle` object passes them to areas of W
 Step X: Configuration
 ---------------------
 
-// TODO.
+The responsibility of loading project configuration is maintained within the PHP.Gt/Config repository. In WebEngine, we call the `ConfigFactory`'s `createForProject` function which allows many .ini files to be loaded, overriding defaults where necessary. This is useful to allow for different configuration per environment, such as on a staging server versus the live server.
+
+Learn more about configuration in the [[Configuration]] page.
 
 Step X: Session handler
 -----------------------
 
-// TODO.
+PHP's sessions that are typically loaded into the `$_SESSION` superglobal are done so through a class that implements  [`SessionHandlerInterface`][sessionhandlerinterface]. PHP.Gt/Session provides an alternative session handler that 
 
 Step X: Protection of global variables
 --------------------------------------
@@ -102,3 +104,4 @@ The last step is the simplest. After all of the above has been completed, the `f
 [router]: https://github.com/PhpGt/WebEngine/blob/master/src/Route/Router.php
 [dispatcher]: https://github.com/PhpGt/WebEngine/blob/master/src/Dispatch/Dispatcher.php
 [response]: https://github.com/PhpGt/Http/blob/master/src/Response.php
+[sessionhandlerinterface]: http://php.net/manual/en/class.sessionhandlerinterface.php
