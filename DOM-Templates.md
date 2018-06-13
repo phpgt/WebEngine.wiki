@@ -55,31 +55,54 @@ At render time, custom components will be replaced with their expanded HTML. To 
 
 In the example above you can see the use of the `<main-menu>` tag and how its contents is defined within the matching `src/page/_component/main-menu.html` file.
 
+The `<main-menu>` tag will be replaced with the contents of the `main-menu.html` component file. A class will be added to the element allowing you to reference it by its original component name in PHP and CSS (see below).
+
 ### What are valid names for custom components?
 
-A component **must have a hyphen in its name**. This requirement is [defined by the Worldwide Web Consortium (W3C)][w3c-hyphenated-components] and is imposed so that no matter what you name your custom components, they will never clash with any future version of HTML's tags.
+A component **must have a hyphen in its name**. This requirement is [defined by the Worldwide Web Consortium (W3C)][w3c-hyphenated-components] and is imposed so that no matter what you name your custom components, they will never clash with any future version of HTML's tags. Components without a hyphen in their names will not be loaded.
 
-// TODO: Reference imported components with `.c-` class.
+### Referencing components in PHP or CSS
 
-// TODO: Components can be referenced as a template by name, exactly like `data-template` names (see below).
+After a component has been loaded and its custom tag has been replaced, the root element(s) of the component will have their component name added to the class attribute, prefixed with `c-`.
 
-The `data-template` attribute
------------------------------
+For example, the `<main-menu>` component mentioned above will be replaced with the `<ul>` contained within the component's html source. The replacement element will have the class `c-main-menu` added, allowing you to reference it with the `.c-main-menu` CSS selector.
 
-### Outputting template elements for each row of data
+If the component consists of multiple root elements, all root elements will receive the class.
+
+HTML templates
+--------------
+
+// TODO intro paragraph.
+
+### The `data-template` attribute
+
+#### Outputting template elements for each row of data
 
 // TODO.
 
-### Unnamed data-template attributes
+#### Unnamed data-template attributes
 
 // TODO: bind function will clone the element for each row of data.
 
-The `data-bind` attribute and the `bind` function
--------------------------------------------------
+### The `data-bind` attribute and the `bind` function
 
 // TODO: text/html synonyms for innertext/innerhtml (attribute keys have to be lowercase).
 
 // TODO: text, html, value treated specially... otherwise data is bound to the attribute specified.
+
+### Using components as templates
+
+// TODO: more info on below paragraph.
+
+Templates are loaded by name, and it is possible to reference a component as a template by the component name.
+
+For example:
+
+```php
+$mainMenuTemplate = $this->document->getTemplate("main-menu");
+```
+
+Components that are added to the page as a template will receive the `c-` prefixed class name along with a `t-` prefixed class name, indicating that they were added as a template.
 
 ### Outputting data to placeholder elements
 
