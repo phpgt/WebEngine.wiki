@@ -171,13 +171,13 @@ will produce the following HTML output:
 </div>
 ```
 
-
+Binding data can be performed on placeholder elements as above, but also can be used to output multiple template elements for each row of a dataset, as described in the next section.
 
 ### The `data-bind` attribute and the `bind` function
 
 Iterating over datasets manually and inserting templates in code is useful for only simple applications. In real world applications, the template element may have many children, and setting the data on the children manually can lead to tightly coupled code.
 
-Rather than iterating 
+Rather than iterating manually yourself, // TODO.
 
 Example of a more advanced template:
 
