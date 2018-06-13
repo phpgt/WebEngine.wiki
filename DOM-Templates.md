@@ -130,15 +130,72 @@ The outputting HTML will be as follows:
 </ul>
 ```
 
-#### Unnamed data-template attributes
+### Binding data to placeholder elements
 
-// TODO: bind function will clone the element for each row of data.
+Using standard DOM techniques it's possible to output data from PHP to the HTML, without echoing strings of HTML, by using the proper APIs, such as setting elements' `innerText` or `value`.
+
+However, accessing the DOM directly can lead to tightly coupled code, meaning that your PHP code may break if the HTML is altered at a later date. A better way to bind data to an element is to use the `data-bind` attribute on the element.
+
+Any element that you wish to output dynamic data to can have the `data-bind` attribute added. The syntax of this attribute is the following:
+
+`data-bind:x=y`, where `x` is the property to bind to, and `y` is the data key to use.
+
+For example, with the following HTML source:
+
+```html
+<div id="output">
+	<h1 data-bind:text=title>Page title</h1>
+	<p data-bind:text=content>Page content</p>
+</div>
+```
+
+and the following PHP logic:
+
+```php
+public function go() {
+	$data = [
+		"title" => "How to bind data",
+		"content" => "It's quite simple really",
+	];
+
+	$this->document->getElementById("output")->bind($data);
+}
+```
+
+will produce the following HTML output:
+
+```html
+<div id="output">
+	<h1>How to bind data</h1>
+	<p>It's quite simple really</p>
+</div>
+```
+
+
 
 ### The `data-bind` attribute and the `bind` function
+
+Iterating over datasets manually and inserting templates in code is useful for only simple applications. In real world applications, the template element may have many children, and setting the data on the children manually can lead to tightly coupled code.
+
+Rather than iterating 
+
+Example of a more advanced template:
+
+```html
+<h1>Employee list:</h1>
+
+<ul>
+	
+</ul>
+```
 
 // TODO: text/html synonyms for innertext/innerhtml (attribute keys have to be lowercase).
 
 // TODO: text, html, value treated specially... otherwise data is bound to the attribute specified.
+
+#### Unnamed data-template attributes
+
+// TODO: bind function will clone the element for each row of data.
 
 ### Using components as templates
 
@@ -153,10 +210,6 @@ $mainMenuTemplate = $this->document->getTemplate("main-menu");
 ```
 
 Components that are added to the page as a template will receive the `c-` prefixed class name along with a `t-` prefixed class name, indicating that they were added as a template.
-
-### Outputting data to placeholder elements
-
-// TODO.
 
 ### Binding data within attributes using `{curly braces}`
 
