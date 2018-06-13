@@ -72,13 +72,63 @@ If the component consists of multiple root elements, all root elements will rece
 HTML templates
 --------------
 
-// TODO intro paragraph.
+The concept of HTML templates introduces special elements that are extracted from the DOM before the page is rendered, and supplied to your PHP code, allowing you to clone the template elements multiple times across the page. This is useful for building up lists of repeating content, or for hiding/displaying content depending on certain circumstances.
+
+There are multiple methods of using templates within WebEngine, as described below.
 
 ### The `data-template` attribute
 
+The simplest way to extract an element as a template is to add the `data-template` attribute to the element. Elements with this attribute are extracted out of the DOM before the page is rendered and are stored in the DOM's template list for easy referencing in PHP.
+
+The value of the `data-template` attribute is the name of the template. In PHP you can obtain a clone of the template element by its template name. As the element is extracted from the DOM, it will retain a reference of its original parent, allowing you to insert the template back in-place with the `insertTemplate()` function.
+
+Example:
+
+```html
+<h1>Shopping list:</h1>
+
+<ul>
+	<li data-template="product">Product name</li>
+</ul>
+```
+
+```php
+public function go() {
+	$li = $this->document->getTemplate("product");
+	$li->innerText = "Coffee";
+	$li->insertTemplate();
+}
+```
+
 #### Outputting template elements for each row of data
 
-// TODO.
+Assuming you have an iterable collection of data such as an array, dynamic lists can easily be built up by using `getTemplate` within loops.
+
+For example, having an array of items in a shopping list, the above `<ul>` element can have an `<li>` added for each element in the array:
+
+```php
+public function go() {
+	$shoppingList = ["Coffee", "Baked Beans", "Bread"];
+
+	foreach($shoppingList as $item) {
+		$li = $this->document->getTemplate("product");
+		$li->innerText = $item;
+		$li->insertTemplate();
+	}
+}
+```
+
+The outputting HTML will be as follows:
+
+```html
+<h1>Shopping list:</h1>
+
+<ul>
+	<li class="t-product">Coffee</li>
+	<li class="t-product">Baked Beans</li>
+	<li class="t-product">Bread</li>
+</ul>
+```
 
 #### Unnamed data-template attributes
 
