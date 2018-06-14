@@ -138,7 +138,7 @@ However, accessing the DOM directly can lead to tightly coupled code, meaning th
 
 Any element that you wish to output dynamic data to can have the `data-bind` attribute added. The syntax of this attribute is the following:
 
-`data-bind:x=y`, where `x` is the property to bind to, and `y` is the data key to use.
+`data-bind:x=y`, where `x` is the property of the element to bind to, and `y` is the key of the data to use.
 
 For example, with the following HTML source:
 
@@ -173,20 +173,36 @@ will produce the following HTML output:
 
 Binding data can be performed on placeholder elements as above, but also can be used to output multiple template elements for each row of a dataset, as described in the next section.
 
-### The `data-bind` attribute and the `bind` function
+### Dynamic lists with data binding
 
-Iterating over datasets manually and inserting templates in code is useful for only simple applications. In real world applications, the template element may have many children, and setting the data on the children manually can lead to tightly coupled code.
+Iterating over datasets manually and inserting templates in code is useful for only simple applications. In real world applications, the template element can be complex, with many children. Setting the data on the children manually can lead to tightly coupled code.
 
-Rather than iterating manually yourself, // TODO.
+Rather than iterating through the dataset manually yourself, the `bind` function can be used to **output a freshly cloned template element _per_ row of data**.
+
+To indicate that a template element should represent a single row of data, apply the `data-template` attribute on the element without any value.
 
 Example of a more advanced template:
 
 ```html
 <h1>Employee list:</h1>
 
-<ul>
-	
+<ul id="emp-list">
+	<li data-template>
+		<img data-bind:src="photo" data-bind:alt="name" />
+		<h1 data-bind:text="name">Employee name</h1>
+		<h2 data-bind:text="department">Department name</h2>
+		<a data-bind:href="profile-link">View profile</a>
+	</li>
 </ul>
+```
+
+```php
+public function outputEmployees() {
+	$allEmployees = $this->database->fetchAll("employees/getAll");
+
+	$outputTo = $this->document->getElementById("emp-list");
+	$outputTo->bind($allEmployees);
+}
 ```
 
 // TODO: text/html synonyms for innertext/innerhtml (attribute keys have to be lowercase).
