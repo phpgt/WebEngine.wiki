@@ -205,6 +205,8 @@ public function outputEmployees() {
 }
 ```
 
+The use of `text` and `html` as the `data-bind` output property maps directly to the `innerText` and `innerHTML` property of the element, and are shortened due to [HTML's specification limiting attribute names to be lowercase only][html-lowercase-attributes].
+
 // TODO: text/html synonyms for innertext/innerhtml (attribute keys have to be lowercase).
 
 // TODO: text, html, value treated specially... otherwise data is bound to the attribute specified.
@@ -254,8 +256,9 @@ Will render:
 <a id="user-profile" href="/user/12345/profile">User profile</a>
 ```
 
-Note that because curly braces are discouraged as a template mechanism, this method is only possible to bind data within attribute values.
+Note that because curly braces are discouraged as a template mechanism, this method is only possible to bind data within attribute values. To bind data to elements' text content, use the `data-bind:text` attribute, as described in the above sections.
 
 [dry]: https://en.wikipedia.org/wiki/Don%27t_repeat_yourself
 [oop]: https://en.wikipedia.org/wiki/Object-oriented_programming
 [w3c-hyphenated-components]: https://w3c.github.io/webcomponents/spec/custom/#prod-potentialcustomelementname
+[html-lowercase-attributes]: https://html.spec.whatwg.org/multipage/dom.html#custom-data-attribute
