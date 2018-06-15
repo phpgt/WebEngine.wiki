@@ -229,7 +229,32 @@ Components that are added to the page as a template will receive the `c-` prefix
 
 ### Binding data within attributes using `{curly braces}`
 
-// TODO: Curly avoided to prevent reinventing markup language, unavoidable when data is to be bound _within_ attributes.
+Using the `data-bind` attribute is limited to setting the property value of an element with the data provided to the `bind` function. Properties can't be concatenated or spliced using this way. 
+
+Using placeholders in attribute values makes it possible to bind data _within_ the pre-written attributes. This is useful when a long or complicated value simply requires a single value replacing, such as a link containing an ID.
+
+Example:
+
+```html
+<a id="user-profile" href="/user/{id}/profile">User profile</a>
+```
+
+```php
+public function setUserProfileId() {
+	$profileLink = $this->document->getElementById("user-profile");
+	$profileLink->bind([
+		"id" => 12345
+	]);
+}
+```
+
+Will render:
+
+```html
+<a id="user-profile" href="/user/12345/profile">User profile</a>
+```
+
+Note that because curly braces are discouraged as a template mechanism, this method is only possible to bind data within attribute values.
 
 [dry]: https://en.wikipedia.org/wiki/Don%27t_repeat_yourself
 [oop]: https://en.wikipedia.org/wiki/Object-oriented_programming
