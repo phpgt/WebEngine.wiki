@@ -93,7 +93,7 @@ Example:
 ```
 
 ```php
-public function go() {
+public function outputShoppingList() {
 	$li = $this->document->getTemplate("product");
 	$li->innerText = "Coffee";
 	$li->insertTemplate();
