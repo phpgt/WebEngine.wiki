@@ -107,7 +107,7 @@ Assuming you have an iterable collection of data such as an array, dynamic lists
 For example, having an array of items in a shopping list, the above `<ul>` element can have an `<li>` added for each element in the array:
 
 ```php
-public function go() {
+public function outputShoppingList() {
 	$shoppingList = ["Coffee", "Baked Beans", "Bread"];
 
 	foreach($shoppingList as $item) {
