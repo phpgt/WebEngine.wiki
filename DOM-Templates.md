@@ -7,7 +7,7 @@ However, directly manipulating the DOM in your code can lead to tightly coupling
 Custom HTML components
 ----------------------
 
-The programming principal of ["Don't Repeat Yourself" (DRY)][dry] aims to reduce the repetition of software patterns. As web developers we use it all the time with [object oriented programming][oop], writing code once that can be reused elsewhere.
+The programming principal of ["Don't Repeat Yourself" (DRY)][dry] aims to reduce the repetition of software patterns. As web developers we use the principal with [object oriented programming][oop] -- writing code once that can be reused elsewhere.
 
 When writing HTML, it is common to build complex components out of multiple elements such as menus, concertinas and popup windows, and it would be great to adhere to the DRY principal with HTML. There are upcoming standards to implement HTML templates in the browser, but having template functionality available on the server allows your application's logic to prerender all page content before the browser has to download a single byte.
 
