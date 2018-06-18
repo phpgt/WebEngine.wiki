@@ -209,19 +209,17 @@ public function outputEmployees() {
 
 The use of `text` and `html` as the `data-bind` output property maps directly to the `innerText` and `innerHTML` property of the element, and are shortened due to [HTML's specification limiting attribute names to be lowercase only][html-lowercase-attributes].
 
-// TODO: text/html synonyms for innertext/innerhtml (attribute keys have to be lowercase).
+The following properties are handled specially:
 
-// TODO: text, html, value treated specially... otherwise data is bound to the attribute specified.
++ `text` - sets the element's `innerText` (synonym of `textContent`)
++ `html` - sets the element's `innerHTML`
++ `value` - sets the element's `nodeValue`, which has different behaviour for different types of element (setting a value on `<select>` or `<input type='radio' />` elements will select the matching option)
 
-#### Unnamed data-template attributes
-
-// TODO: bind function will clone the element for each row of data.
+All other properties provided to the `data-bind` attribute will be set as element attributes. Other `data-*` attributes can be set. For example: `<div data-bind:data-example="name"></div>`.
 
 ### Using components as templates
 
-// TODO: more info on below paragraph.
-
-Templates are loaded by name, and it is possible to reference a component as a template by the component name.
+When template elements are extracted from the DOM, they can be referenced by their name using the `getTemplate` function of the HTMLDocument. Custom components can also be referenced by name using the same method, treating a component as a template.
 
 For example:
 
@@ -229,7 +227,7 @@ For example:
 $mainMenuTemplate = $this->document->getTemplate("main-menu");
 ```
 
-Components that are added to the page as a template will receive the `c-` prefixed class name along with a `t-` prefixed class name, indicating that they were added as a template.
+Components that are added to the page as a template will receive both the the `c-` and `t-` class prefixes, indicating that they were added as a template.
 
 ### Binding data within attributes using `{curly braces}`
 
