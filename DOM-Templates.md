@@ -134,9 +134,9 @@ The outputting HTML will be as follows:
 
 ### Binding data to placeholder elements
 
-Using standard DOM techniques it's possible to output data from PHP to the HTML, without echoing strings of HTML, by using the proper APIs, such as setting elements' `innerText` or `value`.
+Using standard DOM properties such as setting elements' `innerText` or `value`, it's possible to output data from PHP to the HTML without having to echo strings of HTML.
 
-However, accessing the DOM directly can lead to tightly coupled code, meaning that your PHP code may break if the HTML is altered at a later date. A better way to bind data to an element is to use the `data-bind` attribute on the element.
+However, manipulating the DOM directly can lead to tightly coupled code, meaning that your PHP code may break if the HTML is altered at a later date. A better way to bind data to an element is to use the `data-bind` attribute on the element.
 
 Any element that you wish to output dynamic data to can have the `data-bind` attribute added. The syntax of this attribute is the following:
 
@@ -154,7 +154,7 @@ For example, with the following HTML source:
 and the following PHP logic:
 
 ```php
-public function go() {
+public function outputTitleAndContent() {
 	$data = [
 		"title" => "How to bind data",
 		"content" => "It's quite simple really",
