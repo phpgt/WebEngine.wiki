@@ -173,7 +173,7 @@ will produce the following HTML output:
 </div>
 ```
 
-Binding data can be performed on placeholder elements as above, but also can be used to output multiple template elements for each row of a dataset, as described in the next section.
+Binding data can be performed on placeholder elements as above, but can also be used to output multiple template elements for each row of a dataset, as described in the next section.
 
 ### Dynamic lists with data binding
 
