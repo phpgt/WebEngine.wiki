@@ -74,6 +74,8 @@ HTML templates
 
 The concept of HTML templates introduces special elements that are extracted from the DOM before the page is rendered, and supplied to your PHP code, allowing you to clone the template elements multiple times across the page. This is useful for building up lists of repeating content, or for hiding/displaying content depending on certain circumstances.
 
+Templates that are added to the page are given a class prefix of `.t-` followed by their template name.
+
 There are multiple methods of using templates within WebEngine, as described below.
 
 ### The `data-template` attribute
