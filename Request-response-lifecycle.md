@@ -42,49 +42,49 @@ Within the `start` function, all core objects are created:
 
 With the above objects created, the `Lifecycle` object passes them to areas of WebEngine and your code where required. Let's continue the journey...
 
-Step X: Configuration
+Step 3: Configuration
 ---------------------
 
 The responsibility of loading project configuration is maintained within the PHP.Gt/Config repository. In WebEngine, we call the `ConfigFactory`'s `createForProject` function which allows many .ini files to be loaded, overriding defaults where necessary. This is useful to allow for different configuration per environment, such as on a staging server versus the live server.
 
 Learn more about configuration in the [[Configuration]] page.
 
-Step X: Session handler
+Step 4: Session handler
 -----------------------
 
 PHP's sessions that are typically loaded into the `$_SESSION` superglobal are done so through a class that implements  [`SessionHandlerInterface`][sessionhandlerinterface]. PHP.Gt/Session provides an alternative session handler that 
 
-Step X: Protection of global variables
+Step 5: Protection of global variables
 --------------------------------------
 
 As the `Lifecycle` class is at the very beginning of the request/response lifecycle, it has a very important job of [protecting the use of global variables](protected-globals).
 
-Step X: Attach autoloaders
+Step 6: Attach autoloaders
 --------------------------
 
 // TODO.
 
-Step X: Request
+Step 7: Request
 ---------------
 
 // TODO.
 
-Step X: Router
+Step 8: Router
 --------------
 
 // TODO.
 
-Step X: Dispatcher
+Step 9: Dispatcher
 ------------------
 
 // TODO.
 
-Step X: Process
+Step 10: Process
 ---------------
 
 `Lifecycle` implements `MiddlewareInterface`, a well-known definition for HTTP Server Request Handlers ([PSR-15][psr-15]). This interface comes with the the `process` method whose job is simply to take a [PSR-7][psr-7] `Request` object and return a PSR-7 `Response` object.
 
-Step X: Finish
+Step 11: Finish
 --------------
 
 The last step is the simplest. After all of the above has been completed, the `finish` function's only job is to `echo` the body of the response to the browser.
