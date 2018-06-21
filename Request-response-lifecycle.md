@@ -25,19 +25,19 @@ Finally, now the Composer autoloader is in place, we can utilise the benefits of
 Step 2: The start of the Lifecycle
 ----------------------------------
 
-[The `Lifecycle` class][Lifecycle.php] initialises and calls the core elements of PHP.Gt that make up the WebEngine. The `start` function abstracts this as much as possible, giving you a high-level overview of what's going on. 
+[The `Lifecycle` class][Lifecycle.php] initialises and calls the core elements of PHP.Gt that make up WebEngine. The `start` function abstracts this as much as possible, giving you a high-level overview of what's going on. 
 
 Within the `start` function, all core objects are created:
 
 + [`ServerInfo`][serverinfo] - an object oriented representation of `$_SERVER` superglobal.
 + [`Config`][config] - loads configuration variables from `.ini` files and environment variables.
-+ [`Input`][input] - the object for accessing user input (GET / POST parameters).
++ [`Input`][input] - the object for accessing user input (GET / POST parameters and FILES).
 + [`CookieHandler`][cookiehandler] - an object oriented representation of `$_COOKIE` superglobal.
 + [`SessionHandler`][sessionhandler] - an object oriented representation of `$_SESSION` superglobal.
 + [`Database`][database] - the object for accessing the database.
 + [`Request`][request] - a [PSR-7 compliant] representation of the incoming HTTP request.
 + [`Router`][router] - an object that matches the incoming request to the correct area of your code.
-+ [`Dispatcher`][dispatcher] - an object that creates and calls your code in the correct order.
++ [`Dispatcher`][dispatcher] - an object that creates and calls your application code in the correct order.
 + [`Response`][response] - a PSR-7 compliant representation of the outgoing HTTP response.
 
 With the above objects created, the `Lifecycle` object passes them to areas of WebEngine and your code where required. Let's continue the journey...
@@ -52,27 +52,41 @@ Learn more about configuration in the [[Configuration]] page.
 Step 4: Session handler
 -----------------------
 
-PHP's sessions that are typically loaded into the `$_SESSION` superglobal are done so through a class that implements  [`SessionHandlerInterface`][sessionhandlerinterface]. PHP.Gt/Session provides an alternative session handler that 
+PHP's sessions that are typically loaded into the `$_SESSION` superglobal are done so through a class that implements  [`SessionHandlerInterface`][sessionhandlerinterface]. PHP.Gt/Session provides an alternative session handler that exposes session storage through an object oriented API, rather than accessing variables globally.
+
+Learn more about session usage in the [[Sessions]] page.
 
 Step 5: Protection of global variables
 --------------------------------------
 
-As the `Lifecycle` class is at the very beginning of the request/response lifecycle, it has a very important job of [protecting the use of global variables](protected-globals).
+As the `Lifecycle` class is at the very beginning of the request/response lifecycle, it has a very important job of [protecting the use of global variables](protected-globals). This prevents the code you write or third-party code you depend on from reading and writing to variables globally.
+
+Superglobal variables should be avoided because since every function has access to them unconditionally, it's very difficult to know which functions (yours or third party) actually read or write to the variables, making the state of your application unpredictable. Security is also compromised by the use of superglobals due to all functions having full unmitigated access to all user input by default in PHP. Protecting global variables and replacing them with object oriented alternatives is a solution offered by PHP.Gt.
 
 Step 6: Attach autoloaders
 --------------------------
 
-// TODO.
+Composer is used to autoload code according to [PSR-4][psr-4], which makes the location of source code inherently obvious due to the namespaced code. However, the Page Logic classes of your application in WebEngine cannot adhere to PSR-4 -- instead, mapping to the URL they represent. This distinction is outlined in the [PHP.Gt/Styleguide][styleguide].
+
+> The pathnames throughout a project must be obvious by either mapping directly to a class's namespace, or relate to a requested URL.
+
+For WebEngine to load your Page Logic files correctly for each requested URL, the [Logic Autoloader][logic-autoloader] is used which loads the correct classes where necessary.
 
 Step 7: Request
 ---------------
 
-// TODO.
+WebEngine's Lifecycle class implements `MiddlewareInterface`, a well-known definition for HTTP Server Request Handlers ([PSR-15][psr-15]). This interface comes with the the `process` method whose job is simply to take a [PSR-7][psr-7] `Request` object and return a PSR-7 `Response` object.
+
+The `Request` object is part of a collection of HTTP-related classes which make up [the PHP.Gt/Http repository][http] and represents all parts of the incoming HTTP request such as the **method** (GET, POST, PUT, OPTIONS, etc.), **uri** and **headers**.
+
+All information about the page that the user is requesting is represented by this object, and is used internally by different objects in the Lifecycle class to build up the final Response object (also part of the HTTP repository).
 
 Step 8: Router
 --------------
 
-// TODO.
+The concept of routing is the process of taking an incoming request and using its parameters to determine which areas of application logic should receive the request. All requests are processed through the same entrypoint of code so it's the job of the `Router` class to determine the type of Logic to instantiate along with any extra files that need to be executed. The collection of files/scripts that make up the entire route for a particular request are represented in an `[Assembly][assembly]` object.
+
+[Jump into the code][router-assembly-usage] to see how `Router` uses `Assembly` objects.
 
 Step 9: Dispatcher
 ------------------
@@ -92,8 +106,9 @@ The last step is the simplest. After all of the above has been completed, the `f
 [go.php]: https://github.com/PhpGt/WebEngine/blob/master/go.php
 [Lifecycle.php]: https://github.com/PhpGt/WebEngine/blob/master/src/Lifecycle.php
 [composer]: https://getcomposer.org/doc/00-intro.md
-[psr-15]: https://www.php-fig.org/psr/psr-15/
+[psr-4]: https://www.php-fig.org/psr/psr-4/
 [psr-7]: https://www.php-fig.org/psr/psr-7/
+[psr-15]: https://www.php-fig.org/psr/psr-15/
 [serverinfo]: https://github.com/PhpGt/Http/blob/master/src/ServerInfo.php
 [config]: https://github.com/PhpGt/Config
 [input]: https://github.com/PhpGt/Input
@@ -105,3 +120,8 @@ The last step is the simplest. After all of the above has been completed, the `f
 [dispatcher]: https://github.com/PhpGt/WebEngine/blob/master/src/Dispatch/Dispatcher.php
 [response]: https://github.com/PhpGt/Http/blob/master/src/Response.php
 [sessionhandlerinterface]: http://php.net/manual/en/class.sessionhandlerinterface.php
+[styleguide]: https://github.com/PhpGt/StyleGuide/blob/master/directories-files-namespaces/path-mapping.md#directories-and-files-must-either-be-namespace-mapped-or-web-mapped
+[logic-autoloader]: https://github.com/PhpGt/WebEngine/blob/master/src/Logic/Autoloader.php
+[http]: https://PHP.Gt/Http
+[assembly]: https://github.com/PhpGt/WebEngine/blob/master/src/FileSystem/Assembly.php
+[router-assembly-usage]: https://github.com/PhpGt/WebEngine/blob/master/src/Route/Router.php#L34-L74
