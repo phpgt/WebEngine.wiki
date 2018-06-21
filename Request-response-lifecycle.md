@@ -84,7 +84,7 @@ All information about the page that the user is requesting is represented by thi
 Step 8: Router
 --------------
 
-The concept of routing is the process of taking an incoming request and using its parameters to determine which areas of application logic should receive the request. All requests are processed through the same entrypoint of code so it's the job of the `Router` class to determine the type of Logic to instantiate along with any extra files that need to be executed. The collection of files/scripts that make up the entire route for a particular request are represented in an `[Assembly][assembly]` object.
+The concept of routing is the process of taking an incoming request and using its parameters to determine which areas of application logic should receive the request. All requests are processed through the same entrypoint of code so it's the job of the `Router` class to determine the type of Logic to instantiate along with any extra files that need to be executed. The collection of files/scripts that make up the entire route for a particular request are represented in an `Assembly` object.
 
 [Jump into the code][router-assembly-usage] to see how `Router` uses `Assembly` objects.
 
@@ -123,5 +123,4 @@ The last step is the simplest. After all of the above has been completed, the `f
 [styleguide]: https://github.com/PhpGt/StyleGuide/blob/master/directories-files-namespaces/path-mapping.md#directories-and-files-must-either-be-namespace-mapped-or-web-mapped
 [logic-autoloader]: https://github.com/PhpGt/WebEngine/blob/master/src/Logic/Autoloader.php
 [http]: https://PHP.Gt/Http
-[assembly]: https://github.com/PhpGt/WebEngine/blob/master/src/FileSystem/Assembly.php
 [router-assembly-usage]: https://github.com/PhpGt/WebEngine/blob/master/src/Route/Router.php#L34-L74
