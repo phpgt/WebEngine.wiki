@@ -96,7 +96,9 @@ Step 9: Dispatcher
 Step 10: Process
 ---------------
 
-`Lifecycle` implements `MiddlewareInterface`, a well-known definition for HTTP Server Request Handlers ([PSR-15][psr-15]). This interface comes with the the `process` method whose job is simply to take a [PSR-7][psr-7] `Request` object and return a PSR-7 `Response` object.
+The `process` function is exposed by [PSR-15's `MiddlewareInterface`][psr-15], which is designed to take a [PSR-7 HTTP][psr-7] `Request` object and convert it into a PSR-7 HTTP `Response` object.
+
+The `Response` object that is created is very similar to the HTTP `Request` object, being a representation of a message that has headers and a body. The `Request` is build as a representation of the browser's request, while the `Response`'s body is actually used by the `process` function to stream the page back to the browser.
 
 Step 11: Finish
 --------------
