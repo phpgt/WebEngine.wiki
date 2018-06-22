@@ -140,7 +140,7 @@ However, manipulating the DOM directly can lead to tightly coupled code, meaning
 
 Any element that you wish to output dynamic data to can have the `data-bind` attribute added. The syntax of this attribute is the following:
 
-`data-bind:x=y`, where `x` is the property of the element to bind to, and `y` is the key of the data to use.
+`data-bind:x=y`, where `x` is the property of the element to bind to, and `y` is the key of the data to bind with.
 
 For example, with the following HTML source:
 
