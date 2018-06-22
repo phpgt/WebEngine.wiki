@@ -146,8 +146,8 @@ For example, with the following HTML source:
 
 ```html
 <div id="output">
-	<h1 data-bind:text=title>Page title</h1>
-	<p data-bind:text=content>Page content</p>
+	<h1 data-bind:text="title">Page title</h1>
+	<p data-bind:text="content">Page content</p>
 </div>
 ```
 
