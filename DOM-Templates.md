@@ -207,6 +207,10 @@ public function outputEmployees() {
 }
 ```
 
+The above PHP code will clone and insert a new `li` element for every row in the `$allEmployees` dataset, automatically binding the data on the cloned elements.
+
+## Properties and keys of `data-bind`
+
 The use of `text` and `html` as the `data-bind` output property maps directly to the `innerText` and `innerHTML` property of the element, and are shortened due to [HTML's specification limiting attribute names to be lowercase only][html-lowercase-attributes].
 
 The following properties are handled specially:
@@ -216,6 +220,36 @@ The following properties are handled specially:
 + `value` - sets the element's `nodeValue`, which has different behaviour for different types of element (setting a value on `<select>` or `<input type='radio' />` elements will select the matching option)
 
 All other properties provided to the `data-bind` attribute will be set as element attributes. Other `data-*` attributes can be set. For example: `<div data-bind:data-example="name"></div>`.
+
+### Optional keys
+
+By default, PHP will throw a `BoundDataNotSetException` exception if a named key does not exist in the dataset, but it is possible to mark the key as optional by prefixing it with the `?` character. If an optional data key does not exist in the bound data, its property will remain unchanged, allowing the default value to be defined in the HTML source.
+
+Example:
+
+```html
+<h1 data-bind:text="title">Page title</h1>
+<h2 data-bind:text="?category">No category</h2>
+```
+
+When binding data to the above HTML, the `title` key is required and will throw a `BoundDataNotSetException` if there is no matching `title` value provided in the bound data.
+
+The `category` key is prefixed with a question mark, indicating that it is optional. If there is no matching `category` value provided in the bound data, the text of the element will remain unchanged, leaving the words "No category".
+
+### Using another attribute value as the data's key
+
+It's possible to use the value of another attribute on the element as the data key. This is achieved by prefixing the attribute' name within the `data-bind` attribute with the `@` character. This is useful to prevent repetitive code when there is a direct link between one attribute's value and the data. A common usage for this is when the `id` attribute of an element is also the key of the data you wish to bind.
+
+Example:
+
+```html
+<dl>
+	<dt>Employee ID</dt>
+	<dd id="emp-id" data-bind:text="@id">000</dd>
+</dl>
+```
+
+The `data-bind` attribute of the `dd` element in the example above will set its key to the value of the `id` attribute, indicated by the `@` prefix. The text of the `dd` element will be set to the value of the `emp-id` key in this case.
 
 ### Using components as templates
 
