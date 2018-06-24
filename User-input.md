@@ -26,13 +26,7 @@ You can however specify only to load the input value from the querystring, body 
 
 // getFile
 
-// getMultipleFile
-
 // getDateTime
-
-// getMultipleDateTime
-
-//
 
 ## Checking the presence of specific user input
 
@@ -65,6 +59,10 @@ The code in your application's Logic classes has full access to the user input, 
 ## Handling multiple input
 
 // Square brackets - MultipleInputDatum
+
+// getMultipleFile
+
+// getMultipleDateTime
 
 ## Handling file uploads
 
