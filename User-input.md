@@ -22,11 +22,39 @@ It doesn't matter what HTTP verb (GET, POST, PUT, DELETE, etc.) is used for the 
 
 You can however specify only to load the input value from the querystring, body or files section of the request parameters. This can be done by passing in one of the following constants as the second parameter to the `get` function: `Input::DATA_QUERYSTRING`, `Input::DATA_BODY`, `Input::DATA_FILES`. The default is `Input::DATA_COMBINED`.
 
+### The `InputData` object
+
+// TODO. What is it, why it is used instead of just a string.
+
 ### Returning a specific type of data
 
-// getFile
+All user input is treated internally as strings, due to the plaintext protocol of HTTP, however it is possible to get user input as a specific datatype if you expect it to be that type.
 
-// getDateTime
+The types that can be used to get data as are as follows:
+
++ `string` - `getString`, a synonym of `get`
++ `int` - `getInt`
++ `float` - `getFloat`
++ `bool` - `getBool`
++ `DateTime` - `getDateTime`
+
+You may supply your own class to construct with user input with the `getAs` function, passing in the key as the first parameter and the class name as the second parameter.
+
+### Getting uploaded 
+
+The `getFile` function returns a `FileUpload` object, which is an instance of the base `InputData` class and contains useful functions to work with uploaded files (see below).
+
+### MultipleInputData
+
+Using square brackets in the HTML form element's name denotes a multiple input field [as described in the PHP HTML FAQ][php-html-faq]. 
+
+// TODO: clarify below...
+
+Calling a `get` function on a multiple key will return a `MultipleInputData` object, rather than an `InputData` object.
+
+All `get*` functions come with `getMultiple*` counterparts. 
+
+// TODO: complete
 
 ## Checking the presence of specific user input
 
@@ -75,3 +103,4 @@ The code in your application's Logic classes has full access to the user input, 
 // FailedFileUpload
 
 [protected-globals]: protected-globals
+[php-html-faq]: http://php.net/manual/en/faq.html.php
