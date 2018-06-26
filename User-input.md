@@ -32,7 +32,7 @@ The default is `Input::DATA_COMBINED`.
 
 The `Input` object represents a combination of the different `InputData` objects that make up the HTTP request; `QueryStringInputData`, `BodyInputData` and `FileUploadInputData`, which correspond to PHP's `$_GET`, `$_POST` and `$_FILES` superglobals.
 
-When passing specific input data to callback functions, the callbacks receive a customised `InputData` object too, containing just the requested keys. For information, see the [Passing input data to callback functions][#passing-input-data-to-callback-functions] section below.
+When passing specific input data to callback functions, the callbacks receive a customised `InputData` object too, containing just the requested keys. For information, see the [Passing input data to callback functions][callbacks] section below.
 
 To get the value of a 
 
@@ -118,3 +118,4 @@ The code in your application's Logic classes has full access to the user input, 
 
 [protected-globals]: protected-globals
 [php-html-faq]: http://php.net/manual/en/faq.html.php
+[callbacks]: #passing-input-data-to-callback-functions
