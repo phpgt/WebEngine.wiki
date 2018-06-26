@@ -28,13 +28,17 @@ You can however specify only to load the input value from the querystring, body 
 
 The default is `Input::DATA_COMBINED`.
 
-### The `InputData` and `InputDatum` objects
+### The `InputData` object
 
 The `Input` object represents a combination of the different `InputData` objects that make up the HTTP request; `QueryStringInputData`, `BodyInputData` and `FileUploadInputData`, which correspond to PHP's `$_GET`, `$_POST` and `$_FILES` superglobals.
 
-When passing specific input data to callback functions, the callbacks receive a customised `InputData` object too. For information about how to work with callbacks, see below.
+When passing specific input data to callback functions, the callbacks receive a customised `InputData` object too, containing just the requested keys. For information, see [the section below].
+
+To get the value of a 
 
 When getting a value from `InputData` using the `get` function you will receive an `InputDatum` object, representing the value of the requested element of data which can be cast to a string. If other data types are required from user input, use one of the `get*` functions, as described in the next section.
+
+The InputDatum class is used to wrap the true value so that 
 
 ### Returning a specific type of data
 
@@ -42,7 +46,7 @@ All user input is treated internally as strings, due to the plaintext protocol o
 
 The types that can be used to get data as are as follows:
 
-+ `string` - `getString`, a synonym of `get`
++ `string` - `getString`, a synonym of `getValue`
 + `int` - `getInt`
 + `float` - `getFloat`
 + `bool` - `getBool`
@@ -78,7 +82,7 @@ All `get*` functions come with `getMultiple*` counterparts.
 
 // hasFile
 
-## Passing input data to functions
+## Passing input data to callback functions
 
 The code in your application's Logic classes has full access to the user input, but you don't want to pass all user input around to all other areas of code. Instead, it is possible to call functions with only the user input they are required to know about. For example, in an e-commerce application, only the payment processor needs to be handed the user's credit card details, and not any other areas of code.
 
