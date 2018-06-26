@@ -34,9 +34,7 @@ The `Input` object represents a combination of the different `InputData` objects
 
 When passing specific input data to callback functions, the callbacks receive a customised `InputData` object too, containing just the requested keys. For information, see the [Passing input data to callback functions][callbacks] section below.
 
-To get the value of a 
-
-When getting a value from `InputData` using the `get` function you will receive an `InputDatum` object, representing the value of the requested element of data which can be cast to a string. If other data types are required from user input, use one of the `get*` functions, as described in the next section.
+When getting a value from `InputData` using the `get` function you will receive a `string` representation of the input value, or `null` if the input does not exist. If other data types are required from user input, use one of the `get*` functions, as described in the next section.
 
 The InputDatum class is used to wrap the true value so that 
 
@@ -44,7 +42,7 @@ The InputDatum class is used to wrap the true value so that
 
 All user input is treated internally as strings, due to the plaintext protocol of HTTP, however it is possible to get user input as a specific datatype if you expect it to be that type.
 
-The types that can be used to get data as are as follows:
+Use the following functions to return the type you desire:
 
 + `string` - `getString`, a synonym of `getValue`
 + `int` - `getInt`
@@ -52,11 +50,13 @@ The types that can be used to get data as are as follows:
 + `bool` - `getBool`
 + `DateTime` - `getDateTime`
 
-You may supply your own class to construct with user input with the `getAs` function, passing in the key as the first parameter and the class name as the second parameter.
+You may also supply your own class with the `getAs` function, passing in the key as the first parameter and the class name as the second parameter. This function constructs the provided class with the value of the user input.
 
 ### Getting uploaded files
 
-The `getFile` function returns a `FileUpload` object, which is an instance of the base `InputData` class and contains useful functions to work with uploaded files (see below).
+The `getFile` function returns a `FileUpload` object, which is an instance of the base `InputData` class and contains useful functions to work with uploaded files. If you were to supply an uploaded file's input key to the `get` function, it will return a string containing the original filename of the uploaded file.
+
+Read more about [handling file uploads][uploads]
 
 ### The `MultipleInputData` object
 
@@ -119,3 +119,4 @@ The code in your application's Logic classes has full access to the user input, 
 [protected-globals]: protected-globals
 [php-html-faq]: http://php.net/manual/en/faq.html.php
 [callbacks]: #passing-input-data-to-callback-functions
+[uploads]: #handling-file-uploads
