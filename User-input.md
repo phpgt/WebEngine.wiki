@@ -20,7 +20,13 @@ public function getUserInput() {
 
 It doesn't matter what HTTP verb (GET, POST, PUT, DELETE, etc.) is used for the request as input is accessed in the same way for all verbs.
 
-You can however specify only to load the input value from the querystring, body or files section of the request parameters. This can be done by passing in one of the following constants as the second parameter to the `get` function: `Input::DATA_QUERYSTRING`, `Input::DATA_BODY`, `Input::DATA_FILES`. The default is `Input::DATA_COMBINED`.
+You can however specify only to load the input value from the querystring, body or files section of the request parameters. This can be done by passing in one of the following constants as the second parameter to the `get` function: 
+
++ `Input::DATA_QUERYSTRING`
++ `Input::DATA_BODY`
++ `Input::DATA_FILES`. 
+
+The default is `Input::DATA_COMBINED`.
 
 ### The `InputData` and `InputDatum` objects
 
