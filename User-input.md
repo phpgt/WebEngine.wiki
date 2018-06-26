@@ -36,8 +36,6 @@ When passing specific input data to callback functions, the callbacks receive a 
 
 When getting a value from `InputData` using the `get` function you will receive a `string` representation of the input value, or `null` if the input does not exist. If other data types are required from user input, use one of the `get*` functions, as described in the next section.
 
-The InputDatum class is used to wrap the true value so that 
-
 ### Returning a specific type of data
 
 All user input is treated internally as strings, due to the plaintext protocol of HTTP, however it is possible to get user input as a specific datatype if you expect it to be that type.
@@ -51,6 +49,39 @@ Use the following functions to return the type you desire:
 + `DateTime` - `getDateTime`
 
 You may also supply your own class with the `getAs` function, passing in the key as the first parameter and the class name as the second parameter. This function constructs the provided class with the value of the user input.
+
+Example:
+
+```html
+<form>
+	<label>
+		Your name:
+		<input name="name" />
+	</label>
+	<label>
+		Your date of birth:
+		<input name="dob" type="date" />
+	</label>
+	<label>
+		Your postcode:
+		<input name="postcode" />
+	</label>
+</form>
+```
+
+```php
+public function getPersonDetails() {
+	$name = $this->input->get("name");
+
+	$dob = $this->input->getDateTime("dob");
+	// same as $dob = new DateTime($this->input->get("dob"));
+
+	$address = $this->input->getAs("postcode", Address::class);
+	// same as $address = new Address($this->input->get("postcode"));
+}
+```
+
+When using `get*` functions, if the requested type can not be used to cast/construct from the user input, a `DataNotCompatibleFormatException` will be thrown.
 
 ### Getting uploaded files
 
