@@ -22,9 +22,13 @@ It doesn't matter what HTTP verb (GET, POST, PUT, DELETE, etc.) is used for the 
 
 You can however specify only to load the input value from the querystring, body or files section of the request parameters. This can be done by passing in one of the following constants as the second parameter to the `get` function: `Input::DATA_QUERYSTRING`, `Input::DATA_BODY`, `Input::DATA_FILES`. The default is `Input::DATA_COMBINED`.
 
-### The `InputData` object
+### The `InputData` and `InputDatum` objects
 
-// TODO. What is it, why it is used instead of just a string.
+The `Input` object represents a combination of the different `InputData` objects that make up the HTTP request; `QueryStringInputData`, `BodyInputData` and `FileUploadInputData`, which correspond to PHP's `$_GET`, `$_POST` and `$_FILES` superglobals.
+
+When passing specific input data to callback functions, the callbacks receive a customised `InputData` object too. For information about how to work with callbacks, see below.
+
+When getting a value from `InputData` using the `get` function you will receive an `InputDatum` object, representing the value of the requested element of data which can be cast to a string. If other data types are required from user input, use one of the `get*` functions, as described in the next section.
 
 ### Returning a specific type of data
 
@@ -40,11 +44,11 @@ The types that can be used to get data as are as follows:
 
 You may supply your own class to construct with user input with the `getAs` function, passing in the key as the first parameter and the class name as the second parameter.
 
-### Getting uploaded 
+### Getting uploaded files
 
 The `getFile` function returns a `FileUpload` object, which is an instance of the base `InputData` class and contains useful functions to work with uploaded files (see below).
 
-### MultipleInputData
+### The `MultipleInputData` object
 
 Using square brackets in the HTML form element's name denotes a multiple input field [as described in the PHP HTML FAQ][php-html-faq]. 
 
