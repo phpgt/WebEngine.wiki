@@ -46,6 +46,12 @@ public function checkCurrentURI() {
 }
 ```
 
+## Dynamic URIs
+
+// TODO: /something/{like}/{this}
+
+Implemented, needs testing and documentation.
+
 [psr7]: https://www.php-fig.org/psr/psr-7/
 [globals]: /Protected+globals
 [server-class]: https://github.com/PhpGt/Http/blob/master/src/Server.php
