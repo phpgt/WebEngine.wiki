@@ -24,7 +24,7 @@ User guide
 + [[Project layout]]
 + [[Application architecture]]
 + [[Web servers]]
-+ [[URLs]]
++ [[URIs]]
 + [[Page view]]
 + [[Headers and footers]]
 + [[Custom HTML components]]
