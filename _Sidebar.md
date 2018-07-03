@@ -20,7 +20,7 @@ User guide
 ==========
 
 + [[Request-response lifecycle]]
-+ [[Serving your application]]
++ [[Running your application]]
 + [[Project layout]]
 + [[Application architecture]]
 + [[Web servers]]
