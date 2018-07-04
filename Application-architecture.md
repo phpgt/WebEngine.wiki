@@ -2,10 +2,9 @@ The most minimal PHP.Gt WebEngine application consists of the following source f
 
 ```
 .                     
-├── composer.json     
-└── src               
-    └── page          
-        └── index.html
+├── page          
+|   └── index.html
+└── composer.json     
 ```
 
 For context, a tree diagram of an example large application with many source files can be seen on the [[example large application tree]] page.
