@@ -117,6 +117,10 @@ All `get*` functions come with `getMultiple*` counterparts.
 
 The code in your application's Logic classes has full access to the user input, but you don't want to pass all user input around to all other areas of code. Instead, it is possible to call functions with only the user input they are required to know about. For example, in an e-commerce application, only the payment processor needs to be handed the user's credit card details, and not any other areas of code.
 
+## Using `do` triggers
+
+// Shorthand for when - easily hook up button presses to callbacks
+
 ### The `with` and `without` functions
 
 // `with` returns a `Trigger`
@@ -124,10 +128,6 @@ The code in your application's Logic classes has full access to the user input, 
 ## Triggering a callback `when` there's matching user input
 
 // `when` only calls callback when provided input is present
-
-## Using `do` triggers
-
-// Shorthand for when - easily hook up button presses to callbacks
 
 ## Handling multiple input
 
