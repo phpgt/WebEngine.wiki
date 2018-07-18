@@ -1,0 +1,1 @@
+> The DOM repository is separately maintained at https://github.com/PhpGt/Dom
