@@ -27,7 +27,6 @@ User guide
 + [[URIs]]
 + [[Page view]]
 + [[Headers and footers]]
-+ [[Custom HTML components]]
 + [[Page logic]]
 + [[Protected globals]]
 + [[User input]]
