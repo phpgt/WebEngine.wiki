@@ -5,16 +5,14 @@ A Page View is a static HTML file that makes up the final rendered page and acts
 Routing
 -------
 
-With many web frameworks, in order to link an incoming request to a view, a router must be used. [The router][router] is handled automatically within WebEngine, and is not exposed to the developer: the incoming request is simply matched to a file on disk. For example, the router will first try to match www.example.com/about with a file at `/page/about.html`, then check `/page/about/index.html`, then check for a dynamic file (see below). The view(s) will be leaded in from the matching HTML files, then matching logic files will be executed in context of the currently-loaded views.
+With many web frameworks, in order to link an incoming request to a view, a router must be used. [The router][router] is handled automatically within WebEngine, and is not exposed to the developer: the incoming request is simply matched to a file on disk. For example, the router will first try to match www.example.com/about with a file at `/page/about.html`, then check `/page/about/index.html`, then check for a dynamic file (see below). The view(s) will be loaded in from the matching HTML files, then matching logic files will be executed in context of the currently-loaded views.
 
 Index files
 -----------
 
-// Index is default, can be configured within config.
+The structure of a WebEngine application's [[URI]] is that the path does not include an extension. This is sometimes referred to as directory-style URIs. This allows for page views to be stored within single files, or nested in directories. 
 
-// Allows requesting of directory-style URLs.
-
-// WARNING: something.html and something/index.html clash!
+Like in most systems, requesting a directory will serve the index within that directory. Because of this, the developer must be careful to not create clashing files and directories: A request to `/contact` will fail if there is a `page/contact.html` **and** a `page/contact/index.html` file present at the same time -- which one should the router choose?
 
 Don't Repeat Yourself
 ---------------------
