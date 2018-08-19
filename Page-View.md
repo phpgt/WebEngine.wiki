@@ -10,7 +10,7 @@ With many web frameworks, in order to link an incoming request to a view, a rout
 Index files
 -----------
 
-The structure of WebEngine application [[URIs]] is that the path does not include an extension. This is sometimes referred to as directory-style URIs. This allows for page views to be stored within single files, or nested in directories. 
+The structure of [WebEngine application URIs][URIs] is that the path does not include an extension. This is sometimes referred to as directory-style URIs. This allows for page views to be stored within single files, or nested in directories. 
 
 Like in most systems, requesting a directory will serve the index within that directory. Because of this, the developer must be careful to not create clashing files and directories: A request to `/contact` will fail if there is a `page/contact.html` **and** a `page/contact/index.html` file present at the same time -- which one should the router choose?
 
