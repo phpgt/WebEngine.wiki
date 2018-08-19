@@ -29,3 +29,5 @@ Dynamic views
 // Views and URLs for dynamic content.
 
 // /page/shop/{category}/{item}.html - how to reference the named dynamic variables "category" and "item".
+
+[router]: https://github.com/PhpGt/WebEngine/blob/master/src/Route/Router.php
