@@ -1,5 +1,3 @@
-> # *Docs are being rewritten for WebEngine version 3.0, please sit tight!*
-
 <img align="right" src="https://raw.githubusercontent.com/BrightFlair/PHP.Gt/master/logo.png" alt="PHP.Gt logo" />
 
 Welcome to the PHP.Gt WebEngine — a lightweight PHP 7 application development toolkit aimed at streamlining development and respecting web technologies.
