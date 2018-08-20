@@ -1,6 +1,6 @@
 <img align="right" src="https://raw.githubusercontent.com/BrightFlair/PHP.Gt/master/logo.png" alt="PHP.Gt logo" />
 
-Welcome to the PHP.Gt WebEngine — a lightweight PHP 7 application development toolkit aimed at streamlining development and respecting web technologies.
+Welcome to the PHP.Gt WebEngine — a lightweight application development toolkit aimed at streamlining development and respecting web technologies.
 
 Web frameworks offer many features, but often come with steep learning curves or imposing rules. The motivation behind this project is the belief that what a framework can offer can be achieved by **eliminating code rather than adding more**.
 
