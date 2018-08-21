@@ -8,11 +8,11 @@
 
 // TODO.
 
-### Using Docker
+### Running from Docker
 
 // TODO.
 
-### Using a Virtual machine
+### Running from a Virtual machine
 
 #### Vagrant
 
