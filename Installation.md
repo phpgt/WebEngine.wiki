@@ -18,6 +18,6 @@
 
 // TODO.
 
-#### Linux VM
+#### Virtualbox / VMWare / other virtualisation
 
 // TODO: Follow local setup guide, but explain port forwarding, etc.
