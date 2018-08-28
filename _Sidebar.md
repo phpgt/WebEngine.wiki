@@ -3,7 +3,7 @@ Introduction
 
 + [[Quick start]]
 + [[Installation]]
-+ [[Command line]]
++ [[gt commands]]
 + [[Blueprints]]
 
 Tutorials
