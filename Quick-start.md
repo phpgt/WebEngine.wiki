@@ -9,7 +9,7 @@ With Composer installed, run `composer global require phpgt/installer` to global
 
 > For the `gt` command to be available globally, ensure that your `~/.composer/vendor/bin` directory is in your `PATH` (or on Windows, `C:\%HOMEPATH%\AppData\Roaming\Composer\vendor\bin`).
 
-Continue reading about the [[Gt commands]].
+Continue reading about the [[gt commands]].
 
 Create new project
 ==================
