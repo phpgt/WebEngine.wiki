@@ -16,7 +16,7 @@ Main features
 
 + [[DOM Templates]] - Bind dynamic data to reusable HTML templates.
 + [[Security]] - Provides automatically [[encrypted user input]] and secures against [[CSRF]].
-+ [[Database organisation]] - Organise and template database queries.
++ [[Database]] - Organise and template database queries.
 + [[Protected Globals]] - Replaces superglobals with object-oriented alternatives.
 + [[Build system]] - Copies and compiles client-side code automatically without needing to run tasks or "watch" directories.
 + [[Command line actions]] - Create, serve, test and deploy your application from the command line.
