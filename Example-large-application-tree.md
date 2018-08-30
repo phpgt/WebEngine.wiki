@@ -38,7 +38,7 @@
 │   ├── shop
 │   │   ├── category
 │   │   │   ├── _common.php
-│   │   │   └── _dynamic.html
+│   │   │   └── @category.html
 │   │   ├── categories.html
 │   │   ├── categories.php
 │   │   ├── index.html
@@ -56,11 +56,11 @@
 │   └── terms.html
 ├── query
 │   ├── _migration
-│   │   ├── 001.sql
-│   │   ├── 002.sql
-│   │   ├── 003.sql
-│   │   ├── 004.sql
-│   │   └── 005.sql
+│   │   ├── 001-create-table-shop-item.sql
+│   │   ├── 002-create-table-shop-category.sql
+│   │   ├── 003-alter-table-shop-item--add-field-currency.sql
+│   │   ├── 004-create-table-purchase.sql
+│   │   └── 005-create-table-payment.sql
 │   └── shop
 │       ├── category
 │       │   └── getAll.sql
@@ -71,13 +71,13 @@
 │           └── startPurchase.sql
 ├── script
 │   ├── Ajax
-│   │   ├── Updater.js
-│   │   └── UrlHistory.js
+│   │   ├── Updater.es6
+│   │   └── UrlHistory.es6
 │   ├── Input
-│   │   ├── Dirty.js
-│   │   ├── Message.js
-│   │   └── Validate.js
-│   └── main.js
+│   │   ├── Dirty.es6
+│   │   ├── Message.es6
+│   │   └── Validate.es6
+│   └── main.es6
 ├── style
 │   ├── animation
 │   │   ├── flash.scss
