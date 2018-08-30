@@ -28,7 +28,7 @@ First of all, your project needs to download WebEngine using Composer:
 + If Composer is installed globally, the `composer` command should be available from your terminal.
 + If Composer is not installed globally, you can download `composer.phar` into your project directory as described on the [Composer download page][composer-download].
 + Run `composer require phpgt/webengine` (or `./composer.phar require phpgt/webengine` if you have used the Phar option) to install the dependencies into the project's `vendor/` directory.
-+ Once the dependencies are installed, run `./vendor/bin/gt-serve` and place some content within `page/index.html` to validate that you can view the file on http://localhost:8080.
++ Once the dependencies are installed, run `./vendor/bin/gt-serve` and place some content within `page/index.html` to validate that you can view the response on http://localhost:8080.
 
 Once you have a working installation, you can run the other [[gt commands]] to manage your project, in isolation from other software on your computer.
 
