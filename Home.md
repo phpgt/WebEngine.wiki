@@ -19,8 +19,8 @@ Main features
 + [[Database]] - Organise and template database queries.
 + [[Protected Globals]] - Replaces superglobals with object-oriented alternatives.
 + [[Build system]] - Copies and compiles client-side code automatically without needing to run tasks or "watch" directories.
-+ [[Command line actions]] - Create, serve, test and deploy your application from the command line.
-+ [[Blueprint repository]] - Start coding new applications from the blueprint of example applications.
++ [[gt commands]] - Create, serve, test and deploy your application from the command line.
++ [[Blueprints]] - Start coding new applications from the blueprint of example applications.
 
 Separation of concerns
 ----------------------
