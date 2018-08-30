@@ -35,7 +35,7 @@ User guide
 + [[DOM manipulation]]
 + [[DOM templates]]
 + [[Database]]
-+ [[Client side files]]
++ [[Client side assets]]
 + [[API Webservices]]
 + [[Security]]
 + [[Configuration]]
