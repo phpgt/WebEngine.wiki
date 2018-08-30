@@ -66,4 +66,4 @@ Note that you will still need to perform your own client-side compilation if req
 
 [composer-autoloader]: https://getcomposer.org/doc/01-basic-usage.md#autoloading
 [composer-download]: https://getcomposer.org/download/
-[php-inbuild-server]: http://php.net/manual/en/features.commandline.webserver.php
+[php-inbuilt-server]: http://php.net/manual/en/features.commandline.webserver.php
