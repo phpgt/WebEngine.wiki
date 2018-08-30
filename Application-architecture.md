@@ -35,7 +35,7 @@ From the top to the bottom:
 + Unit layer: The topmost layer of logical code is the business logic and use cases of the application. It should be pluggable into another framework without any modification. Larger projects can store their units in separate repositories.
 + Entity layer: holds objects that are core to the domain that you're programming for, such as code for Customer, Order, Vehicle, etc.
 + Logic layer - creates and dispatches the correct entities and units of the application in the correct order according to the incoming request.
-+ Framework layer - holds the framework code, such as PHP.Gt WebEngine.
++ Framework layer - holds the code that builds up the framework, binding your application together.
 + Base layer - defines the drivers of the software stack, such as extensions of PHP (PDO, XML, etc.).
 + Foundation layer - includes the low level tools that are required to run the whole stack, such as PHP, Linux, Nginx, etc.
 
