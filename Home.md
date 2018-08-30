@@ -32,7 +32,7 @@ Separate areas of concern:
 + [[Page View]] - the representation of a page or template, in HTML.
 + [[Page Logic]] - the business logic that makes Views dynamic, in PHP.
 + [[Database]] - the database queries, in SQL.
-+ [[Service View and Logic]] - the same concept as Page View/Logic, but for building webservice requests rather than pages, in JSON and PHP.
++ [[Service View and Logic]] - the same concept as Page View/Logic, but for building webservice requests rather than pages, in JSON/XML.
 + [[Class]] - the separate areas of functionality that build up your application's logic, in PHP.
 + [[Client side assets]] - the source code for pages' JavaScript and CSS (or preprocessors).
 
