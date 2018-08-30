@@ -8,6 +8,6 @@ All commands are made through the `gt` command:
 + `gt build [--watch]` - build the client side assets, optionally watching the directory. Configured through [build.json](build system).
 + `gt test [--type UNIT|ACCEPTANCE]` - run all unit/acceptance tests, returning with an exit code of 0 on success.
 
-Commands that are in development:
+Commands that are planned for future release:
 
 + `gt deploy ENVIRONMENT` - deploy code to the specified environment, as configured through config.ini.
