@@ -1,3 +1,5 @@
+> Custom HTML components are provided from the DOM template repository, which is separately maintained at https://github.com/PhpGt/DomTemplate
+
 The programming principal of ["Don't Repeat Yourself" (DRY)][dry] aims to reduce the repetition of software patterns. As web developers we use the principal with [object oriented programming][oop] -- writing code once that can be reused elsewhere.
 
 When writing HTML, it is common to build complex components out of multiple elements such as menus, concertinas and popup windows, and it would be great to adhere to the DRY principal within HTML. There are upcoming standards to implement HTML templates in the browser, but having template functionality available on the server allows your application's logic to prerender all page content before the browser has to download a single byte.
