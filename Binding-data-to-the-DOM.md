@@ -1,36 +1,6 @@
 > Document data binding is provided as part of the DOM template repository, which is separately maintained at https://github.com/PhpGt/DomTemplate
 
-## Outputting template elements for each row of data
-
-Assuming you have an iterable collection of data such as an array, dynamic lists can easily be built up by using `getTemplate` within loops.
-
-For example, having an array of items in a shopping list, the above `<ul>` element can have an `<li>` added for each element in the array:
-
-```php
-public function outputShoppingList() {
-	$shoppingList = ["Coffee", "Baked Beans", "Bread"];
-
-	foreach($shoppingList as $item) {
-		$li = $this->document->getTemplate("product");
-		$li->innerText = $item;
-		$li->insertTemplate();
-	}
-}
-```
-
-The outputting HTML will be as follows:
-
-```html
-<h1>Shopping list:</h1>
-
-<ul>
-	<li class="t-product">Coffee</li>
-	<li class="t-product">Baked Beans</li>
-	<li class="t-product">Bread</li>
-</ul>
-```
-
-### Binding data to placeholder elements
+## Binding data to placeholder elements
 
 Using standard DOM properties such as setting elements' `innerText` or `value`, it's possible to output data from PHP to the HTML without having to echo strings of HTML.
 
@@ -72,6 +42,36 @@ will produce the following HTML output:
 ```
 
 Binding data can be performed on placeholder elements as above, but can also be used to output multiple template elements for each row of a dataset, as described in the next section.
+
+## Outputting template elements for each row of data
+
+Assuming you have an iterable collection of data such as an array, dynamic lists can easily be built up by using `getTemplate` within loops.
+
+For example, having an array of items in a shopping list, the above `<ul>` element can have an `<li>` added for each element in the array:
+
+```php
+public function outputShoppingList() {
+	$shoppingList = ["Coffee", "Baked Beans", "Bread"];
+
+	foreach($shoppingList as $item) {
+		$li = $this->document->getTemplate("product");
+		$li->innerText = $item;
+		$li->insertTemplate();
+	}
+}
+```
+
+The outputting HTML will be as follows:
+
+```html
+<h1>Shopping list:</h1>
+
+<ul>
+	<li class="t-product">Coffee</li>
+	<li class="t-product">Baked Beans</li>
+	<li class="t-product">Bread</li>
+</ul>
+```
 
 ### Dynamic lists with data binding
 
