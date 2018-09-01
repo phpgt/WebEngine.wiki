@@ -62,6 +62,14 @@ For example, the `<main-menu>` component mentioned above will be replaced with t
 
 If the component consists of multiple root elements, all root elements will receive the class.
 
+### Dynamically adding components to the page
+
+Within [[Page Logic]] classes, HTML elements can be treated as "template elements", as described in the section [[DOM templates]], allowing the developer to clone the templates many times for outputting dynamic content.
+
+Any custom HTML components within your project are also exposed as DOM templates, as the name of their component. To dynamically add a component to the page using PHP, first reference it with `$element = $this->document->getTemplate("component-name");`, and then add it to the page however you like, e.g. `$document->body->appendChild($element);`.
+
+There are many ways to work with template elements, so continue reading the [[DOM templates]] section to learn more.
+
 [dry]: https://en.wikipedia.org/wiki/Don%27t_repeat_yourself
 [oop]: https://en.wikipedia.org/wiki/Object-oriented_programming
 [w3c-hyphenated-components]: https://w3c.github.io/webcomponents/spec/custom/#prod-potentialcustomelementname
