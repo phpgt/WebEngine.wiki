@@ -151,7 +151,7 @@ The above PHP code will clone and insert a new `li` element for every row in the
 
 ## Binding data within attributes using `{curly braces}`
 
-Using the `data-bind` attribute is limited to setting the property value of an element with the data provided to the `bind` function. Properties can't be concatenated or spliced using this way. 
+Using the `data-bind` attribute is limited to setting the property value of an element with the data provided to the `bind` function. Properties can't be concatenated or spliced using this method. 
 
 Using placeholders in attribute values makes it possible to bind data _within_ the pre-written attributes. This is useful when a long or complicated value simply requires a single value replacing, such as a link containing an ID.
 
