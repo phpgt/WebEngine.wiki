@@ -1,5 +1,5 @@
-* = not yet written
-~ = not yet checked
++ `*` = writing incomplete
++ `~` = v3 not yet checked
 
 Introduction
 ============
