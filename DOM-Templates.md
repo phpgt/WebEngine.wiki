@@ -227,7 +227,5 @@ Will render:
 
 Note that because curly braces are discouraged as a template mechanism, this method is only possible to bind data within attribute values. To bind data to elements' text content, use the `data-bind:text` attribute, as described in the above sections.
 
-[dry]: https://en.wikipedia.org/wiki/Don%27t_repeat_yourself
-[oop]: https://en.wikipedia.org/wiki/Object-oriented_programming
 [w3c-hyphenated-components]: https://w3c.github.io/webcomponents/spec/custom/#prod-potentialcustomelementname
 [html-lowercase-attributes]: https://html.spec.whatwg.org/multipage/dom.html#custom-data-attribute
