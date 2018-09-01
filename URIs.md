@@ -52,7 +52,7 @@ Having the router match all URIs to View and Logic resources is limiting when dy
 
 A special syntax can be used to indicate to the router that a part of the requested URI is dynamic. The above URI can then link to the [[Page View]] file located at `page/blog/@year/@month/@day/@title.html`. The `@title.html` file will be served for any request under the blog directory that matches the URI pattern of `/blog/year/month/day/title`.
 
-The Page View can be made dynamic by a adding [[Page Logic]] file at `page/blog/@year/@month/@day/@title.php`, which can be used to [bind the correct data to the document](/binding-data-to-the-DOM).
+The Page View can be made dynamic by a adding [[Page Logic]] file at `page/blog/@year/@month/@day/@title.php`, which can be used to [bind the correct data to the document](binding-data-to-the-DOM).
 
 [psr7]: https://www.php-fig.org/psr/psr-7/
 [globals]: /Protected+globals
