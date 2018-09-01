@@ -48,9 +48,11 @@ public function checkCurrentURI() {
 
 ## Dynamic URIs
 
-// TODO: /something/{like}/{this}
+Having the router match all URIs to View and Logic resources is limiting when dynamic content is requested from a URI, such as a blog article at the URI `/blog/2009/08/04/example-blog-title`. It would not be feasible to have a directory path for every single year, month and day!
 
-Implemented, needs testing and documentation.
+A special syntax can be used to indicate to the router that a part of the requested URI is dynamic. The above URI can then link to the [[Page View]] file located at `page/blog/@year/@month/@day/@title.html`. The `@title.html` file will be served for any request under the blog directory that matches the URI pattern of `/blog/year/month/day/title`.
+
+The Page View can be made dynamic by a adding [[Page Logic]] file at `page/blog/@year/@month/@day/@title.php`, which can be used to [bind the correct data to the document](binding data to the DOM).
 
 [psr7]: https://www.php-fig.org/psr/psr-7/
 [globals]: /Protected+globals
