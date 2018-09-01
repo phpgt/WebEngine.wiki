@@ -59,3 +59,6 @@ After a component has been loaded and its custom tag has been replaced, the root
 For example, the `<main-menu>` component mentioned above will be replaced with the `<ul>` contained within the component's html source. The replacement element will have the class `c-main-menu` added, allowing you to reference it with the `.c-main-menu` CSS selector.
 
 If the component consists of multiple root elements, all root elements will receive the class.
+
+[dry]: https://en.wikipedia.org/wiki/Don%27t_repeat_yourself
+[oop]: https://en.wikipedia.org/wiki/Object-oriented_programming
