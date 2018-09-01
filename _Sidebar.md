@@ -6,7 +6,7 @@ Introduction
 
 + [[Quick start]] ~
 + [[Installation]] *~
-+ [[gt commands]] *~
++ [[gt commands]] ~
 + [[Blueprints]] *~
 
 Tutorials
@@ -25,9 +25,9 @@ User guide
 + [[Request-response lifecycle]] *~
 + [[Running your application]] *~
 + [[Project layout]] *~
-+ [[Application architecture]] *~
++ [[Application architecture]]
 + [[Web servers]] *~
-+ [[URIs]] *~
++ [[URIs]]
 + [[Page view]] *~
 + [[Headers and footers]] *~
 + [[Page logic]] *~
@@ -36,13 +36,13 @@ User guide
 + [[Cookies]] *~
 + [[Sessions]] *~
 + [[DOM manipulation]] *~
-+ [[Custom HTML components]] *~
-+ [[DOM templates]] *~
-+ [[Binding data to the DOM]] *~
++ [[Custom HTML components]]
++ [[DOM templates]]
++ [[Binding data to the DOM]]
 + [[Database]] *~
 + [[Client side assets]] *~
 + [[API Webservices]] *~
 + [[Security]] *~
-+ [[Configuration]] *~
++ [[Configuration]]
 + [[Build system]] *~
-+ [[Coding styleguide]] *~
++ [[Coding styleguide]]
