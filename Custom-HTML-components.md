@@ -62,3 +62,4 @@ If the component consists of multiple root elements, all root elements will rece
 
 [dry]: https://en.wikipedia.org/wiki/Don%27t_repeat_yourself
 [oop]: https://en.wikipedia.org/wiki/Object-oriented_programming
+[w3c-hyphenated-components]: https://w3c.github.io/webcomponents/spec/custom/#prod-potentialcustomelementname
