@@ -1,45 +1,48 @@
+* = not yet written
+~ = not yet checked
+
 Introduction
 ============
 
-+ [[Quick start]]
-+ [[Installation]]
-+ [[gt commands]]
-+ [[Blueprints]]
++ [[Quick start]] *~
++ [[Installation]] *~
++ [[gt commands]] *~
++ [[Blueprints]] *~
 
 Tutorials
 =========
 
-+ [Hello, World!](hello-world-tutorial)
-+ [Hello, You!](hello-you-tutorial)
-+ [Todo list](todo-list-tutorial)
-+ [Collaboration tool](collaboration-tool-tutorial)
-+ [Twitter clone](twitter-clone-tutorial)
-+ [Chat app](chat-app-tutorial)
++ [Hello, World!](hello-world-tutorial) *~
++ [Hello, You!](hello-you-tutorial) *~
++ [Todo list](todo-list-tutorial) *~
++ [Collaboration tool](collaboration-tool-tutorial) *~
++ [Twitter clone](twitter-clone-tutorial) *~
++ [Chat app](chat-app-tutorial) *~
 
 User guide
 ==========
 
-+ [[Request-response lifecycle]]
-+ [[Running your application]]
-+ [[Project layout]]
-+ [[Application architecture]]
-+ [[Web servers]]
-+ [[URIs]]
-+ [[Page view]]
-+ [[Headers and footers]]
-+ [[Page logic]]
-+ [[Protected globals]]
-+ [[User input]]
-+ [[Cookies]]
-+ [[Sessions]]
-+ [[DOM manipulation]]
-+ [[Custom HTML components]]
-+ [[DOM templates]]
-+ [[Binding data to the DOM]]
-+ [[Database]]
-+ [[Client side assets]]
-+ [[API Webservices]]
-+ [[Security]]
-+ [[Configuration]]
-+ [[Build system]]
-+ [[Coding styleguide]]
++ [[Request-response lifecycle]] *~
++ [[Running your application]] *~
++ [[Project layout]] *~
++ [[Application architecture]] *~
++ [[Web servers]] *~
++ [[URIs]] *~
++ [[Page view]] *~
++ [[Headers and footers]] *~
++ [[Page logic]] *~
++ [[Protected globals]] *~
++ [[User input]] *~
++ [[Cookies]] *~
++ [[Sessions]] *~
++ [[DOM manipulation]] *~
++ [[Custom HTML components]] *~
++ [[DOM templates]] *~
++ [[Binding data to the DOM]] *~
++ [[Database]] *~
++ [[Client side assets]] *~
++ [[API Webservices]] *~
++ [[Security]] *~
++ [[Configuration]] *~
++ [[Build system]] *~
++ [[Coding styleguide]] *~
