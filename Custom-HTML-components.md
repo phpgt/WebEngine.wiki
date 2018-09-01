@@ -1,4 +1,4 @@
-> Custom HTML components are provided from the DOM template repository, which is separately maintained at https://github.com/PhpGt/DomTemplate
+> Custom HTML components are provided as part of the DOM template repository, which is separately maintained at https://github.com/PhpGt/DomTemplate
 
 The programming principal of ["Don't Repeat Yourself" (DRY)][dry] aims to reduce the repetition of software patterns. As web developers we use the principal with [object oriented programming][oop] -- writing code once that can be reused elsewhere.
 
