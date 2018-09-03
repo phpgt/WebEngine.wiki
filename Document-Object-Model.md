@@ -32,8 +32,9 @@ public function go() {
 
 PHP comes with its own native `DOMDocument` class, but being based on libxml, it [only implements up to DOM Level 2][dom-level-2], which misses a lot of functionality web developers have grown to expect in modern programming.
 
-That's why PHP.Gt/Dom was created to add DOM Level 4 functionality into PHP. Built on top of PHP's native DOMDocument, this project provides access to modern DOM APIs, as you would expect working with client-side code in the browser.
+That's why [PHP.Gt/Dom][phpgt-dom] was created to add DOM Level 4 functionality into PHP. Built on top of PHP's native DOMDocument, this project provides access to modern DOM APIs, as you would expect working with client-side code in the browser.
 
 
 
 [dom-level-2]: https://www.w3.org/TR/2000/REC-DOM-Level-2-Core-20001113/
+[phpgt-dom]: https://php.gt/dom
