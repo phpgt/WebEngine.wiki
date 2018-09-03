@@ -48,7 +48,7 @@ public function checkCurrentURI() {
 
 ## Dynamic URIs
 
-Having the router match all URIs to View and Logic resources is limiting when dynamic content is requested from a URI, such as a blog article at the URI `/blog/2009/08/04/example-blog-title`. It would not be feasible to have a directory path for every single year, month and day!
+Having the router match all URIs to View and Logic resources is limiting when dynamic content is requested from a URI, such as a blog article at the URI `/blog/2009/08/04/example-blog-title`. It wouldn't be feasible to have a directory path for every single year, month and day!
 
 A special syntax can be used to indicate to the router that a part of the requested URI is dynamic. The above URI can then link to the [[Page View]] file located at `page/blog/@year/@month/@day/@title.html`. The `@title.html` file will be served for any request under the blog directory that matches the URI pattern of `/blog/year/month/day/title`.
 
