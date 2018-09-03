@@ -22,7 +22,7 @@ Throughout PHP.Gt, wherever a URI is referenced, an object that implements [PSR-
 
 In WebEngine, dynamic responses are built using a [Page View (HTML)][page-view] and [Page Logic (PHP)][page-logic].
 
-A common technique to match incoming requests with the correct areas of code is to use a concept called "routing". While [there is a Router][router] within WebEngine, it is handled for you automatically, so you don't need to write logic to "load" your code or link the request to the correct HTML source, for instance.
+A common technique to match incoming requests with the correct areas of code is to use a concept called "routing". While [there is a Router][router] within WebEngine, it's handled for you automatically, so you don't need to write extra logic to "load" your code or link the request to the correct HTML source, for instance.
 
 In WebEngine applications, routing is done by following a naming convention: the URI path that is requested is used to identify which page view and logic to load. For example, a request to `https://www.example.com/about` has a URI path of `/about`, which means that the HTML source for the request will be defined in your application source `page/about.html`, and the optional page logic will be defined in `page/about.php`.
 
