@@ -46,3 +46,10 @@ User guide
 + [[Configuration]]
 + [[Build system]] *~
 + [[Coding styleguide]]
+
+Extra information
+
++ [[Database setup]]
++ [[SCSS compilation]]
++ [[ES6 compilation]]
++ [[Rsync setup]]
