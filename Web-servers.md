@@ -1,5 +1,7 @@
 Running a PHP.Gt WebEngine application can be done by any web server, including PHP's own inbuilt webserver for development purposes. This page describes the setup process for Nginx, Apache and PHP's inbuilt server.
 
+**Special note on client-side files:** If you serve your own WebEngine application using one of the following methods, client-side files such as images, SCSS and ES6 code will not be copied/compiled to the `www/` directory and will need to be handled manually. Running `gt build` is the automated way to do this, which can be performed on a build server as part of the deployment process, but can also be performed manually by your own tools. For more information, read the [[build system]] section.
+
 Inbuilt webserver
 -----------------
 
