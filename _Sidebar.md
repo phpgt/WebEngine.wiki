@@ -48,7 +48,7 @@ User guide
 + [[Coding styleguide]]
 
 Extra information
------------------
+=================
 
 + [[Database setup]]
 + [[SCSS compilation]]
