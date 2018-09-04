@@ -1,3 +1,5 @@
+// TODO: Introduction paragraph
+
 ## General security considerations
 
 + Use SSL to prevent man in the middle (MITM) attacks. Serving an application over HTTP is wicked.
