@@ -6,7 +6,7 @@
 ### User input
 
 + Generate and validate a random token for every form submission, preventing cross-site request forgery (CSRF). WebEngine automatically handles CSRF by default.
-+ Prevent all user input from being read by third party code without consent. WebEngine has [[protected superglobals]] and encrypted sensitive fields for this reason.
++ Prevent all user input from being read by third party code without consent. WebEngine has [[protected globals]] and encrypted sensitive fields for this reason.
 
 ### Authentication
 
