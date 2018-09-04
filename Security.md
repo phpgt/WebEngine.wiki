@@ -1,12 +1,18 @@
 ## General security considerations
 
-+ Use SSL to prevent man in the middle attacks (MITM). Serving an application over HTTP is wicked.
++ Use SSL to prevent man in the middle (MITM) attacks. Serving an application over HTTP is wicked.
 + Web servers should have their document root set to a nested directory of the application source. This prevents badly configured web servers from accidentally serving source code. WebEngine uses the `www/` directory for this.
++ Separate code from the view to prevent accidentally leaking information to the user. WebEngine uses [[Page View]] and [[Page Logic]] to isolate HTML from PHP.
++ Use a gateway or content delivery service to prevent denial of service (DoS) attacks.
++ Turn off debugging and verbose logging in production.
++ Never expose auto-increment IDs to users, to prevent guessing other IDs, use a UUID instead.
++ Send the correct Content-Type, Frame-Options and Content-Security-Policy headers.
 
 ### User input
 
 + Generate and validate a random token for every form submission, preventing cross-site request forgery (CSRF). WebEngine automatically handles CSRF by default.
 + Prevent all user input from being read by third party code without consent. WebEngine has [[protected globals]] and encrypted sensitive fields for this reason.
++ Upload files to a CDN first.
 
 ### Authentication
 
