@@ -50,7 +50,12 @@ User guide
 Extra information
 =================
 
+### Further reading
+
 + [[Distinct Logic Authority]]
+
+### Setup guides
+
 + [[Database setup]]
 + [[SCSS compilation]]
 + [[ES6 compilation]]
