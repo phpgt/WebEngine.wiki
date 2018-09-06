@@ -53,6 +53,7 @@ Extra information
 ### Further reading
 
 + [[Distinct Logic Authority]]
++ [[SPA vs MPA]]
 
 ### Setup guides
 
