@@ -4,4 +4,4 @@ A special syntax can be used to indicate to the router that a part of the reques
 
 The Page View can be made dynamic by a adding [[Page Logic]] file at `page/blog/@year/@month/@day/@title.php`, which can be used to [bind the correct data to the document](binding-data-to-the-DOM) and handle 404 errors for non-matching content.
 
-Each part of the dynamic URI that is prefixes with an `@` symbol can be retrieved by the `dynamicPath` property of the PageLogic class. For example, in the URI `/blog/2009/08/04/example-blog-title`, `$this->dynamicPath->get("year")` would return `2009`, and `$this->dynamicPath->get("title")` would return `"example-blog-title"`.
+Each part of the dynamic URI that is prefixed with an `@` symbol can be retrieved by the `dynamicPath` property of the PageLogic class. For example, in the URI `/blog/2009/08/04/example-blog-title`, `$this->dynamicPath->get("year")` would return `2009`, and `$this->dynamicPath->get("title")` would return `"example-blog-title"`.
