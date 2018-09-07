@@ -28,7 +28,7 @@ User guide
 + [[Application architecture]]
 + [[Web servers]] *~
 + [[URIs]]
-+ [[Page view]] *~
++ [[Page view]]
 + [[Headers and footers]] *~
 + [[Page logic]] *~
 + [[Protected globals]] *~
