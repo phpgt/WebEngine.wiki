@@ -4,7 +4,7 @@
 Introduction
 ============
 
-+ [[Quick start]] ~
++ [[Quick start]]
 + [[Installation]] *~
 + [[gt commands]] ~
 + [[Blueprints]] *~
