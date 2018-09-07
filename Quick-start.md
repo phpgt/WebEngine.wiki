@@ -25,7 +25,7 @@ Run your project
 
 When you have a project created, the `gt run` command runs a local server available at http://localhost:8080 by default. The run command concurrently runs `gt serve` and `gt build`, which are necessary for serving your application locally and building any client-side assets such as SCSS.
 
-Learn more about how PHP.Gt handles [[client side files]].
+Read more in the [[running your project]] section.
 
 [composer]: https://getcomposer.org
 [composer-intro]: https://getcomposer.org/doc/00-intro.md
