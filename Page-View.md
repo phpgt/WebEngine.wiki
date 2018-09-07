@@ -2,7 +2,7 @@ A Page View is a static HTML file that makes up the final rendered page and acts
 
 Page Views are loaded via the automatic router, according to the requested URI. [Learn more about URIs](URIs).
 
-> There is another type of view/logic that shares the same concepts: [[API Webservices]] also have API View and API Logic files.
+> [[API Webservices]] also have API View and API Logic files that share the same concepts as pages.
 
 Index files
 -----------
