@@ -22,7 +22,7 @@ Tutorials
 User guide
 ==========
 
-+ [[Request-response lifecycle]] *~
++ [[Request-response lifecycle]]
 + [[Running your application]] *~
 + [[Project layout]] *~
 + [[Application architecture]]
