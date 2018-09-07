@@ -47,9 +47,11 @@ This is done on a per-file basis by inserting an HTML comment as the first line 
 Dynamic views
 -------------
 
-// Views and URLs for dynamic content.
+When building real-world applications, having a single Page View for every single requested URI would be infeasible. For example, in an ecommerce store, the URIs `/shop/category/books` and `/shop/category/music` would likely want to share the same page view.
 
-// /page/shop/{category}/{item}.html - how to reference the named dynamic variables "category" and "item".
+Dynamic views are made possible by prefixing the filename of the view file with an `@` symbol, for example: `/page/shop/category/@category.html`. This makes requests to any URI under the `/shop/category/` directory render using the same page view, and it is possible to get the name of the requested category in Page Logic using the `dynamicPath` Logic property. 
+
+Dynamic views are explained in more depth in the [[URIs]] page.
 
 [router]: https://github.com/PhpGt/WebEngine/blob/master/src/Route/Router.php
 [w3c-custom-elements]: https://html.spec.whatwg.org/multipage/custom-elements.html#custom-elements
