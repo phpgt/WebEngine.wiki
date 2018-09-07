@@ -18,7 +18,7 @@ See the [[web servers]] section for more information about configuring servers a
 Step 1: Go!
 -----------
 
-> Follow along in code by viewing the [`go.php` source][go.php].
+> Follow along in code by [viewing the source][go.php].
 
 The [`go.php` file ][go.php] firstly checks to see if the incoming requested file exists in the public web root of your application. If a static file exists, the script immediately returns `false`. This is used by the inbuilt server as to not accidentally process static files. "Real" web servers such as NGINX and Apache should not get this far, as they should detect and serve static files themselves.
 
