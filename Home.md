@@ -7,9 +7,11 @@ Web frameworks offer many features, but often come with steep learning curves or
 Introduction
 ============
 
-The core concept behind the WebEngine is that **applications start static first**, the simplest application consisting of a single `index.html`. Logic can be added to make pages dynamic by using PHP files of the same name as their HTML counterparts. `index.html` is powered by `index.php`, `about.html` is powered by `about.php`, etc. Learn more about this in [[Application architecture]].
+The core concept behind the WebEngine is that **applications start static first**, the simplest application consisting of a single `index.html`. 
 
-PHP [[page logic]] has context of the HTML [[page view]] by using the [[Document Object Model]] (DOM), which comes with bindable [[DOM templates]]. HTML can be organised using [[Custom Elements]] `<like-this>`.
+A clean separation of concerns is promoted as described in [[application architecture]], so the business logic can be written and maintained separately to the page logic.
+
+When a page is ready to be made dynamic, PHP files can be added with the same name as their HTML counterparts. `index.html` is powered by `index.php, `about.html` is powered by `about.php`, etc. Read more about the relationship between [[Page View]] and [[Page Logic]]. Dynamic pages are made possible by [[binding data to the DOM]].
 
 Main features
 -------------
