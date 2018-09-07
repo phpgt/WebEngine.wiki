@@ -96,7 +96,9 @@ The concept of routing is the process of taking an incoming request and using it
 Step 9: Dispatcher
 ------------------
 
-// TODO.
+At this point of the lifecycle, all of the objects required for fulfilling the response are ready to be utilised. A `Dispatcher` object is initialised, which implements the `RequestHandlerInterface` part of [PSR-15][psr-15]. This interface has a single method: `handle`, which takes a `ServerRequestInterface` and returns a `ResponseInterface`.
+
+It is the job of the dispatcher's `handle` function to find the matching View and Logic files from the Router's Assembly objects and execute the `go` and `do` functions in the correct order.
 
 Step 10: Process
 ---------------
@@ -104,6 +106,8 @@ Step 10: Process
 The `process` function is exposed by [PSR-15's `MiddlewareInterface`][psr-15], which is designed to take a [PSR-7 HTTP][psr-7] `Request` object and convert it into a PSR-7 HTTP `Response` object.
 
 The `Response` object that is created is very similar to the HTTP `Request` object, being a representation of a message that has headers and a body. The `Request` is build as a representation of the browser's request, while the `Response`'s body is actually used by the `process` function to stream the page back to the browser.
+
+The final step in the `handle` function is to stream the contents of the view to the response's buffer, which begins the process of sending the HTTP response back to the user's browser.
 
 Step 11: Finish
 --------------
