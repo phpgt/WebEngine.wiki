@@ -7,7 +7,7 @@ Web frameworks offer many features, but often come with steep learning curves or
 Introduction
 ============
 
-The core concept behind the WebEngine is that **applications start static first**, the simplest application consisting of a single file at `page/index.html`. 
+The core concept behind the WebEngine is that **applications start static first**, the simplest application consisting of a single file at `page/index.html` ([[Hello World tutorial]]). 
 
 A clean separation of concerns is promoted as described in [[application architecture]], so that the business logic can be written and maintained separately to the page logic.
 
