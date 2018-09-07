@@ -33,7 +33,7 @@ Step 2: The start of the Lifecycle
 
 Within the `start` function, all core objects are created:
 
-+ [`ServerInfo`][serverinfo] - an object oriented representation of the `$_SERVER` superglobal. Jump to the [[protected globals]] section.
++ [`ServerInfo`][serverinfo] - an object oriented representation of the `$_SERVER` superglobal.
 + [`Config`][phpgt-config] - loads configuration variables from `.ini` files and environment variables. Jump to the [[configuration]] section.
 
 + [`Input`][phpgt-input] - the object for accessing user input (GET / POST parameters and FILES). Jump to the [[user input]] section.
