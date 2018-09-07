@@ -2,21 +2,25 @@ When working with any tool, it is important to understand _how_ the tool works. 
 
 Within PHP.Gt, everything is broken down into its own repository of single responsibility. The PHP.Gt WebEngine brings all of these components together to produce a full application framework. As the name suggests, this framework utilises web technologies and the purpose of this page of the documentation is to walk through what goes into the whole lifecycle of the application.
 
-Step 0: Web server
-------------------
+Step 0: A request is made
+-------------------------
 
-Before any code is executed, a web request will be handled by the web server. This can be any server, such as NGINX, Apache or the inbuilt server. 
+The lifecycle starts its journey when a user enters a URI or clicks a link to be taken to a page within your application. 
 
-The job of the server is to listen for HTTP requests from web browsers across the internet and send back the correct response. A valid response can be a static file, such as an image, a WebEngine page handled by your code, or a `404 Not Found` message.
+Before any code is executed, an HTTP request from the user's browser will be received by the web server. This can be any server, such as NGINX, Apache or the inbuilt server. 
 
-For a web server to handle WebEngine pages, the request/response lifecycle begins. The entry point of all WebEngien requests is the `go.php` file in the root of the WebEngine directory. If WebEngine is installed using Composer, the path will be `vendor/phpgt/webengine/go.php`.
+The job of the server is to listen for incoming requests and send back the correct response in the form of a static file (such as an image), a WebEngine page (handled by your code), or a `404 Not Found` message.
+
+When a request to a page of your application is received by the server, the request/response lifecycle begins. The entry point of all WebEngine requests is the `go.php` file in the root of the WebEngine directory. This is sometimes referred to as the router script. If WebEngine is installed using Composer, the path to the router script will be `vendor/phpgt/webengine/go.php`.
 
 See the [[web servers]] section for more information about configuring servers and using the inbuilt server.
 
 Step 1: Go!
 -----------
 
-The [`go.php` file ][go.php] firstly checks to see if the incoming requested file exists in the public web root of your application. If a static file exists, the script simply returns `false`. This is used by the inbuilt server as to not accidentally process static files. "Real" web servers such as NGINX and Apache should not get this far, as they should serve static files themselves.
+> Follow along in code by viewing the [`go.php` source][go.php].
+
+The [`go.php` file ][go.php] firstly checks to see if the incoming requested file exists in the public web root of your application. If a static file exists, the script immediately returns `false`. This is used by the inbuilt server as to not accidentally process static files. "Real" web servers such as NGINX and Apache should not get this far, as they should detect and serve static files themselves.
 
 Next, the Composer autoloader is loaded. This allows object oriented code to be loaded automatically and efficiently based on the namespaces of the classes used. [Read the introduction to Composer article at getcomposer.org][composer] for more information.
 
@@ -29,12 +33,12 @@ Step 2: The start of the Lifecycle
 
 Within the `start` function, all core objects are created:
 
-+ [`ServerInfo`][serverinfo] - an object oriented representation of `$_SERVER` superglobal.
-+ [`Config`][config] - loads configuration variables from `.ini` files and environment variables.
-+ [`Input`][input] - the object for accessing user input (GET / POST parameters and FILES).
-+ [`CookieHandler`][cookiehandler] - an object oriented representation of `$_COOKIE` superglobal.
-+ [`SessionHandler`][sessionhandler] - an object oriented representation of `$_SESSION` superglobal.
-+ [`Database`][database] - the object for accessing the database.
++ [`ServerInfo`][serverinfo] - an object oriented representation of the `$_SERVER` superglobal. See [[protected globals]].
++ [`Config`][config] - loads configuration variables from `.ini` files and environment variables. See [[configuration]].
++ [`Input`][input] - the object for accessing user input (GET / POST parameters and FILES). See [[user input]]
++ [`CookieHandler`][cookiehandler] - an object oriented representation of `$_COOKIE` superglobal. See [[cookies]]
++ [`SessionHandler`][sessionhandler] - an object oriented representation of `$_SESSION` superglobal. See [[sessions]]
++ [`Database`][database] - the object for accessing the database. See [[database]]
 + [`Request`][request] - a [PSR-7 compliant] representation of the incoming HTTP request.
 + [`Router`][router] - an object that matches the incoming request to the correct area of your code.
 + [`Dispatcher`][dispatcher] - an object that creates and calls your application code in the correct order.
