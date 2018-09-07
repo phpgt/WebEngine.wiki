@@ -38,7 +38,7 @@ Within the `start` function, all core objects are created:
 + [`Input`][input] - the object for accessing user input (GET / POST parameters and FILES). See [[user input]]
 + [`CookieHandler`][cookiehandler] - an object oriented representation of `$_COOKIE` superglobal. See [[cookies]]
 + [`SessionHandler`][sessionhandler] - an object oriented representation of `$_SESSION` superglobal. See [[sessions]]
-+ [`Database`][database] - the object for accessing the database. See [[database]]
++ [`Database`][phpgt-database] - the object for accessing the database. See [[database]]
 + [`Request`][request] - a [PSR-7 compliant] representation of the incoming HTTP request.
 + [`Router`][router] - an object that matches the incoming request to the correct area of your code.
 + [`Dispatcher`][dispatcher] - an object that creates and calls your application code in the correct order.
@@ -120,7 +120,7 @@ The last step is the simplest. After all of the above has been completed, the `f
 [input]: https://github.com/PhpGt/Input
 [cookiehandler]: https://github.com/PhpGt/Cookie
 [sessionhandler]: https://github.com/PhpGt/Session
-[database]: https://github.com/PhpGt/Database
+[phpgt-database]: https://github.com/PhpGt/Database
 [request]: https://github.com/PhpGt/Http/blob/master/src/Request.php
 [router]: https://github.com/PhpGt/WebEngine/blob/master/src/Route/Router.php
 [dispatcher]: https://github.com/PhpGt/WebEngine/blob/master/src/Dispatch/Dispatcher.php
