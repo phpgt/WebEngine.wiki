@@ -29,6 +29,7 @@ User guide
 + [[Web servers]] *~
 + [[URIs]]
 + [[Page view]]
++ [[Dynamic URIs and Views]]
 + [[Headers and footers]] *~
 + [[Page logic]] *~
 + [[Protected globals]] *~
