@@ -39,7 +39,7 @@ Within the `start` function, all core objects are created:
 + [`CookieHandler`][cookiehandler] - an object oriented representation of `$_COOKIE` superglobal. See [[cookies]]
 + [`SessionHandler`][sessionhandler] - an object oriented representation of `$_SESSION` superglobal. See [[sessions]]
 + [`Database`][phpgt-database] - the object for accessing the database. See [[database]].
-+ [`Request`][request] - a [PSR-7 compliant] representation of the incoming HTTP request.
++ [`Request`][request] - a [PSR-7 compliant][psr-7] representation of the incoming HTTP request.
 + [`Router`][router] - an object that matches the incoming request to the correct area of your code.
 + [`Dispatcher`][dispatcher] - an object that creates and calls your application code in the correct order.
 + [`Response`][response] - a PSR-7 compliant representation of the outgoing HTTP response.
