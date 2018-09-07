@@ -34,10 +34,10 @@ Step 2: The start of the Lifecycle
 Within the `start` function, all core objects are created:
 
 + [`ServerInfo`][serverinfo] - an object oriented representation of the `$_SERVER` superglobal. See [[protected globals]].
-+ [`Config`][config] - loads configuration variables from `.ini` files and environment variables. See [[configuration]].
-+ [`Input`][input] - the object for accessing user input (GET / POST parameters and FILES). See [[user input]]
-+ [`CookieHandler`][cookiehandler] - an object oriented representation of `$_COOKIE` superglobal. See [[cookies]]
-+ [`SessionHandler`][sessionhandler] - an object oriented representation of `$_SESSION` superglobal. See [[sessions]]
++ [`Config`][phpgt-config] - loads configuration variables from `.ini` files and environment variables. See [[configuration]].
++ [`Input`][phpgt-input] - the object for accessing user input (GET / POST parameters and FILES). See [[user input]]
++ [`CookieHandler`][phpgt-cookiehandler] - an object oriented representation of `$_COOKIE` superglobal. See [[cookies]]
++ [`SessionHandler`][phpgt-sessionhandler] - an object oriented representation of `$_SESSION` superglobal. See [[sessions]]
 + [`Database`][phpgt-database] - the object for accessing the database. See [[database]].
 + [`Request`][request] - a [PSR-7 compliant][psr-7] representation of the incoming HTTP request.
 + [`Router`][router] - an object that matches the incoming request to the correct area of your code.
@@ -116,10 +116,10 @@ The last step is the simplest. After all of the above has been completed, the `f
 [psr-7]: https://www.php-fig.org/psr/psr-7/
 [psr-15]: https://www.php-fig.org/psr/psr-15/
 [serverinfo]: https://github.com/PhpGt/Http/blob/master/src/ServerInfo.php
-[config]: https://github.com/PhpGt/Config
-[input]: https://github.com/PhpGt/Input
-[cookiehandler]: https://github.com/PhpGt/Cookie
-[sessionhandler]: https://github.com/PhpGt/Session
+[phpgt-config]: https://github.com/PhpGt/Config
+[phpgt-input]: https://github.com/PhpGt/Input
+[phpgt-cookiehandler]: https://github.com/PhpGt/Cookie
+[phpgt-sessionhandler]: https://github.com/PhpGt/Session
 [phpgt-database]: https://github.com/PhpGt/Database
 [request]: https://github.com/PhpGt/Http/blob/master/src/Request.php
 [router]: https://github.com/PhpGt/WebEngine/blob/master/src/Route/Router.php
