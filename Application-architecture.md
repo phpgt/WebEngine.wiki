@@ -59,7 +59,7 @@ Entities of the application sit between the "Model" and "Controller" of an MVC s
 
 To tie everything together, the Logic Layer sits between the "Controller" and "View" of an MVC system. The Logic Layer is the entrypoint of the code for each page request, promoting [[Distinct Logic Authority]]. Within the `page/` directory, the logic script that matches the current URL is executed. For example, a request to `/shop/categories` can be handled by the `go()` function within `page/shop/categories.php`.
 
-The `go()` function within a [[Page Logic]] class should aim to do as little as possible itself. Instead it should be as abstract as possible, passing just the required data to the correct functions and classes that are used to construct the whole dynamic response. The calls that the `go()` function would typically make would be to classes that handle user input, load data from data sources and inject data into the page view via [[DOM maniplulation].
+The `go()` function within a [[Page Logic]] class should aim to do as little as possible itself. Instead it should be as abstract as possible, passing just the required data to the correct functions and classes that are used to construct the whole dynamic response. The calls that the `go()` function would typically make would be to classes that handle user input, load data from data sources and inject data into the page view by [[Binding data to the DOM]].
  
 As with all layers of the pyramid, the Page Logic of your application should not know or care whether the database is being queried using SQLite, Postgres or MySQL. The units of business logic should not know or care whether they are being used within a web application or controlled in a terminal.
 
