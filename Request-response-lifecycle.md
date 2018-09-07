@@ -33,12 +33,13 @@ Step 2: The start of the Lifecycle
 
 Within the `start` function, all core objects are created:
 
-+ [`ServerInfo`][serverinfo] - an object oriented representation of the `$_SERVER` superglobal. See [[protected globals]].
-+ [`Config`][phpgt-config] - loads configuration variables from `.ini` files and environment variables. See [[configuration]].
-+ [`Input`][phpgt-input] - the object for accessing user input (GET / POST parameters and FILES). See [[user input]]
-+ [`CookieHandler`][phpgt-cookiehandler] - an object oriented representation of `$_COOKIE` superglobal. See [[cookies]]
-+ [`SessionHandler`][phpgt-sessionhandler] - an object oriented representation of `$_SESSION` superglobal. See [[sessions]]
-+ [`Database`][phpgt-database] - the object for accessing the database. See [[database]].
++ [`ServerInfo`][serverinfo] - an object oriented representation of the `$_SERVER` superglobal. Jump to the [[protected globals]] section.
++ [`Config`][phpgt-config] - loads configuration variables from `.ini` files and environment variables. Jump to the [[configuration]] section.
+
++ [`Input`][phpgt-input] - the object for accessing user input (GET / POST parameters and FILES). Jump to the [[user input]] section.
++ [`CookieHandler`][phpgt-cookiehandler] - an object oriented representation of `$_COOKIE` superglobal. Jump to the [[cookies]] section.
++ [`SessionHandler`][phpgt-sessionhandler] - an object oriented representation of `$_SESSION` superglobal. Jump to the [[sessions]] section.
++ [`Database`][phpgt-database] - the object for accessing the database. Jump to the [[database]] section.
 + [`Request`][request] - a [PSR-7 compliant][psr-7] representation of the incoming HTTP request.
 + [`Router`][router] - an object that matches the incoming request to the correct area of your code.
 + [`Dispatcher`][dispatcher] - an object that creates and calls your application code in the correct order.
