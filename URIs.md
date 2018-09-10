@@ -1,5 +1,8 @@
 A URI (Universal Resource Identifier) is a sequence of characters that identify the World Wide Web request being made. Sometimes referred to as a URL (Universal Resource Locator) or URN (Universal Resource Name), with extremely subtle differences, we shall use the term URI for consistency with PHP's internal naming conventions.
 
+Parts of a URI
+--------------
+
 A simple URI `https://www.example.com/colour/red` is made up of the following parts:
 
 + `https` - the URI **scheme** / protocol being used to make the request
