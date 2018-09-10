@@ -32,14 +32,14 @@ Any HTML content that is stored within `page/_header.html` and `page/_footer.htm
 
 Learn more in the [[Headers and footers]] section.
 
-Dynamic views
+Dynamic paths
 -------------
 
 When building real-world applications, having a single Page View for every single requested URI would be infeasible. For example, in an ecommerce store, the URIs `/shop/category/books` and `/shop/category/music` would likely want to share the same page view.
 
-Dynamic views are made possible by prefixing the filename of the view file with an `@` symbol, for example: `/page/shop/category/@category.html`. This makes requests to any URI under the `/shop/category/` directory render using the same page view, and it is possible to get the name of the requested category in Page Logic using the `dynamicPath` Logic property. 
+Dynamic paths are made possible by prefixing the filename of the view file with an `@` symbol, for example: `/page/shop/category/@category-name.html`. This makes requests to any URI under the `/shop/category/` directory render using the same page view, and it is possible to get the name of the requested category in Page Logic using `$this->dynamicPath->get("category-name")`.
 
-Dynamic views are explained in more depth in the [[URIs]] page.
+Dynamic paths are explained in more depth in the [[URIs]] page.
 
 [router]: https://github.com/PhpGt/WebEngine/blob/master/src/Route/Router.php
 [w3c-custom-elements]: https://html.spec.whatwg.org/multipage/custom-elements.html#custom-elements
