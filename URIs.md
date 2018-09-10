@@ -19,7 +19,9 @@ A complex URI `https://henry:s3cr3t@www.example.com:8301/colour/red?sort=price&f
 + `sort=price&filter=new` - the **query** or querystring
 + `option` - the **fragment**
 
-Throughout PHP.Gt, wherever a URI is referenced, an object that implements [PSR-7's `UriInterface`][psr7] is used.
+Throughout PHP.Gt, wherever a URI is referenced, an object that implements [PSR-7's `UriInterface`][psr7] is used. This allows the use of functions such as `getScheme()`, `getPath()`, `getQuery()`.
+
+From within Page Logic, the current URI can be obtained with `$this->server->getRequestUri()`.
 
 ## Routing a URI to an application page view and logic
 
