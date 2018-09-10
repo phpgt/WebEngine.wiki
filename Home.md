@@ -16,7 +16,7 @@ When a page is ready to be made dynamic, PHP files can be added with the same na
 Main features
 -------------
 
-+ [[DOM Templates]] - Bind dynamic data to reusable HTML templates.
++ [[Binding data to the DOM]] - Declaratively bind data to the page view.
 + [[Security]] - Provides automatically [[encrypted user input]] and secures against [[CSRF]].
 + [[Database]] - Organise and template database queries.
 + [[Protected Globals]] - Replaces superglobals with object-oriented alternatives.
