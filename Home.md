@@ -27,7 +27,7 @@ Main features
 Separation of concerns
 ----------------------
 
-Each component within a WebEngine application can be developed within its own ??context??, usually within its own file on disk, so that WebEngine can hook everything up and make the magic happen. There is a strong separation of concerns promoted throughout the WebEngine and within applications built upon it.
+Each component within a WebEngine application can be developed within its own context, usually within its own file on disk, so that WebEngine can hook everything up and make the magic happen. There is a strong separation of concerns promoted throughout the WebEngine and within applications built upon it.
 
 Separate areas of concern:
 
