@@ -19,9 +19,16 @@ A complex URI `https://henry:s3cr3t@www.example.com:8301/colour/red?sort=price&f
 + `sort=price&filter=new` - the **query** or querystring
 + `option` - the **fragment**
 
-Throughout PHP.Gt, wherever a URI is referenced, an object that implements [PSR-7's `UriInterface`][psr7] is used. This allows the use of functions such as `getScheme()`, `getPath()`, `getQuery()`.
+Throughout PHP.Gt, wherever a URI is referenced, an object that implements [PSR-7's `UriInterface`][psr7] is used. From within WebEngine Page Logic, the current URI can be obtained with `$this->server->getRequestUri()`. This allows the use of the following PSR-7 functions:
 
-From within Page Logic, the current URI can be obtained with `$this->server->getRequestUri()`.
++ `getScheme()` The trailing ":" character is not part of the scheme
++ `getAuthority()` [user-info@]host[:port]
++ `getUserInfo()` The trailing "@" character is not part of the user information
++ `getHost()` The value returned MUST be normalized to lowercase
++ `getPort()` The integer port number in the URI, or default for the specified scheme
++ `getPath()` The absolute requested path
++ `getQuery()` The leading "?" character is not part of the query
++ `getFragment()` The leading "#" character is not part of the fragment
 
 ## Routing a URI to an application page view and logic
 
