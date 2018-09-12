@@ -29,7 +29,7 @@ The main aim of the Software Architecture Pyramid is to address the challenges f
 
 This architecture pattern is designed so that business logic is not bound to the framework it runs upon. Layers of the pyramid should not be aware of the layers below. The outcome of this pattern is that all logic is abstracted away from a web request's execution path, instead inverting the path of control to the tip of the pyramid down.
 
-![Application Architecture Pyramid](https://www.php.gt/asset/img/docs/pyramid.png?)
+![Application Architecture Pyramid](https://www.php.gt/asset/img/docs/pyramid.png)
 
 From the top to the bottom:
 
