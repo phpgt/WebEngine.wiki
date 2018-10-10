@@ -1,6 +1,6 @@
 > The Database repository is separately maintained at https://github.com/PhpGt/Database
 
-The database layer of PHP.Gt encloses your application's database scripts within a simple and standardised interface, separating database access from your page logic. 
+The database layer of PHP.Gt encloses your application's database scripts within a simple and standardised interface, separating database access from your page logic. Write your queries in plain SQL or use the [SQL Builder](#sql-builder) as an object oriented representation of an SQL query, with the benefit of inheritance.
 
 ## Connecting to a database
 
@@ -41,7 +41,7 @@ You can connect to an existing database, or use database migrations to create a 
 
 ## Performing queries
 
-A reference to the Database object can only be made from a [Logic class][logic-class]
+A reference to the Database object can only be made from a [Logic class][logic-class]. 
 
 // TODO: database property of logic class
 
