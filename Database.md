@@ -67,7 +67,22 @@ There is also an `executeSql` function that makes it possible to pass in a strin
 
 Rather than storing all queries directly inside the query directory, query files can be bundled together in directories called "Query Collections" which keeps things tidy, but also provides the benefit of passing classes reference to individual collections, rather than providing all classes access to the whole database.
 
-// TODO.
+A query collection can have any name and contain any queries, because it is just a directory containing files, but a good convention is to name a query collection according to the tables that are manipulated by the contained queries.
+
+For example, a "user" query collection can contain queries such as "getById", "insert", "setLoggedIn" that interact with the "user" table.
+
+When performing database operation functions, queries within query collections are referenced by using dot-separation or slash-separation. For example:
+
+```php
+public function go() {
+	$id = 123;
+	$userRow = $this->database->fetch("user.getById", $id);
+}
+```
+
+## Passing around query collections
+
+One benefit of working with query collections is that database access can be provided to other classes so that they only have access to a certain query collection, rather than the whole database. This promotes the object-oriented concept of encapsulation to the database layer, which typically doesn't work in an object-oriented manner.
 
 ### Binding data parameters
 
