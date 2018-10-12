@@ -41,7 +41,7 @@ You can connect to an existing database, or use database migrations to create a 
 
 ## Performing queries
 
-A reference to the Database object can only be obtained from a [Logic class][logic-class], via `$this->database`. This allows you, the developer, to control which areas of the codebase have access to the database. Using QueryCollections further enhances your control over data, by allowing certain areas of the codebase to have access to only certain areas of the database. See the section on QueryConnections below.
+A reference to the Database object can only be obtained from a [Logic class][logic-class], via `$this->database`. This allows you, the developer, to control which areas of the codebase have access to the database. Using QueryCollections further enhances your organisation and control over data, by allowing certain areas of the codebase to have access to only certain areas of the database. See the section on QueryConnections below for more information.
 
 To perform a query, a query file should be placed within the `query/` directory. For example `query/getArticleById.sql` can be called from a Logic class like this: 
 
@@ -53,11 +53,33 @@ public function go() {
 }
 ```
 
-Rather than storing all queries directly inside the query directory, query files can be bundled together in directories called "Query Collections" which keeps things tidy, but also provides the benefit of passing classes reference to individual collections, rather than providing all classes access to the whole database. Read about Query Collections in the section below.
+### Database operation functions
 
-You may choose to write all queries as SQL files, but this is sometimes quite limiting and can lead to repetitive queries. Instead, SQL can be represented in object oriented form using the SQL Builder. See below for more details.
++ `fetch`
++ `fetchAll`
++ `insert`
++ `update`
++ `delete`
+
+## Query collections
+
+Rather than storing all queries directly inside the query directory, query files can be bundled together in directories called "Query Collections" which keeps things tidy, but also provides the benefit of passing classes reference to individual collections, rather than providing all classes access to the whole database.
+
+// TODO.
 
 ### Binding data parameters
+
+There are two mechanisms for binding data to parameters in your queries: named and ordered parameter binding. 
+
+Named parameter binding is where the SQL has named placeholders where dynamic content is required, such as `select email from user where username like :searchTerm limit :limit offset :offset`. Named parameters are indicated by a colon character before the word.
+
+Ordered parameter binding is where the SQL has question mark placeholders where dynamic content is required, such as `select email from user where region = ?`.
+
+All database operation functions have the same parameter rules:
+
++ There must always be at least one parameter: the query name
++ For queries with named parameters, the second parameter is a key-value data structure
++ For ordered parameters, the function takes variable arguments and binds the parameters in order
 
 // TODO: Bind iterable key-value pairs to named parameters or single variables to question marks within query.
 
@@ -66,10 +88,6 @@ You may choose to write all queries as SQL files, but this is sometimes quite li
 // TODO: Question marks bound in order, passed into query function as variable arguments.
 
 // TODO: Use of `:orderBy` and `:limit`, and why these have been implemented by Gt and not PDO.
-
-## Query collections
-
-// TODO.
 
 ## Working with ResultSet objects
 
@@ -83,4 +101,11 @@ You may choose to write all queries as SQL files, but this is sometimes quite li
 
 // TODO: migration integrity hashes
 
+## SQL Builder
+
+You may choose to write all queries as SQL files, but this is sometimes quite limiting and can lead to repetitive queries. Instead, SQL can be represented in object oriented form using the SQL Builder.
+
+// TODO.
+
 [logic-class]: Page-Logic
+[wiki-sql-injection]: https://en.wikipedia.org/wiki/SQL_injection
