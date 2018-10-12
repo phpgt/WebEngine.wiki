@@ -55,11 +55,13 @@ public function go() {
 
 ### Database operation functions
 
-+ `fetch`
-+ `fetchAll`
-+ `insert`
-+ `update`
-+ `delete`
++ `fetch` - returns a `Row` object, or `null` if there is no row returned by the database when executing the provided query.
++ `fetchAll` - returns a `ResultSet` object, which is a representation of zero or more `Row` objects that match the provided query.
++ `insert` - returns an `int` of the number of affected rows.
++ `update` - returns an `int` of the number of affected rows.
++ `delete` - returns an `int` of the number of affected rows.
+
+There is also an `executeSql` function that makes it possible to pass in a string of SQL to execute, rather than the name of a query, however this is discouraged as it breaks the separation of concerns that a Page Logic and Query have.
 
 ## Query collections
 
