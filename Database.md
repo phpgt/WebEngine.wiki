@@ -84,6 +84,8 @@ public function go() {
 
 One benefit of working with query collections is that database access can be provided to other classes so that they only have access to a certain query collection, rather than the whole database. This promotes the object-oriented concept of encapsulation to the database layer, which typically doesn't work in an object-oriented manner.
 
+// TODO.
+
 ### Binding data parameters
 
 There are two mechanisms for binding data to parameters in your queries: named and ordered parameter binding. 
