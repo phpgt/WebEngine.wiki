@@ -41,13 +41,21 @@ You can connect to an existing database, or use database migrations to create a 
 
 ## Performing queries
 
-A reference to the Database object can only be made from a [Logic class][logic-class]. 
+A reference to the Database object can only be obtained from a [Logic class][logic-class], via `$this->database`. This allows you, the developer, to control which areas of the codebase have access to the database. Using QueryCollections further enhances your control over data, by allowing certain areas of the codebase to have access to only certain areas of the database. See the section on QueryConnections below.
 
-// TODO: database property of logic class
+To perform a query, a query file should be placed within the `query/` directory. For example `query/getArticleById.sql` can be called from a Logic class like this: 
 
-// TODO: Call queries organised by query collection (link to below section)
+```php
+public function go() {
+	$id = 123;
+	$row = $this->database->fetch("getArticleById", $id);
+	// Do something with $row.
+}
+```
 
-// TODO: Extending queries using SqlBuilder (link to below section)
+Rather than storing all queries directly inside the query directory, query files can be bundled together in directories called "Query Collections" which keeps things tidy, but also provides the benefit of passing classes reference to individual collections, rather than providing all classes access to the whole database. Read about Query Collections in the section below.
+
+You may choose to write all queries as SQL files, but this is sometimes quite limiting and can lead to repetitive queries. Instead, SQL can be represented in object oriented form using the SQL Builder. See below for more details.
 
 ### Binding data parameters
 
