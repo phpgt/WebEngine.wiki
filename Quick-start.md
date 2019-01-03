@@ -8,6 +8,8 @@ PHP.Gt relies on [Composer][composer] as the installation medium. Using Composer
 With Composer installed, run `composer global require phpgt/installer` to globally install the interface required for creating new WebEngine applications. This will make the `gt` command available to your terminal, which includes the helper commands required for creating new projects and running them.
 
 > For the `gt` command to be available globally, ensure that your `~/.composer/vendor/bin` directory is in your `PATH` (or on Windows, `C:\%HOMEPATH%\AppData\Roaming\Composer\vendor\bin`).
+>
+> See [[adding `gt` to your PATH]] for more information.
 
 Continue reading about the [[gt commands]].
 
