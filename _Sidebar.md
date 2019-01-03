@@ -62,4 +62,4 @@ Extra information
 + [[SCSS compilation]]
 + [[ES6 compilation]]
 + [[Rsync setup]]
-+ [[Adding `gt` to your PATH]]
++ [[Adding gt to your PATH]]
