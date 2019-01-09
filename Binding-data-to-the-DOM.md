@@ -89,37 +89,25 @@ The `data-bind` attribute of the `dd` element in the example above will set its 
 
 Assuming you have an iterable collection of data such as an array, dynamic lists can easily be built up by using `getTemplate` within loops.
 
-For example, having an array of items in a shopping list, the above `<ul>` element can have an `<li>` added for each element in the array:
+This style of dynamic templating is long-hand and can be improved as described in the following section. For a more in-depth background, see the [[DOM Templates]] documentation.
+
+As an example, having an array of items in a shopping list, a template element can be added to the document for each element in the array:
 
 ```php
 public function outputShoppingList() {
 	$shoppingList = ["Coffee", "Baked Beans", "Bread"];
 
 	foreach($shoppingList as $item) {
-		$li = $this->document->getTemplate("product");
-		$li->innerText = $item;
-		$li->insertTemplate();
+		$t = $this->document->getTemplate("product");
+		$t->innerText = $item;
+		$t->insertTemplate();
 	}
 }
 ```
 
-The outputting HTML will be as follows:
-
-```html
-<h1>Shopping list:</h1>
-
-<ul>
-	<li class="t-product">Coffee</li>
-	<li class="t-product">Baked Beans</li>
-	<li class="t-product">Bread</li>
-</ul>
-```
-
-This style of dynamic templating is described in the [[DOM Templates]] section.
-
 ### Dynamic lists with data binding
 
-Iterating over datasets manually and inserting templates in code is useful for only simple applications. In real world applications, the template element can be complex, with many children. Setting the data on the children manually can lead to tightly coupled code.
+Iterating over datasets manually and inserting templates in code like the example above is useful for only simple applications. In real world applications, the template element can be complex, with many children. Setting the data on the children manually can lead to tightly coupled code.
 
 Rather than iterating through the dataset manually yourself, the `bind` function can be used to **output a freshly cloned template element _per_ row of data**.
 
