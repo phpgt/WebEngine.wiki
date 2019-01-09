@@ -168,4 +168,10 @@ Will render:
 
 Note that because curly braces are discouraged as a template mechanism, this method is only possible to bind data within attribute values. To bind data to elements' text content, use the `data-bind:text` attribute, as described in the above sections.
 
+# Related documentation
+
+For a background on the dynamic page mechanism used throughout WebEngine, see the [[DOM Manipulation]] section.
+
+To learn more about the underlying templating functionality, see [[DOM Templates]].
+
 [html-lowercase-attributes]: https://html.spec.whatwg.org/multipage/dom.html#custom-data-attribute
