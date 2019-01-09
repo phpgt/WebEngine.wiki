@@ -115,6 +115,8 @@ The outputting HTML will be as follows:
 </ul>
 ```
 
+This style of dynamic templating is described in the [[DOM Templates]] section.
+
 ### Dynamic lists with data binding
 
 Iterating over datasets manually and inserting templates in code is useful for only simple applications. In real world applications, the template element can be complex, with many children. Setting the data on the children manually can lead to tightly coupled code.
