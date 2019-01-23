@@ -58,6 +58,7 @@ Extra information
 
 ### Setup guides
 
++ [[Language installation]]
 + [[Database setup]]
 + [[SCSS compilation]]
 + [[ES6 compilation]]
