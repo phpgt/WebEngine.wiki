@@ -55,6 +55,7 @@ Extra information
 
 + [[Distinct Logic Authority]]
 + [[SPA vs MPA]]
++ [[Updating parts of a page dynamically]]
 
 ### Setup guides
 
