@@ -1,20 +1,29 @@
 The recommended installation technique is to use Composer to globally install PHP.Gt and run a local development server. This approach is described in the [[quick start]] section.
 
-However, this technique may not be possible or preferable to all developers, so this section will explain how to install different environments for WebEngine development.
+However, that technique may not be possible or preferable to all developers, so this section will explain how to install different environments for WebEngine development.
 
-[Composer's autoloader][composer-autoloader] is required to load all the classes of WebEngine and your application, but can be utilised without global installation of Composer _or_ PHP.Gt. Follow the guide for your particular platform to get developing.
+[Composer's autoloader][composer-autoloader] is required to load all the classes of WebEngine and your application, but can be utilised without global installation of Composer _or_ PHP.Gt's installer. Follow the guide for your particular platform to get developing.
 
 ## General system requirements
 
-The system requirements to run a WebEngine application are very minimal: PHP 7.2 with `ext-xml` installed. All other requirements will be managed by Composer automatically. 
+The system requirements to run a WebEngine application are very minimal: PHP 7.2 with a few common extensions enabled. All other requirements will be managed by Composer automatically.
 
-With the basic system ready, WebEngine applications can be served. However, to fully utilise WebEngine there are more system requirements that will need to be installed prior to use:
+### Requirements
 
-+ `ext-curl` for performing Curl requests
-+ `ext-json` for dealing with JSON data
++ `ext-curl` curl_multi is used by php.gt/fetch to perform asynchronous HTTP requests
++ `ext-mbstring` to work with php.gt/dom, different character encodings must be handled
++ `ext-json` for outputting API Views
++ `ext-xml` for loading and working with DOM Documents
+
+### Optional system requirements 
+
++ `ext-fpm` if you are serving using Nginx or Apache
 + `ext-pdo` for connecting to databases - see [[Database setup]] for more information
-+ `ext-mysql` for connecting to MySQL databases - see [[Database setup]] for more information
-+ `ext-sqlite` for connecting to SQLite databases - see [[Database setup]] for more information
++ `ext-mysql` for connecting PDO to MySQL
++ `ext-sqlite` for connecting PDO to SQLite
+
+Non-PHP software:
+
 + `scss` for compiling Sass CSS - see [[SCSS compilation]] for more information
 + `webpack` with `babel` for compiling EcmaScript 6 - see [[ES6 compilation]] for more information
 + `rsync` for organising client-side assets - see [[Rsync setup]] for more information
@@ -27,8 +36,8 @@ First of all, your project needs to download WebEngine using Composer:
 
 + If Composer is installed globally, the `composer` command should be available from your terminal.
 + If Composer is not installed globally, you can download `composer.phar` into your project directory as described on the [Composer download page][composer-download].
-+ Run `composer require phpgt/webengine` (or `./composer.phar require phpgt/webengine` if you have used the Phar option) to install the dependencies into the project's `vendor/` directory.
-+ Once the dependencies are installed, run `./vendor/bin/gt-serve` and place some content within `page/index.html` to validate that you can view the response on http://localhost:8080.
++ Run `composer require phpgt/webengine` (or `php ./composer.phar require phpgt/webengine` if you have used the Phar option) to install the dependencies into the project's `vendor/` directory.
++ Once the dependencies are installed, run `php vendor/bin/serve` and place some content within `page/index.html` to validate that you can view the response on http://localhost:8080.
 
 Once you have a working installation, you can run the other [[gt commands]] to manage your project, in isolation from other software on your computer.
 
