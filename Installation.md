@@ -30,7 +30,7 @@ Non-PHP software:
 
 ## Running locally on Windows, Linux or Mac
 
-To serve your application, compile your client-side files and run your tests, you can use the [[gt-commands]] from the terminal. If PHP.Gt is installed globally, these are available from the `gt` command, but if global installation isn't possible for you, you can still run them from within your project's `vendor/bin` directory.
+To serve your application, compile your client-side files and run your tests, you can use the [[gt commands]] from the terminal. If PHP.Gt is installed globally, these are available from the `gt` command, but if global installation isn't possible for you, you can still run them from within your project's `vendor/bin` directory.
 
 First of all, your project needs to download WebEngine using Composer:
 
@@ -41,38 +41,51 @@ First of all, your project needs to download WebEngine using Composer:
 
 Once you have a working installation, you can run the other [[gt commands]] to manage your project, in isolation from other software on your computer.
 
-> PHP.Gt requires a modern PHP 7 interpreter to run. If you have a clashing version of PHP installed already, you can install and pass a different interpreter to composer. For example: `/usr/bin/php-7.2/php composer.phar require phpgt/webengine` for Unix systems, or `C:\etc\php\7.2\php.exe composer.phar require phpgt/webengine` On Windows.
+> PHP.Gt requires a modern PHP 7 interpreter to run. If you have a clashing version of PHP installed already, you can install and pass a different interpreter to composer. For example: `/usr/bin/php-7.2/php composer.phar require phpgt/webengine` for Unix systems, or `C:\etc\php\7.2\php.exe composer.phar require phpgt/webengine` On Windows. See [[PHP environment setup]] for more information
 
-### Running the PHP inbuilt server yourself
+### Using a web server (Nginx, Apache or PHP's inbuilt server)
 
-Since the release of PHP 5.4, [PHP comes bundled with its own development server][php-inbuilt-server], which can be run with the `php -S` flag.
+The [[request response lifecycle]] of WebEngine applications start at the webserver level and are all routed through the `go.php` script. For security, a nested `www/` directory is required as the document root. 
 
-The [[request response lifecycle]] of WebEngine applications start at the webserver level and are all routed through the `go.php` script. For security, a nested `www/` directory is required as the document root. Therefore, PHP's inbuilt server can be used to serve your WebEngine application with the following command:
-
-```bash
-php -S 0.0.0.0:8080 -t www/ vendor/phpgt/webengine/go.php
-```
-
-Note that you will still need to perform your own client-side compilation if required.
+Any web server software can be used to serve WebEngine applications. Setting up Nginx, Apache or PHP's built in server is explained in the [[web servers]] section.
 
 ### Compiling client-side assets yourself.
 
-// TODO.
+When running your application using the `gt run` command, a build watcher script is initiated that compiles SASS, ES6 and other client-side preprocessor languages, but when running your own server the client-side compilation has to be handled separately.
+
+One method of doing this is to run `gt build --watch` (or `vendor/bin/gt build --watch), which performs the inbuilt client-side build script and keeps it running on files as they change, which can be configured to work with your client-side tools of choice as described in the [[client-side assets]] section.
+
+Another method is to use your own tools, such as npm/gulp/grunt/etc. These can be configured yourself without getting in the way of WebEngine, as long as the compiled files always end up in the `www/` directory.
+
+The [[client-side assets]] section explains the process in more detail.
 
 ## Running from Docker
 
-// TODO.
+[Docker][docker] is a great tool for creating, deploying and running applications that have all of their infrastructure, tools, libraries and frameworks wrapped up in their own _Container_.
+
+Docker is similar to a Virtual Machine, but without the overhead of running an entire virtual operating system within your development computer.
+
+The process of running a WebEngine application in a fully containerised setup is described in the [[using Docker]] section.
 
 ## Running from a Virtual machine
 
+### Virtualbox
+
+[Virtualbox][virtualbox] is a tool for running entire virtualised operating systems within a host operating system. This allows you to configure local server environments without affecting the operating system on your physical computer.
+
+Using Virtualbox on its own to run WebEngine allows developers to set up their virtual operating system exactly how they want to, in case they have any particular preferences that don't match the automated routes.
+
+A guide to setting up Virtualbox for WebEngine development is in the [[using Virtualbox]] section.
+
 ### Vagrant
 
-// TODO.
+[Vagrant][vagrant] is a management tool for different types of virtual machine, including Virtualbox. It provides a scriptable and predictable way of setting up a machine.
 
-### Virtualbox / VMWare / other virtualisation
-
-// TODO: Follow local setup guide, but explain port forwarding, etc.
+A guide to setting up Virtualbox with Vagrant for WebEngine development is in the [[Using Vagrant]] section.
 
 [composer-autoloader]: https://getcomposer.org/doc/01-basic-usage.md#autoloading
 [composer-download]: https://getcomposer.org/download/
 [php-inbuilt-server]: http://php.net/manual/en/features.commandline.webserver.php
+[docker]: https://www.docker.com/
+[virtualbox]: https://www.virtualbox.org/
+[vagrant]: https://www.vagrantup.com/
