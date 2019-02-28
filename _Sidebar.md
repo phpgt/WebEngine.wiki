@@ -59,7 +59,7 @@ Extra information
 
 ### Setup guides
 
-+ [[Language installation]]
++ [[PHP environment setup]]
 + [[Database setup]]
 + [[SCSS compilation]]
 + [[ES6 compilation]]
