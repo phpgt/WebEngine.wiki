@@ -7,7 +7,7 @@ Introduction
 + [[Quick start]]
 + [[Installation]] ~
 + [[gt commands]] ~
-+ [[Blueprints]] *~
++ [[Blueprints]] ~
 
 Tutorials
 =========
