@@ -57,7 +57,7 @@ gt run
 
 In your simple project, `gt serve` and `gt run` will both do the same thing at the moment, and after executing either command you can view your application in your web browser at http://localhost:8080 .
 
-> Read more about [[running your application]] at [[gt commands]].
+> Read more about [[running your application]] and [[gt commands]].
 
 Accessing the application in a web browser
 ------------------------------------------
