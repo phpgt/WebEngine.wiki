@@ -62,9 +62,15 @@ In your simple project, `gt serve` and `gt run` will both do the same thing at t
 Accessing the application in a web browser
 ------------------------------------------
 
-// TODO: http://localhost:8080
+With a server running, your application is available at http://localhost:8080 -- there is no need to add the `/index.html` as this is inferred by WebEngine's router.
+
+Any HTML file you put inside the `page/` directory will be instantly accessible in a browser, without having to configure your own routes. For example, `page/about.html` will be served at http://localhost:8080/about and `page/team/the-boss.html` will be served at http://localhost:8080/team/the-boss.
+
+Notice that the .html suffix is removed in the browser. That allows the browser to request different Content-types, such as JSON or XML, using the same URIs. This is explained in [[API webservices]].
+
+Any HTML page can also have a PHP counterpart, which is where you write your page logic and create dynamic content. For example, `page/index.html` can be made dynamic in `page/index.php`.
 
 Next step: Adding dynamic content
 ---------------------------------
 
-// TODO: Link on to next tutorial.
+Move on to the next tutorial to learn how to change the static "Hello, World!" greeting so that it greets the user by their name: [_Hello, you!_ tutorial](hello-you-tutorial).
