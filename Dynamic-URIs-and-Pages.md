@@ -5,3 +5,27 @@ A special syntax can be used to indicate to the router that a part of the reques
 The Page View can be made dynamic by a adding [[Page Logic]] file at `page/blog/@year/@month/@day/@title.php`, which can be used to [bind the correct data to the document](binding-data-to-the-DOM) and handle 404 errors for non-matching content.
 
 Each part of the dynamic URI that is prefixed with an `@` symbol can be retrieved by the `dynamicPath` property of the PageLogic class. For example, in the URI `/blog/2009/08/04/example-blog-title`, `$this->dynamicPath->get("year")` would return `2009`, and `$this->dynamicPath->get("title")` would return `"example-blog-title"`.
+
+As with all Page Logic classes, the class namespace must relate to the path of the file so that it can be autoloaded correctly. For dynamic URIs, the following namespace and class name must be used:
+
+```php
+namespace App\Page\_DynamicDirectory;
+
+class _DynamicPage extends \Gt\Logic\Page {
+}
+```
+
+For the blog example above, we would have the following Page Logic class:
+
+```php
+namespace App\Page\Blog\_Year\_Month\_Day;
+
+class _TitlePage extends \Gt\Logic\Page {
+	public function go() {
+		$year = $this->dynamicPath->get("year");
+		$month = $this->dynamicPath->get("month");
+		$day = $this->dynamicPath->get("day");
+		$title = $this->dynamicPath->get("title");
+	}
+}
+```
