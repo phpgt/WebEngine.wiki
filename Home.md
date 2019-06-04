@@ -1,11 +1,7 @@
-<img align="right" src="https://raw.githubusercontent.com/BrightFlair/PHP.Gt/master/logo.png" alt="PHP.Gt logo" />
-
-Welcome to PHP.Gt WebEngine — an application development toolkit aimed at streamlining development and respecting web technologies.
-
-Web frameworks offer many features, but often come with steep learning curves or imposing rules. The motivation behind this project is the belief that what a framework can offer can be achieved by **eliminating code rather than adding more**.
-
 Introduction
 ============
+
+Web frameworks offer many features, but often come with steep learning curves or imposing rules. The motivation behind this project is the belief that what a framework can offer can be achieved by **eliminating code rather than adding more**. 
 
 The core concept behind the WebEngine is that **applications start static first**, the simplest application consisting of a single file at `page/index.html` ([[Hello World tutorial]]). 
 
