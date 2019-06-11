@@ -61,7 +61,6 @@ public function checkCurrentURI() {
 [psr7]: https://www.php-fig.org/psr/psr-7/
 [globals]: /Protected+globals
 [server-class]: https://github.com/PhpGt/Http/blob/master/src/Server.php
-[page-logic]: /Page+logic
-[page-view]: /Page+view
-[page-logic]: /Page+logic
+[page-logic]: Page-logic
+[page-view]: Page-view
 [router]: https://github.com/PhpGt/WebEngine/blob/master/src/Route/Router.php
