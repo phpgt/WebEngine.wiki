@@ -48,16 +48,15 @@ User guide
 + [[Build system]] *~
 + [[Coding styleguide]]
 
-Extra information
-=================
-
-### Further reading
+Further reading
+===============
 
 + [[Distinct Logic Authority]]
 + [[SPA vs MPA]]
 + [[Updating parts of a page dynamically]]
 
-### Setup guides
+Setup guides
+============
 
 + [[PHP environment setup]]
 + [[Database setup]]
