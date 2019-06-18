@@ -38,7 +38,7 @@ server {
 	}
 
 	location @webengine {
-		fastcgi_pass	unix:/var/run/php/php7.1-fpm.sock;
+		fastcgi_pass	unix:/var/run/php/php7.2-fpm.sock;
 		include		fastcgi_params;
 		fastcgi_param	SERVER_NAME $host;
 		fastcgi_param	SCRIPT_FILENAME /var/www/example/vendor/phpgt/webengine/go.php;
