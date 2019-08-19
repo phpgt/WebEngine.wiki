@@ -1,8 +1,46 @@
-The recommended installation technique is to use Composer to globally install PHP.Gt and run a local development server. This approach is described in the [[quick start]] section.
+The recommended installation technique is to use Composer to globally install PHP.Gt and run a local development server through the `gt` commands.
 
-However, that technique may not be possible or preferable to all developers, so this section will explain how to install different environments for WebEngine development.
+The automated installer will get your computer set up automatically and enable the `gt` commands in your terminal. It will explain what it is doing before each step. To run it, paste this into your Bash terminal:
 
-[Composer's autoloader][composer-autoloader] is required to load all the classes of WebEngine and your application, but can be utilised without global installation of Composer _or_ PHP.Gt's installer. Follow the guide for your particular platform to get developing.
+```
+curl https://install.php.gt | bash
+```
+
+> Important! Never run the automated installer on a production server. Piping a command from the internet into your bash prompt could be used by a malicious user as a vector of attack. Even on a development computer it is a good idea to inspect the install script before executing. You can do this in three steps:
+>
+> 1) wget https://install.php.gt -O install.sh
+> 2) less install.sh
+> 3) bash install.sh
+
+This technique may not be possible or preferable to all developers, so this section will explain different approaches to installing the WebEngine development environment.
+
+Manual global installation (for `gt` commands)
+----------------------------------------------
+
+Composer can be used to [globally require a package][composer-global], exposing the package's [bin commands][bin-commands] to the PATH.
+
+### 1. Install Composer
+
+On Debian-based Linux systems, you can install Composer using `apt install composer`. On Macintosh using Homebrew, you can install Composer using `brew install composer`.
+
+Without a package manager, installation instructions are provided on [Composer's installation page][composer-installation], which allow you to control how and where Composer is installed.
+
+### 2. Globally require PHP.Gt's installer
+
+Once Composer is installed on your system, run the command `composer require -g phpgt/installer` to download the installer repository to Composer's own directory (rather than the default behaviour of using the current directory).
+
+### 3. Adding Composer's bin directory to your PATH
+
+Assuming you have installed Composer somewhere like `~/.composer`, to get access to the `gt` command, you will need to add Composer's bin directory to your PATH environment variable.
+
+This can be achieved by placing `export PATH=~/.composer/vendor/bin:$PATH` as the last line of your `~/.bash_profile` (or `~/.bashrc`) files, for example. To learn more about adding directories to your PATH environment variable, check the documentation for your system.
+
+Once Composer's bin directory is in your PATH environment variable, you should be able to run `gt` commands. Typing `gt` on its own will show a list of all available commands.
+
+Manually installing per-project
+-------------------------------
+
+There is no requirement to use WebEngine through the `gt` commands - it can be required through Composer per project. You won't get the convenience scripts of creating, releasing or deploying projects automatically from the terminal, but no functionality is lost doing it this way.
 
 ## General system requirements
 
@@ -83,6 +121,9 @@ A guide to setting up Virtualbox for WebEngine development is in the [[using Vir
 
 A guide to setting up Virtualbox with Vagrant for WebEngine development is in the [[Using Vagrant]] section.
 
+[composer-global]: https://getcomposer.org/doc/03-cli.md#global
+[bin-commands]: https://getcomposer.org/doc/articles/vendor-binaries.md
+[composer-installation]: https://getcomposer.org/doc/00-intro.md
 [composer-autoloader]: https://getcomposer.org/doc/01-basic-usage.md#autoloading
 [composer-download]: https://getcomposer.org/download/
 [php-inbuilt-server]: http://php.net/manual/en/features.commandline.webserver.php
