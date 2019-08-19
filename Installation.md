@@ -142,7 +142,7 @@ A guide to setting up Virtualbox with Vagrant for WebEngine development is in th
 [composer-installation]: https://getcomposer.org/doc/00-intro.md
 [composer-autoloader]: https://getcomposer.org/doc/01-basic-usage.md#autoloading
 [composer-download]: https://getcomposer.org/download/
-[config]: configuration
+[config]: Configuration
 [php-inbuilt-server]: http://php.net/manual/en/features.commandline.webserver.php
 [docker]: https://www.docker.com/
 [virtualbox]: https://www.virtualbox.org/
