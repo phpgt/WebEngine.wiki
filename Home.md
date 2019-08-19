@@ -1,7 +1,9 @@
 Introduction
 ============
 
-Web frameworks offer many features, but often come with steep learning curves or imposing rules. The motivation behind this project is the belief that what a framework can offer can be achieved by **eliminating code rather than adding more**. 
+Web frameworks offer many features, but often come with steep learning curves or imposing rules. The motivation behind WebEngine is the belief that what a framework can offer can be achieved by **eliminating code rather than adding more**. 
+
+WebEngine is a combination of all the [PHP.Gt repositories][phpgt-repos]
 
 The core concept behind the WebEngine is that **applications start static first**, the simplest application consisting of a single file at `page/index.html` ([[Hello World tutorial]]). 
 
@@ -49,3 +51,5 @@ Help & Support
 Use [Stack Overflow](https://stackoverflow.com/questions/tagged/webengine) to get help with technical issues. Tag your question with `webengine` and a developer will be alerted to answer your question as soon as possible.
 
 Report bugs and suggest features on the [Github issue tracker](https://github.com/PhpGt/WebEngine/issues).
+
+[phpgt-repos]: https://github.com/PhpGt
