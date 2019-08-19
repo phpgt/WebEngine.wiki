@@ -34,7 +34,7 @@ It's a good idea to pick a directory on your computer to put all your coding pro
 Let's assume you want to use the `~/Code/Tutorials` directory to use for your test projects like this. In your terminal, go to that directory and execute the following command:
 
 ```
-`gt create first-webengine-app`
+gt create first-webengine-app
 ```
 
 This will create a new project directory called `first-webengine-app` and download and install any necessary dependencies of WebEngine. Once it's complete, you can open your favourite code editor and start hacking!
