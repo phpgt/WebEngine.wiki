@@ -16,7 +16,11 @@ Installing WebEngine
 
 Other installation methods are documented in [[Installation]], but if you are able to use the automated installer, you can use it to set up Composer to create new WebEngine applications very quickly.
 
-The automated installer will get your computer set up automatically and enable the `gt` commands in your terminal. It will explain what it is doing before each step. To run it, paste this into your Bash terminal: `curl https://install.php.gt | bash`.
+The automated installer will get your computer set up automatically and enable the `gt` commands in your terminal. It will explain what it is doing before each step. To run it, paste this into your Bash terminal:
+
+```
+curl https://install.php.gt | bash
+```
 
 > Important! Never run the automated installer on a production server. Piping a command from the internet into your bash prompt could be used by a malicious user as a vector of attack. Even on a development computer it is a good idea to inspect the install script before executing. You can do this in three steps:
 >
