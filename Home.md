@@ -3,11 +3,11 @@ Introduction
 
 Web frameworks offer many features, but often come with steep learning curves or imposing rules. The motivation behind WebEngine is the belief that what a framework can offer can be achieved by **eliminating code rather than adding more**. 
 
-WebEngine is a combination of all the [PHP.Gt repositories][phpgt-repos]
+It's possible to use any of the [PHP.Gt repositories][phpgt-repos] in your own PHP projects, but WebEngine is a combination of all the repositories within one self-contained toolkit, ready to go with very minimal setup.
 
-The core concept behind the WebEngine is that **applications start static first**, the simplest application consisting of a single file at `page/index.html` ([[Hello World tutorial]]). 
+The core concept behind WebEngine is that **applications start static first**, the simplest application consisting of a single file at `page/index.html` ([[Hello World tutorial]]).
 
-A clean separation of concerns is promoted as described in [[application architecture]], so that the business logic can be written and maintained separately to the page logic.
+A clean separation of concerns is promoted, as described in [[application architecture]], so that the business logic, page logic and any client side code can be written and maintained separately.
 
 When a page is ready to be made dynamic, PHP files can be added with the same name as their HTML counterparts; `index.html` is powered by `index.php`, `about.html` is powered by `about.php`, etc. Read more about the relationship between [[Page View]] and [[Page Logic]]. Dynamic pages are made possible by [[binding data to the DOM]].
 
@@ -34,7 +34,7 @@ Separate areas of concern:
 + [[Page View]] - the representation of a page or template, in HTML.
 + [[Page Logic]] - the business logic that makes Views dynamic, in PHP.
 + [[Database]] - the database queries, in SQL.
-+ [[Service View and Logic]] - the same concept as Page View/Logic, but for building webservice requests rather than pages, in JSON/XML.
++ [[Service View and Logic]] - the same concept as Page View/Logic, but for building JSON/XML webservice requests rather than HTML pages.
 + [[Class]] - the separate areas of functionality that build up your application's logic, in PHP.
 + [[Client side assets]] - the source code for pages' JavaScript and CSS (or preprocessors).
 
