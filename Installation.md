@@ -42,7 +42,23 @@ Manually installing per-project
 
 There is no requirement to use WebEngine through the `gt` commands - it can be required through Composer per project. You won't get the convenience scripts of creating, releasing or deploying projects automatically from the terminal, but no functionality is lost doing it this way.
 
-## General system requirements
+### 1) Require phpgt/webengine
+
+In a new project directory, run `composer require phpgt/webengine`, or add the following block to your `composer.json` file:
+
+```json
+"require": {
+	"phpgt/webengine": "3.*"
+}
+```
+
+### 2) Configure your project
+
+You can control a lot of the internal mechanisms of WebEngine by adding lines to the `config.ini` file. This is optional, but you may want to develop your application in its own namespace named something other than `App` which is default. Read about [configuring your project][config]
+
+
+General system requirements
+---------------------------
 
 The system requirements to run a WebEngine application are very minimal: PHP 7.2 with a few common extensions enabled. All other requirements will be managed by Composer automatically.
 
@@ -126,6 +142,7 @@ A guide to setting up Virtualbox with Vagrant for WebEngine development is in th
 [composer-installation]: https://getcomposer.org/doc/00-intro.md
 [composer-autoloader]: https://getcomposer.org/doc/01-basic-usage.md#autoloading
 [composer-download]: https://getcomposer.org/download/
+[config]: configuration
 [php-inbuilt-server]: http://php.net/manual/en/features.commandline.webserver.php
 [docker]: https://www.docker.com/
 [virtualbox]: https://www.virtualbox.org/
