@@ -14,11 +14,15 @@ Then run `gt run` from the project root and visit http://localhost:8080 to see y
 Installing WebEngine
 --------------------
 
-Other installation methods are documented in [[Installation]], but if you are able to use the automated installer, you can use Composer to create new WebEngine applications very quickly.
+Other installation methods are documented in [[Installation]], but if you are able to use the automated installer, you can use it to set up Composer to create new WebEngine applications very quickly.
 
-If you have not got PHP or Composer installed, you will need to do that first -- check the [[PHP environment setup]] section for a guide on how to do this.
+The automated installer will get your computer set up automatically, but it will explain what it is doing before each step. To run it, paste this into your Bash terminal: `curl https://php.gt/install | bash`.
 
-Once you have Composer set up, and can type `composer` from the terminal, run the command `composer --global require phpgt/installer`. This installs the _Installer_ repository for you globally, making the `gt` command available in your terminal. After running the command and `gt` is still not available, double check you have added the Composer's bin directory to your PATH environment variable, as described in [[Adding `gt` to your PATH]].
+> Important! Never run the automated installer on a production system. Piping a command from the internet into your bash prompt could be used by a malicious user as a vector of attack. Even on a development computer it is a good idea to inspect the install script before executing. You can do this in three steps:
+>
+> 1) wget https://php.gt/install
+> 2) less install
+> 3) bash install
 
 Once you can type `gt` to get a list of available commands, you're ready to go.
 
