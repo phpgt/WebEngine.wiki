@@ -24,9 +24,9 @@ curl https://install.php.gt | bash
 
 > Important! Never run the automated installer on a production server. Piping a command from the internet into your bash prompt could be used by a malicious user as a vector of attack. Even on a development computer it is a good idea to inspect the install script before executing. You can do this in three steps:
 >
-> 1) wget https://php.gt/install
-> 2) less install
-> 3) bash install
+> 1) wget https://install.php.gt -O install.sh
+> 2) less install.sh
+> 3) bash install.sh
 
 Once you can type `gt` to get a list of available commands, you're ready to go.
 
