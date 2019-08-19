@@ -3,17 +3,22 @@ Install
 
 For alternative installation instructions, see the [[installation]] page.
 
-PHP.Gt relies on [Composer][composer] as the installation medium. Using Composer ensures you have the correct versions of PHP and extensions installed.
+Automated installer
+-------------------
 
-With Composer installed, run `composer global require phpgt/installer` to globally install the interface required for creating new WebEngine applications. This will make the `gt` command available to your terminal, which includes the helper commands required for creating new projects and running them.
+The automated installer will get your computer set up automatically and enable the `gt` commands in your terminal. It will explain what it is doing before each step. To run it, paste this into your Bash terminal:
 
-For information on how to install Composer, see the [[installation]] page.
+```
+curl https://install.php.gt | bash
+```
 
-> For the `gt` command to be available globally, ensure that your `~/.config/composer/vendor/bin` directory is in your `PATH` (or on Windows, `C:\%HOMEPATH%\AppData\Roaming\Composer\vendor\bin`).
+> Important! Never run the automated installer on a production server. Piping a command from the internet into your bash prompt could be used by a malicious user as a vector of attack. Even on a development computer it is a good idea to inspect the install script before executing. You can do this in three steps:
 >
-> See [[adding gt to your PATH]] for more information.
+> 1) wget https://php.gt/install
+> 2) less install
+> 3) bash install
 
-Continue reading about the [[gt commands]].
+Once you can type `gt` to get a list of available commands, you're ready to go.
 
 Create new project
 ==================
@@ -25,7 +30,7 @@ For example: `gt create MyBlog --blueprint blog` will create a new WebEngine app
 Read more about [[Blueprints]].
 
 Run your project
-================
+----------------
 
 When you have a project created, the `gt run` command runs a local server available at http://localhost:8080 by default. The run command concurrently runs the client-side build scripts and cron scripts, which are necessary for serving your application locally with full functionality.
 
