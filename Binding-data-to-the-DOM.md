@@ -92,7 +92,29 @@ Provided by DOMTemplate, there are various bind functions made available on DOM 
 
 ## `bindKeyValue` function
 
-// TODO.
+This is the simplest of the bind functions. It is available on any element, including the document itself. Calling the function will bind the value to the DOM with a matching key as many times as it appears within the tree.
+
+The simplest example is binding a single key-value pair to a single element in the DOM:
+
+HTML:
+
+```html
+<h1>Welcome, <span data-bind:text="name">yourname</span></h1>
+``
+
+PHP:
+
+```php
+$document->querySelector("h1")->bindKeyValue("name", "Alice");
+```
+
+Rendered output:
+
+```html
+<h1>Welcome, <span>Alice</span></h1>
+```
+
+If there are any matching `data-bind` attributes present on any children of the referenced Element, the binding will be made on those elements too. Nothing happens if `bindKeyValue` is called on an Element that doesn't contain any matching `data-bind` elements.
 
 ## `bindData` function
 
