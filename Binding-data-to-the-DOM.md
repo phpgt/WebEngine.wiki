@@ -2,11 +2,11 @@
 
 ## Binding data to placeholder elements
 
-Using standard DOM properties such as setting elements' `innerText` or `value`, it's possible to output data from PHP to the HTML without having to echo strings of HTML.
+Thanks to the power of having the DOM to hand on the server, it's possible to output data from PHP into the HTML without having to echo strings of HTML. Using standard [[DOM manipulation]], you can achieve this by setting Element properties such as `innerText` or `value`, for example.
 
-However, manipulating the DOM directly can lead to tightly coupled code, meaning that your PHP code may break if the HTML is altered at a later date. A better way to bind data to an element is to use the `data-bind` attribute on the element in the HTML.
+However, manipulating the DOM directly can lead to tightly coupled code, meaning that your PHP code may break if the HTML is altered at a later date. A better way to bind data to an element is to use the `data-bind` attribute on the element in the HTML, as described in this section.
 
-Any element that you wish to output dynamic data to can have the `data-bind` attribute added. The syntax of this attribute is the following:
+Any element that you wish to output dynamic data to can have the `data-bind` attribute added to it. The syntax of this attribute is the following:
 
 `data-bind:x=y`, where `x` is the property of the element to bind to, and `y` is the key of the data to bind with.
 
@@ -28,7 +28,7 @@ public function outputTitleAndContent() {
 		"content" => "It's quite simple really",
 	];
 
-	$this->document->getElementById("output")->bind($data);
+	$this->document->getElementById("output")->bindData($data);
 }
 ```
 
@@ -55,21 +55,6 @@ The following properties are handled specially:
 
 All other properties provided to the `data-bind` attribute will be set as element attributes. Other `data-*` attributes can be set. For example: `<div data-bind:data-example="name"></div>`.
 
-#### Optional keys
-
-By default, PHP will throw a `BoundDataNotSetException` exception if a named key does not exist in the dataset, but it is possible to mark the key as optional by prefixing it with the `?` character. If an optional data key does not exist in the bound data, its property will remain unchanged, allowing the default value to be defined in the HTML source.
-
-Example:
-
-```html
-<h1 data-bind:text="title">Page title</h1>
-<h2 data-bind:text="?category">No category</h2>
-```
-
-When binding data to the above HTML, the `title` key is required and will throw a `BoundDataNotSetException` if there is no matching `title` value provided in the bound data.
-
-The `category` key is prefixed with a question mark, indicating that it is optional. If there is no matching `category` value provided in the bound data, the text of the element will remain unchanged, leaving the words "No category".
-
 #### Using another attribute value as the data's key
 
 It's possible to use the value of another attribute on the element as the data key. This is achieved by prefixing the attribute' name within the `data-bind` attribute with the `@` character. This is useful to prevent repetitive code when there is a direct link between one attribute's value and the data. A common usage for this is when the `id` attribute of an element is also the key of the data you wish to bind.
@@ -80,12 +65,42 @@ Example:
 <dl>
 	<dt>Employee ID</dt>
 	<dd id="emp-id" data-bind:text="@id">000</dd>
+	<dt>Employee name</dt>
+	<dd id="emp-name" data-bind:text="@id">Name</dd>
 </dl>
 ```
 
-The `data-bind` attribute of the `dd` element in the example above will set its key to the value of the `id` attribute, indicated by the `@` prefix. The text of the `dd` element will be set to the value of the `emp-id` key in this case.
+The `data-bind` attribute of the `dd` elements in the example above will set their key to the value of the `id` attributes, indicated by the `@` prefix. The text of the `dd` elements will be set to the value of the `emp-id` and `emp-name` keys in this case.
 
-## Outputting template elements for each row of data
+Example data:
+
+```php
+$element->bindData([
+	"emp-id" => 123,
+	"emp-name" => "Mr. Example",
+]);
+```
+
+## Bind functions
+
+Provided by DOMTemplate, there are various bind functions made available on DOM Elements. You can call these methods on any Element, including the Document itself.
+
++ `bindKeyValue(string $key, string $value)` - injects `$value` anywhere in the DOM subtree where `$key` is used as the `data-bind` attribute.
++ `bindData($data)` - Calls `bindKeyValue` for every keyp/property exposed on `$data`. The `$data` variable can be either an associative array, an object with public properties, or an object that implements `BindDataGetter` or `BindDataMapper`.
++ `bindList(iterable $list)` - Clone a template element for every iteration in the `$list`, binding the sub-children with data from each iteration.
++ `bindNestedList(iterable $list)` - Works in the same way as `bindList`, but allows multiple child-lists per cloned Element.
+
+## `bindKeyValue` function
+
+// TODO.
+
+## `bindData` function
+
+// TODO.
+
+## `bindList` function
+
+### Manually outputting template elements for each row of data
 
 Assuming you have an iterable collection of data such as an array, dynamic lists can easily be built up by using `getTemplate` within loops.
 
@@ -109,7 +124,7 @@ public function outputShoppingList() {
 
 Iterating over datasets manually and inserting templates in code like the example above is useful for only simple applications. In real world applications, the template element can be complex, with many children. Setting the data on the children manually can lead to tightly coupled code.
 
-Rather than iterating through the dataset manually yourself, the `bind` function can be used to **output a freshly cloned template element _per_ row of data**.
+Rather than iterating through the dataset manually yourself, the `bindList` function can be used to **output a freshly cloned template element _per_ row of data**.
 
 To indicate that a template element should represent a single row of data, apply the `data-template` attribute on the element without any value.
 
@@ -123,40 +138,48 @@ Example of a more advanced template:
 		<img data-bind:src="photo" data-bind:alt="name" />
 		<h1 data-bind:text="name">Employee name</h1>
 		<h2 data-bind:text="department">Department name</h2>
-		<a data-bind:href="profile-link">View profile</a>
 	</li>
 </ul>
 ```
 
 ```php
 public function outputEmployees() {
-	$allEmployees = $this->database->fetchAll("employees/getAll");
+	$allEmployees = [
+		["name" => "Abigail Adams", "photo" => "abi.jpg", "department" => "Marketing"],
+		["name" => "Barry Benson", "photo" => "baz.jpg", "department" => "HR"],
+		["name" => "Charlie Cobsworth", "photo" => "char.jpg", "department" => "Telesales"],
+		["name" => "Doris Day", "photo" => "dorris.jpg", "department" => "Software development"],
+	];
 
 	$outputTo = $this->document->getElementById("emp-list");
 	$outputTo->bind($allEmployees);
 }
 ```
 
-The above PHP code will clone and insert a new `li` element for every row in the `$allEmployees` dataset, automatically binding the data on the cloned elements.
+The above PHP code will clone and insert four new `li` element (for every row in the `$allEmployees` dataset), automatically binding the data on the cloned elements.
+
+In a real-world example, the dataset will come from a data source such as a [[database]], or through a Data Repository using the [[Repository-Entity pattern]].
+
+## `bindNestedList` function
+
+// TODO.
 
 ## Binding data within attributes using `{curly braces}`
 
-Using the `data-bind` attribute is limited to setting the property value of an element with the data provided to the `bind` function. Properties can't be concatenated or spliced using this method. 
+Using the `data-bind` attribute is limited to setting the property value of an element with the data provided to one of the `bind` functions. Properties can't be concatenated or spliced using this method.
 
-Using placeholders in attribute values makes it possible to bind data _within_ the pre-written attributes. This is useful when a long or complicated value simply requires a single value replacing, such as a link containing an ID.
+Using placeholders in attribute values makes it possible to bind data _within_ the pre-written attributes. This is useful when a long or complicated value simply requires a single value replacing, such as a link containing an ID. To enable placeholder binding, add the `data-bind-parameters` attribute to the element with the placeholder(s).
 
 Example:
 
 ```html
-<a id="user-profile" href="/user/{id}/profile">User profile</a>
+<a id="user-profile" href="/user/{id}/profile" data-bind-parameters>User profile</a>
 ```
 
 ```php
 public function setUserProfileId() {
 	$profileLink = $this->document->getElementById("user-profile");
-	$profileLink->bind([
-		"id" => 12345
-	]);
+	$profileLink->bindKeyValue("id", 12345);
 }
 ```
 
@@ -167,6 +190,16 @@ Will render:
 ```
 
 Note that because curly braces are discouraged as a template mechanism, this method is only possible to bind data within attribute values. To bind data to elements' text content, use the `data-bind:text` attribute, as described in the above sections.
+
+### Binding objects to the DOM
+
+// assoc arrays can be bound, so can object properties.
+
+// BindDataGetter and BindDataMapper interfaces.
+
+// This is useful for Entity objects as described in the [[Repository-Entity pattern]] section.
+
+If data needs to be manipulated before binding to an element, objects can be used to represent each row of a result set, and special bind functions can be used to get elements' bind data. See below
 
 # Related documentation
 
