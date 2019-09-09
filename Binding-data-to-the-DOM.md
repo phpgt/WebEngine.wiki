@@ -100,35 +100,13 @@ Provided by DOMTemplate, there are various bind functions made available on DOM 
 
 ## `bindList` function
 
-### Manually outputting template elements for each row of data
+The `bindList` function is used to **output a freshly cloned template element _per_ row of data**. The single parameter passed to the function should be an iterable object such as an array.
 
-Assuming you have an iterable collection of data such as an array, dynamic lists can easily be built up by using `getTemplate` within loops.
+Each iteration should return a bindable object - the same type of object that can be passed to `bindData` (see above for details).
 
-This style of dynamic templating is long-hand and can be improved as described in the following section. For a more in-depth background, see the [[DOM Templates]] documentation.
+Within the source HTML, to indicate that a particular element should be used to represent a single row of data, apply the `data-template` attribute on the element without any value.
 
-As an example, having an array of items in a shopping list, a template element can be added to the document for each element in the array:
-
-```php
-public function outputShoppingList() {
-	$shoppingList = ["Coffee", "Baked Beans", "Bread"];
-
-	foreach($shoppingList as $item) {
-		$t = $this->document->getTemplate("product");
-		$t->innerText = $item;
-		$t->insertTemplate();
-	}
-}
-```
-
-### Dynamic lists with data binding
-
-Iterating over datasets manually and inserting templates in code like the example above is useful for only simple applications. In real world applications, the template element can be complex, with many children. Setting the data on the children manually can lead to tightly coupled code.
-
-Rather than iterating through the dataset manually yourself, the `bindList` function can be used to **output a freshly cloned template element _per_ row of data**.
-
-To indicate that a template element should represent a single row of data, apply the `data-template` attribute on the element without any value.
-
-Example of a more advanced template:
+Example (the `li` element represents each iteration of data):
 
 ```html
 <h1>Employee list:</h1>
@@ -148,7 +126,7 @@ public function outputEmployees() {
 		["name" => "Abigail Adams", "photo" => "abi.jpg", "department" => "Marketing"],
 		["name" => "Barry Benson", "photo" => "baz.jpg", "department" => "HR"],
 		["name" => "Charlie Cobsworth", "photo" => "char.jpg", "department" => "Telesales"],
-		["name" => "Doris Day", "photo" => "dorris.jpg", "department" => "Software development"],
+		["name" => "Doris Day", "photo" => "doris.jpg", "department" => "Software development"],
 	];
 
 	$outputTo = $this->document->getElementById("emp-list");
@@ -156,7 +134,7 @@ public function outputEmployees() {
 }
 ```
 
-The above PHP code will clone and insert four new `li` element (for every row in the `$allEmployees` dataset), automatically binding the data on the cloned elements.
+The above PHP code will clone and insert four new `li` element (one for every row in the `$allEmployees` dataset), automatically binding the data on the cloned elements.
 
 In a real-world example, the dataset will come from a data source such as a [[database]], or through a Data Repository using the [[Repository-Entity pattern]].
 
