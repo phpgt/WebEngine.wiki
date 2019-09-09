@@ -51,6 +51,7 @@ Further reading
 + [[Distinct Logic Authority]]
 + [[SPA vs MPA]]
 + [[Updating parts of a page dynamically]]
++ [[Repository-Entity Pattern]]
 
 Setup guides
 ============
