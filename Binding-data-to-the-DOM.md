@@ -2,7 +2,7 @@
 
 ## Binding data to placeholder elements
 
-Thanks to the power of having the DOM to hand on the server, it's possible to output data from PHP into the HTML without having to echo strings of HTML. Using standard [[DOM manipulation]], you can achieve this by setting Element properties such as `innerText` or `value`, for example.
+Thanks to the power of having the DOM to hand on the server, it's possible to set the content of HTML elements from PHP without having to echo strings of HTML directly. Using standard [[DOM manipulation]], you can achieve this by setting Element properties such as `innerText` or `value`, for example.
 
 However, manipulating the DOM directly can lead to tightly coupled code, meaning that your PHP code may break if the HTML is altered at a later date. A better way to bind data to an element is to use the `data-bind` attribute on the element in the HTML, as described in this section.
 
@@ -53,7 +53,7 @@ The following properties are handled specially:
 + `html` - sets the element's `innerHTML`
 + `value` - sets the element's `nodeValue`, which has different behaviour for different types of element (setting a value on `<select>` or `<input type='radio' />` elements will select the matching option)
 
-All other properties provided to the `data-bind` attribute will be set as element attributes. Other `data-*` attributes can be set. For example: `<div data-bind:data-example="name"></div>`.
+All other properties provided to the `data-bind` attribute will be set as element attributes. For example, `data-bind:src="imageSrc"`, `data-bind:alt="altText"`, etc. Other `data-*` attributes can be set. For example: `<div data-bind:data-example="keyname"></div>` will add a `data-example` attribute with the value of the `keyname` key.
 
 #### Using another attribute value as the data's key
 
@@ -86,7 +86,7 @@ $element->bindData([
 Provided by DOMTemplate, there are various bind functions made available on DOM Elements. You can call these methods on any Element, including the Document itself.
 
 + `bindKeyValue(string $key, string $value)` - injects `$value` anywhere in the DOM subtree where `$key` is used as the `data-bind` attribute.
-+ `bindData($data)` - Calls `bindKeyValue` for every keyp/property exposed on `$data`. The `$data` variable can be either an associative array, an object with public properties, or an object that implements `BindDataGetter` or `BindDataMapper`.
++ `bindData($data)` - Calls `bindKeyValue` for every key/property exposed on `$data`. The `$data` variable can be either an associative array, an object with public properties, or an object that implements `BindDataGetter` or `BindDataMapper`.
 + `bindList(iterable $list)` - Clone a template element for every iteration in the `$list`, binding the sub-children with data from each iteration.
 + `bindNestedList(iterable $list)` - Works in the same way as `bindList`, but allows multiple child-lists per cloned Element.
 
@@ -100,7 +100,7 @@ HTML:
 
 ```html
 <h1>Welcome, <span data-bind:text="name">yourname</span></h1>
-``
+```
 
 PHP:
 
