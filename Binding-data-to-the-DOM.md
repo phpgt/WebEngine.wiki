@@ -114,9 +114,34 @@ Rendered output:
 <h1>Welcome, <span>Alice</span></h1>
 ```
 
-If there are any matching `data-bind` attributes present on any children of the referenced Element, the binding will be made on those elements too. Nothing happens if `bindKeyValue` is called on an Element that doesn't contain any matching `data-bind` elements.
+In the above example, notice how the element that is referenced in PHP is the `h1`, but the actual binding is done on the child `span` element. If there are any matching `data-bind` attributes present on _any_ children of the referenced Element, the binding will be made on those elements too. Nothing happens if `bindKeyValue` is called on an Element that doesn't contain any matching `data-bind` elements.
 
 ## `bindData` function
+
+Binding per key-value pair can get repetitive. The `bindData` function allows binding a whole dataset at once. The dataset can be an associative array, an object with public properties exposed, or an object that implements the `BindDataGetter` or `BindDataMapper` interfaces.
+
+### Binding an associative array
+
+The ease of working with associative arrays is one of the main powers of getting stuff done in PHP. Pass an associative array to the `bindData` function, and every key-value-pair will be passed to the `bindKeyValue` function in one operation.
+
+Example PHP:
+
+```php
+$element = $document->querySelector("div.output");
+$element->bindData([
+	"name" => "Audrey",
+	"nationality" => "British",
+	"dob" => "1929-05-04",
+]);
+```
+
+Note that any keys that exist in the associative array that do not have any elements to bind to will be skipped, just as they are ignored when using `bindKeyValue`.
+
+## Binding an object with public properties
+
+// TODO.
+
+### Binding an object that implements `BindDataGetter` or `BindDataMapper`
 
 // TODO.
 
