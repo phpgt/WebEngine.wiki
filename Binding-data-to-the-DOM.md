@@ -139,11 +139,35 @@ Note that any keys that exist in the associative array that do not have any elem
 
 ## Binding an object with public properties
 
-// TODO.
+Just like passing in an associative array of key-values, `bindData` accepts an object with public properties for its key-value pairs. The function accepts any type of object and by default will only look at public properties of the same name as the bind key that is referenced in the HTML.
+
+Example PHP:
+
+```php
+$object = new StdClass();
+$object->name = "Audrey";
+$object->nationality = "British";
+$object->dob = "1929-05-04";
+
+$element = $document->querySelector("div.output");
+$element->bindData($object);
+```
+
+The above example has exactly the same effect as the example using an associative array, but the object in this case could be a class from within your application containing other functionality. 
+
+It is possible to use magic methods to define custom behaviour when getting the property value of an object, but magic methods often lead to less readable code that is more difficult to maintain. If custom behaviour is required, the `BindDataGetter` or `BindDataMapper` interfaces can help keep code clean and readable.
 
 ### Binding an object that implements `BindDataGetter` or `BindDataMapper`
 
-// TODO.
+Passing an object with public properties to `bindData` is only really useful when the object is a data object, A.K.A. [plain old PHP object (POPO)](https://stackoverflow.com/questions/41188002/what-does-the-term-plain-old-php-object-popo-exactly-mean).
+
+A common programming design pattern is to use "Model" or "Entity" objects to represent data from a database and provide custom business logic. These objects will typically expose functionality specific to the area of the system they represent, and by implementing either the `BindDataGetter` or `BindDataMapper` interfaces, those same objects can also be used to bind data to the page.
+
+The `BindDataMapper` interface specifies a single function to implement, `bindDataMap`, which must return an iterable object such as an associative array that describes the key-value-pairs required to bind the object's data to the document. The return value of the `bindDataMap` function is passed directly to the `bindData` function of the bind element, so can be of any type that is allowed in that context.
+
+The `BindDataGetter` interface doesn't specify any particular functions to implement, but instead it tells the data binder to handle the object differently. When an element defines a bind key, such as `<span data-bind:text="fullName">Person Name</span>`, the data binder looks for a function called `bindFullName()` on the object, and calls it to get the data value to bind.
+
+A complete example of this can be seen in the [[Address book tutorial]].
 
 ## `bindList` function
 
