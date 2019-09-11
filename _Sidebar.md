@@ -12,7 +12,7 @@ Tutorials
 + [Hello, World!](hello-world-tutorial)
 + [Hello, You!](hello-you-tutorial)
 + [Todo list](todo-list-tutorial)
-+ [Collaboration tool](collaboration-tool-tutorial)
++ [Address book](address-book-tutorial)
 + [Twitter clone](twitter-clone-tutorial)
 + [Chat app](chat-app-tutorial)
 
