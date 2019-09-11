@@ -163,9 +163,76 @@ Passing an object with public properties to `bindData` is only really useful whe
 
 A common programming design pattern is to use "Model" or "Entity" objects to represent data from a database and provide custom business logic. These objects will typically expose functionality specific to the area of the system they represent, and by implementing either the `BindDataGetter` or `BindDataMapper` interfaces, those same objects can also be used to bind data to the page.
 
-The `BindDataMapper` interface specifies a single function to implement, `bindDataMap`, which must return an iterable object such as an associative array that describes the key-value-pairs required to bind the object's data to the document. The return value of the `bindDataMap` function is passed directly to the `bindData` function of the bind element, so can be of any type that is allowed in that context.
+The `BindDataMapper` interface specifies a single function to implement, `bindDataMap`, which must return an iterable object such as an associative array that describes the key-value-pairs required to bind the object's data to the document. The return value of the `bindDataMap` function is passed directly back into to the `bindData` function of the bind element, so can be of any type that is allowed in this context.
+
+Example PHP showing `BindDataMapper` usage:
+
+```php
+class Customer extends Model implements BindDataMapper {
+	private $id;
+	private $forename;
+	private $surname;
+
+	public function __construct(int $id, string $forename, string $surname) {
+		$this->id = $id;
+		$this->forename = $forename;
+		$this->surname = $surname;
+	}
+
+// The object can have any number of functions and properties, 
+// without affecting the bind characteristics.
+
+	public function getId():int {
+		return $this->id;
+	}
+
+// The interface requires the implementation of bindDataMap function,
+// which must return the bindable data in an associative array:
+
+	public function bindDataMap():array {
+		return [
+			"fullName" => $this->forename . " " . $this->surname,
+			"customerCode" => $this->id . substr($this->surname, 0, 2);
+		];
+	}
+}
+```
+
 
 The `BindDataGetter` interface doesn't specify any particular functions to implement, but instead it tells the data binder to handle the object differently. When an element defines a bind key, such as `<span data-bind:text="fullName">Person Name</span>`, the data binder looks for a function called `bindFullName()` on the object, and calls it to get the data value to bind.
+
+Example PHP showing `BindDataGetter` usage:
+
+```php
+class Customer extends Model implements BindDataGetter {
+	private $id;
+	private $forename;
+	private $surname;
+
+	public function __construct(int $id, string $forename, string $surname) {
+		$this->id = $id;
+		$this->forename = $forename;
+		$this->surname = $surname;
+	}
+
+// The object can have any number of functions and properties, 
+// without affecting the bind characteristics.
+
+	public function getId():int {
+		return $this->id;
+	}
+
+// Any functions that begin with "bind" are used when binding to the page:
+
+	public function bindFullName():string {
+		return $this->forename . " " . $this->surname;
+	}
+
+	public function bindCustomerCode():string {
+		return $this->id . substr($this->surname, 0, 2);
+	}
+}
+```
 
 A complete example of this can be seen in the [[Address book tutorial]].
 
