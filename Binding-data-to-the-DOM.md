@@ -137,7 +137,7 @@ $element->bindData([
 
 Note that any keys that exist in the associative array that do not have any elements to bind to will be skipped, just as they are ignored when using `bindKeyValue`.
 
-## Binding an object with public properties
+### Binding an object with public properties
 
 Just like passing in an associative array of key-values, `bindData` accepts an object with public properties for its key-value pairs. The function accepts any type of object and by default will only look at public properties of the same name as the bind key that is referenced in the HTML.
 
