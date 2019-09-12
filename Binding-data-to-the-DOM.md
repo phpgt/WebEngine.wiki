@@ -240,7 +240,7 @@ A complete example of this can be seen in the [[Address book tutorial]].
 
 The `bindList` function is used to **output a freshly cloned template element _per_ row of data**. The single parameter passed to the function should be an iterable object such as an array.
 
-Each iteration should return a bindable object - the same type of object that can be passed to `bindData` (see above for details).
+Each item within the iteratable should return a bindable object - the same type of object that can be passed to `bindData` (see above for details).
 
 Within the source HTML, to indicate that a particular element should be used to represent a single row of data, apply the `data-template` attribute on the element without any value.
 
@@ -268,17 +268,70 @@ public function outputEmployees() {
 	];
 
 	$outputTo = $this->document->getElementById("emp-list");
-	$outputTo->bind($allEmployees);
+	$outputTo->bindList($allEmployees);
 }
 ```
 
-The above PHP code will clone and insert four new `li` element (one for every row in the `$allEmployees` dataset), automatically binding the data on the cloned elements.
+The above PHP code will clone and insert four new `li` elements (one for every row in the `$allEmployees` dataset), automatically binding the data on each cloned element.
 
 In a real-world example, the dataset will come from a data source such as a [[database]], or through a Data Repository using the [[Repository-Entity pattern]].
 
+### Lists of strings
+
+If the data that you are binding to the document is just a simple indexed array of values, the bind key can be left blank in the HTML element's bind attribute, and the value of each item in the array will be inferred.
+
+Example PHP:
+
+```php
+$fruit = ["Apple", "Banana", "Cherry"];
+$document->bindList($fruit);
+```
+
+Example HTML:
+
+```html
+<p>List of fruits:</p>
+
+<ul>
+	<li data-template data-bind:text>Fruit name</li>
+</ul>
+```
+
+Output HTML after binding:
+
+```html
+<p>List of fruits:</p>
+
+<ul>
+	<li>Apple</li>
+	<li>Banana</li>
+	<li>Cherry</li>
+</ul>
+```
+
 ## `bindNestedList` function
 
-// TODO.
+When the data contains nested lists such as multidimensional arrays, binding can be done with the `bindNestedList` function. When this function is called, the key of the outer array 
+
+????????? Might merge bindNestedList into bindList as it is too similar.
+
+TODO ^
+
+When this function is called, the data is iterated over in the same manner as when calling `bindList`, but each level of nesting will subsequently be bound to child HTML elements with the `data-template` attribute. There is no limit to the amount of nesting in a document.
+
+Example PHP:
+
+```php
+$carList = [
+	"Chevrolet" => ["Blazer", "Camaro", "Spark"],
+	"Fiat" => ["Brava", "Punto"],
+	"Ford" => ["Cougar", "Fiesta", "Focus", "Mondeo"],
+	"Mitsubishi" => ["Challenger", "Grandis", "Lancer"],
+	"Toyota" => ["Auris", "Corolla", "Yaris"],
+];
+
+$document->bindNestedList($carList);
+```
 
 ## Binding data within attributes using `{curly braces}`
 
