@@ -276,7 +276,7 @@ The above PHP code will clone and insert four new `li` elements (one for every r
 
 In a real-world example, the dataset will come from a data source such as a [[database]], or through a Data Repository using the [[Repository-Entity pattern]].
 
-### Lists of strings
+### Lists of strings (implicit binding)
 
 If the data that you are binding to the document is just a simple indexed array of values, the bind key can be left blank in the HTML element's bind attribute, and the value of each item in the array will be inferred.
 
