@@ -348,6 +348,8 @@ Source HTML:
 </ul>
 ```
 
+Page logic:
+
 ```php
 $musicList = [
 	"A Band From Your Childhood" => [
