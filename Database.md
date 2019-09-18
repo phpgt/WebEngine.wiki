@@ -65,11 +65,11 @@ There is also an `executeSql` function that makes it possible to pass in a strin
 
 ## Query collections
 
-Rather than storing all queries directly inside the query directory, query files can be bundled together in directories called "Query Collections" which keeps things tidy, but also provides the benefit of passing classes reference to individual collections, rather than providing all classes access to the whole database.
+Rather than storing all queries directly inside the query directory, query files can be bundled together in directories called "Query Collections" which keeps things tidy, but also provides the benefit of database encapsulation by passing references to individual collections, rather than providing access to the whole database to all application code.
 
 A query collection can have any name and contain any queries, because it is just a directory containing files, but a good convention is to name a query collection according to the tables that are manipulated by the contained queries.
 
-For example, a "user" query collection can contain queries such as "getById", "insert", "setLoggedIn" that interact with the "user" table.
+For example, a "user" query collection can contain queries such as "getById", "insert", "setLoggedIn" that interact with the "user" table, and an "order" query collection can contain queries such as "getById", "create", and "getForUser", but this is only by convention.
 
 When performing database operation functions, queries within query collections are referenced by using dot-separation or slash-separation. For example:
 
@@ -80,11 +80,13 @@ public function go() {
 }
 ```
 
+The above example will execute the query at `query/user/getById.sql`, passing in the value of `$id` as the first unnamed bind parameter (indicated by a `?` in the SQL).
+
 ## Passing around query collections
 
 One benefit of working with query collections is that database access can be provided to other classes so that they only have access to a certain query collection, rather than the whole database. This promotes the object-oriented concept of encapsulation to the database layer, which typically doesn't work in an object-oriented manner.
 
-// TODO.
+To obtain a reference to a QueryCollection, call `$exampleQueryCollection = $database->queryCollection("example");`. That object can now be passed to a class that requires access to the queries located within the "example" query collection, and the fetch functions can be called as usual: The database object provides the functions `fetch`, `fetchAll`, etc. but these functions are available on the individual QueryCollection objects themselves. `$result = $exampleQueryCollection->fetch("queryName");`
 
 ### Binding data parameters
 
