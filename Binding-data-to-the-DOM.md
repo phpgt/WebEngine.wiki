@@ -464,16 +464,6 @@ Will render:
 
 Note that because curly braces are discouraged as a template mechanism, this method is only possible to bind data within attribute values. To bind data to elements' text content, use the `data-bind:text` attribute, as described in the above sections.
 
-### Binding objects to the DOM
-
-// assoc arrays can be bound, so can object properties.
-
-// BindDataGetter and BindDataMapper interfaces.
-
-// This is useful for Entity objects as described in the [[Repository-Entity pattern]] section.
-
-If data needs to be manipulated before binding to an element, objects can be used to represent each row of a result set, and special bind functions can be used to get elements' bind data. See below
-
 # Related documentation
 
 For a background on the dynamic page mechanism used throughout WebEngine, see the [[DOM Manipulation]] section.
