@@ -410,16 +410,16 @@ An extract of the output HTML is as follows:
 	
 <ul class="artist-list">
 	<li>
-		<h2 data-bind:text>Bongo and The Bronks</h2>
+		<h2>Bongo and The Bronks</h2>
 		
 		<ul class="album-list">
 			<li>
 				<h3>Salad</h3>
 				
 				<ol class="track-list">
-					<li data-template>Tomatoes</li>
-					<li data-template>Song about Cucumber</li>
-					<li data-template>Onions MAke Me Cry (but I love them)</li>
+					<li>Tomatoes</li>
+					<li>Song about Cucumber</li>
+					<li>Onions MAke Me Cry (but I love them)</li>
 				</ol>
 			</li>
 			<li>
