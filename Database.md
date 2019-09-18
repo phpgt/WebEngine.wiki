@@ -4,21 +4,6 @@ The database layer of PHP.Gt encloses your application's database scripts within
 
 ## Connecting to a database
 
-A layer on top of PDO is used for database access, so the following database engines are supported: 
-
-+ CUBRID
-+ Sybase
-+ Firebird
-+ IBM
-+ Informix
-+ MySQL
-+ MS SQL Server
-+ Oracle
-+ ODBC and DB2
-+ PostgreSQL
-+ SQLite
-+ 4D
-
 All database connection settings should be stored in your project's configuration. By default, SQLite is used as it does not require a server to be running.
 
 ### Connection settings in `config.ini`
@@ -37,13 +22,28 @@ username=app_user
 password=app_pass
 ```
 
+Available configuration keys:
+
++ `driver` - the name of the driver to connect to. Available options: `cubrid`, `dblib`, `sybase`, `firebird`, `ibm`, `informix`, `mysql`, `sqlsrv`, `oci`, `odbc`, `pgsql`, `sqlite`, `4D`.
++ `host` - the host name of the database to connect to e.g. `localhost`, or `db.example.com`
++ `schema` - the name of the schema within the database to use, e.g. `my_app_db`
++ `port` - the port number to connect with
++ `username` - the username to connect with
++ `password` - the password for the supplied username
+
+TODO: Confirm these keys in unit tests:
+
++ `query_directory` - The base directory that contains all query files, relative to the project root
++ `migration_path` - The directory that contains all database migrations, relative to the query_directory
++ `migration_table` - The name of the table within the database to store information about the current migrations
+
 You can connect to an existing database, or use database migrations to create a new one. See below for details on migrations.
 
 ## Performing queries
 
-A reference to the Database object can only be obtained from a [Logic class][logic-class], via `$this->database`. This allows you, the developer, to control which areas of the codebase have access to the database. Using QueryCollections further enhances your organisation and control over data, by allowing certain areas of the codebase to have access to only certain areas of the database. See the section on QueryConnections below for more information.
+A reference to the Database object can only be obtained from a [Logic class][logic-class], via `$this->database`. This allows you, the developer, to control which areas of the codebase have access to the database. Using `QueryCollection`s further enhances your organisation and control over data, by only allowing certain areas of the codebase to have access to certain areas of the database. See the section on QueryConnections below for more information.
 
-To perform a query, a query file should be placed within the `query/` directory. For example `query/getArticleById.sql` can be called from a Logic class like this: 
+All query files should be located within the base `query/` directory, unless configured elsewhere. For example `query/getArticleById.sql` can be called from a Logic class like this: 
 
 ```php
 public function go() {
