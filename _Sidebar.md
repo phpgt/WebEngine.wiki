@@ -13,8 +13,6 @@ Tutorials
 + [Hello, You!](hello-you-tutorial)
 + [Todo list](todo-list-tutorial)
 + [Address book](address-book-tutorial)
-+ [Twitter clone](twitter-clone-tutorial)
-+ [Chat app](chat-app-tutorial)
 
 User guide
 ==========
