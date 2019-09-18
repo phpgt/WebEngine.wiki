@@ -86,20 +86,32 @@ The above example will execute the query at `query/user/getById.sql`, passing in
 
 One benefit of working with query collections is that database access can be provided to other classes so that they only have access to a certain query collection, rather than the whole database. This promotes the object-oriented concept of encapsulation to the database layer, which typically doesn't work in an object-oriented manner.
 
-To obtain a reference to a QueryCollection, call `$exampleQueryCollection = $database->queryCollection("example");`. That object can now be passed to a class that requires access to the queries located within the "example" query collection, and the fetch functions can be called as usual: The database object provides the functions `fetch`, `fetchAll`, etc. but these functions are available on the individual QueryCollection objects themselves. `$result = $exampleQueryCollection->fetch("queryName");`
+To obtain a reference to a QueryCollection, call `$database->queryCollection("example");`. The returned object can now be passed to a class that requires access to the queries located within the "example" query collection, and the fetch functions can be called as usual: The database object provides the functions `fetch`, `fetchAll`, etc. but these functions are available on the individual QueryCollection objects themselves.
+
+```php
+function go() {
+	// Obtain a reference to the encapsulated "user" QueryCollection:
+	$userDb = $this->database->queryCollection("user");
+	// Pass it to an object that deals with database access for the user: 
+	$this->userRepository->signup($userDb);
+	// That object can access the "user" part of the database, but can't execute any other queries.
+}
+```
+
+Passing QueryCollection objects is particularly useful when working with the [[Repository-Entity pattern]].
 
 ### Binding data parameters
 
 There are two mechanisms for binding data to parameters in your queries: named and ordered parameter binding. 
 
-Named parameter binding is where the SQL has named placeholders where dynamic content is required, such as `select email from user where username like :searchTerm limit :limit offset :offset`. Named parameters are indicated by a colon character before the word.
+Named parameter binding is where the SQL has named placeholders where dynamic content is required, such as `select email from user where username like :searchTerm limit :limit offset :offset`. Named parameters are indicated by a colon character before the word in the SQL.
 
-Ordered parameter binding is where the SQL has question mark placeholders where dynamic content is required, such as `select email from user where region = ?`.
+Ordered parameter binding is where the SQL uses question mark placeholders to indicate dynamic content, such as `select email from user where region = ?`.
 
-All database operation functions have the same parameter rules:
+All database operation functions (fetch, fetchAll, etc.) have the same parameter rules:
 
 + There must always be at least one parameter: the query name
-+ For queries with named parameters, the second parameter is a key-value data structure
++ For queries with named parameters, the second parameter is a key-value data structure, such as an associative array
 + For ordered parameters, the function takes variable arguments and binds the parameters in order
 
 // TODO: Bind iterable key-value pairs to named parameters or single variables to question marks within query.
