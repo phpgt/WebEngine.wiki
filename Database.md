@@ -94,7 +94,8 @@ function go() {
 	$userDb = $this->database->queryCollection("user");
 	// Pass it to an object that deals with database access for the user: 
 	$this->userRepository->signup($userDb);
-	// That object can access the "user" part of the database, but can't execute any other queries.
+	// That object can access the "user" part of the database, 
+	// but can't execute any other queries outside of that collection.
 }
 ```
 
