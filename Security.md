@@ -1,4 +1,4 @@
-// TODO: Introduction paragraph
+While WebEngine aims to help get applications set up on the right path, security on the web is always a battle. The reality is that no application will ever be developed to be 100% secure. Here is a checklist of security considerations that are worth following when developing any web application: 
 
 ## General security considerations
 
