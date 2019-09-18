@@ -87,6 +87,7 @@ Provided by DOMTemplate, there are various bind functions made available on DOM 
 
 + `bindKeyValue(string $key, string $value)` - injects `$value` anywhere in the DOM subtree where `$key` is used as the `data-bind` attribute.
 + `bindData($data)` - Calls `bindKeyValue` for every key/property exposed on `$data`. The `$data` variable can be either an associative array, an object with public properties, or an object that implements `BindDataGetter` or `BindDataMapper`.
++ `bindValue(string $value)` - Implicitly bind a value to an Element, so the key is not required in the HTML
 + `bindList(iterable $list)` - Clone a template element for every iteration in the `$list`, binding the sub-children with data from each iteration.
 + `bindNestedList(iterable $list)` - Works in the same way as `bindList`, but allows multiple child-lists per cloned Element.
 
@@ -236,6 +237,14 @@ class Customer extends Model implements BindDataGetter {
 
 A complete example of this can be seen in the [[Address book tutorial]].
 
+## `bindValue(string $value)` (implicit binding on a single Element)
+
+When a data-bind property is not provided, this is called implicit binding, and looks like this: `<span data-bind:text>Example</span>`.
+
+This function only works if there is only one Element with the `data-bind` attribute in the tree where you are binding. 
+
+Using this function directly is not recommended, as it will tightly couple the logic with the view, just as it would when setting `innerText` directly, as described in previous sections. Instead, this function is intended to be used by the `bindList` function, allowing simple elements that represent individual items in a list to be bound using simple syntax. See below for more details.
+
 ## `bindList` function
 
 The `bindList` function is used to **output a freshly cloned template element _per_ row of data**. The single parameter passed to the function should be an iterable object such as an array.
@@ -278,7 +287,7 @@ In a real-world example, the dataset will come from a data source such as a [[da
 
 ### Lists of strings (implicit binding)
 
-If the data that you are binding to the document is just a simple indexed array of values, the bind key can be left blank in the HTML element's bind attribute, and the value of each item in the array will be inferred.
+If the data that you are binding to the document is just a simple indexed array of values (or similar `Iterator` object), the bind key can be left blank in the HTML element's bind attribute, and the value of each item in the array will be implicitly bound.
 
 Example PHP:
 
@@ -309,28 +318,123 @@ Output HTML after binding:
 </ul>
 ```
 
-## `bindNestedList` function
+### Nested lists (implicit binding)
 
-When the data contains nested lists such as multidimensional arrays, binding can be done with the `bindNestedList` function. When this function is called, the key of the outer array 
+When the data contains nested lists such as multidimensional arrays, this can also be handled with the `bindList` function. When a value within the data is also an iterable object such as an array, the function will be called recursively, allowing multiple nested HTML elements within the same structure to have the `data-template` attribute.
 
-????????? Might merge bindNestedList into bindList as it is too similar.
+When this function is called, if the key of the data is a string (such as in an associative array), the key will be implicitly bound to the current Element. This allows for associative array-like objects to be used to reduce the repetition of outputting fairly complex HTML structures.
 
-TODO ^
+See the example below. It shows a nested list of music, consisting of a list of artists with a nested list of albums, and a final nested list of tracks.
 
-When this function is called, the data is iterated over in the same manner as when calling `bindList`, but each level of nesting will subsequently be bound to child HTML elements with the `data-template` attribute. There is no limit to the amount of nesting in a document.
+Source HTML:
 
-Example PHP:
+```html
+<h1>Music list!</h1>
+	
+<ul class="artist-list">
+	<li data-template data-bind:data-artist-name>
+		<h2 data-bind:text>Artist name</h2>
+		
+		<ul class="album-list">
+			<li data-template data-bind:data-album-name>
+				<h3 data-bind:text>Album name</h3>
+				
+				<ol class="track-list">
+					<li data-template data-bind:data-track-name>
+						<span data-bind:text>Track name</span>						
+					</li>
+				</ol> 				
+			</li>			
+		</ul>		
+	</li>
+</ul>
+```
 
 ```php
-$carList = [
-	"Chevrolet" => ["Blazer", "Camaro", "Spark"],
-	"Fiat" => ["Brava", "Punto"],
-	"Ford" => ["Cougar", "Fiesta", "Focus", "Mondeo"],
-	"Mitsubishi" => ["Challenger", "Grandis", "Lancer"],
-	"Toyota" => ["Auris", "Corolla", "Yaris"],
+$musicList = [
+	"A Band From Your Childhood" => [
+		"This Album is Good" => [
+			"The Best Song You‘ve Ever Heard",
+			"Another Cracking Tune",
+			"Top Notch Music Here",
+			"The Best Is Left ‘Til Last",
+		],
+		"Adequate Collection" => [
+			"Meh",
+			"‘sok",
+			"Sounds Like Every Other Song",
+		],
+	],
+	"Bongo and The Bronks" => [
+		"Salad" => [
+			"Tomatoes",
+			"Song About Cucumber",
+			"Onions Make Me Cry (but I love them)",
+		],
+		"Meat" => [
+			"Steak",
+			"Is Chicken Really a Meat?",
+			"Don‘t Look in the Sausage Factory",
+			"Stop Horsing Around",
+		],
+		"SnaxX" => [
+			"Crispy Potatoes With Salt",
+			"Pretzel Song",
+			"Pork Scratchings Are Skin",
+			"The Peanut Is Not Actually A Nut",
+		],
+	],
+	"Crayons" => [
+		"Pastel Colours" => [
+			"Egg Shell",
+			"Cotton",
+			"Frost",
+			"Periwinkle",
+		],
+		"Different Shades of Blue" => [
+			"Cobalt",
+			"Slate",
+			"Indigo",
+			"Teal",
+		],
+	]
 ];
 
-$document->bindNestedList($carList);
+$document->bindList($musicList);
+```
+
+An extract of the output HTML is as follows:
+
+```html
+<h1>Music list!</h1>
+	
+<ul class="artist-list">
+	<li>
+		<h2 data-bind:text>Bongo and The Bronks</h2>
+		
+		<ul class="album-list">
+			<li>
+				<h3>Salad</h3>
+				
+				<ol class="track-list">
+					<li data-template>Tomatoes</li>
+					<li data-template>Song about Cucumber</li>
+					<li data-template>Onions MAke Me Cry (but I love them)</li>
+				</ol>
+			</li>
+			<li>
+				<h3>Meat</h3>
+
+				<ol class="track-list">
+					...
+				</ol>
+			</li>
+		</ul>
+	</li>
+	<li>
+		...
+	</li>
+</ul>
 ```
 
 ## Binding data within attributes using `{curly braces}`
