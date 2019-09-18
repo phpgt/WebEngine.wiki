@@ -332,17 +332,15 @@ Source HTML:
 <h1>Music list!</h1>
 	
 <ul class="artist-list">
-	<li data-template data-bind:data-artist-name>
+	<li data-template>
 		<h2 data-bind:text>Artist name</h2>
 		
 		<ul class="album-list">
-			<li data-template data-bind:data-album-name>
+			<li data-template>
 				<h3 data-bind:text>Album name</h3>
 				
 				<ol class="track-list">
-					<li data-template data-bind:data-track-name>
-						<span data-bind:text>Track name</span>						
-					</li>
+					<li data-template data-bind:text>Track name</li>
 				</ol> 				
 			</li>			
 		</ul>		
