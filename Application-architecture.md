@@ -65,7 +65,5 @@ The `go()` function within a [[Page Logic]] class should aim to do as little as 
  
 As with all layers of the pyramid, the Page Logic of your application should not know or care whether the database is being queried using SQLite, Postgres or MySQL. The units of business logic should not know or care whether they are being used within a web application or controlled in a terminal.
 
-For examples of how to put all of the above into action, check out some of the more advanced tutorials, such as the [[Chat app tutorial]]. 
-
 [mvc]: https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller
 [clean-architecture-book]: https://www.safaribooksonline.com/library/view/clean-architecture-a/9780134494272/
