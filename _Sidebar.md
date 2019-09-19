@@ -49,6 +49,7 @@ Further reading
 + [[Distinct Logic Authority]]
 + [[SPA vs MPA]]
 + [[Updating parts of a page dynamically]]
++ [[Multi-pass rendering]]
 + [[Repository-Entity Pattern]]
 
 Setup guides
@@ -56,7 +57,6 @@ Setup guides
 
 + [[PHP environment setup]]
 + [[Database setup]]
-+ [[SCSS compilation]]
++ [[Sass compilation]]
 + [[ES6 compilation]]
-+ [[Rsync setup]]
 + [[Adding gt to your PATH]]
