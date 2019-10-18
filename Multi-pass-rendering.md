@@ -53,13 +53,32 @@ Once the dynamic areas of a response have been identified, we can made the infor
 
 WebEngine promotes a static-first approach to developing pages. It is required to have the view of the page in an HTML page first, with the logic of the page in its own PHP file. See [[Page View]] and [[Page Logic]] for more information.
 
-Once the static HTML is made, and we know where in the HTML represents dynamic content, we can develop the application's logic in PHP. The entry point of Page Logic is the [`go()` function][go]. 
+Once the static HTML is made, and we know where in the HTML represents dynamic content, we can develop the application's logic in PHP as normal. The entry point of Page Logic is the [`go()` function][go]. Rather than containing any logic itself, the go function should be seen as a way to dispatch our code to different areas for dynamic processing. The simplest way to do this is create a separate function for each operation in the page. For example, the go function could look like this:
 
-// Static templates. WebEngine promotes this static-first approach.
+```php
+function go() {
+	$this->handleUserInput();
+	$this->outputData($this->document->forms, $this->database->querySelector("customer"));
+	$this->outputSocialMedia($this->document->getElementById("social-links"));
+}
+```
 
-// Break out dynamic logic into separate functions from "go" entrypoint.
+Notice how the go function doesn't perform any operations itself and is instead an abstraction of the various operations on the page. This simple distinction means that it is now trivial to later add logic to partially render the page, once we have tested the application is working fully.
 
-// Test!
+Behat and PHPUnit tests should be written to test the functionality of the application so that it becomes obvious if any functionality is broken/missing after enabling MPR. Behat tests are especially useful for catching regressions in functionality.
+
+Once testing has completed and functionality of the application is signed off, we can add the MPR functionality. We could break each function into its own separate pass, but for this example we will just render the dynamic content in a second pass.
+
+We configure PHP to not render any dynamic logic without a multi-pass rendering header present. This can be done by adding the following to the go function:
+
+```php
+function go() {
+	if(
+	$this->handleUserInput();
+	$this->outputData($this->document->forms, $this->database->querySelector("customer"));
+	$this->outputSocialMedia($this->document->getElementById("social-links"));
+}
+```
 
 // In PHP, do not render dynamic logic without multi-pass rendering (X-MPR) header present. This leaves static pages untouched.
 
