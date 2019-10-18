@@ -39,7 +39,7 @@ When building real-world applications, having a single Page View for every singl
 
 Dynamic paths are made possible by prefixing the filename of the view file with an `@` symbol, for example: `/page/shop/category/@category-name.html`. This makes requests to any URI under the `/shop/category/` directory render using the same page view, and it is possible to get the name of the requested category in Page Logic using `$this->dynamicPath->get("category-name")`.
 
-Dynamic paths are explained in more depth in the [[URIs]] page.
+Dynamic paths are explained in more depth in the [[Dynamic URIs and Pages]] section.
 
 [router]: https://github.com/PhpGt/WebEngine/blob/master/src/Route/Router.php
 [w3c-custom-elements]: https://html.spec.whatwg.org/multipage/custom-elements.html#custom-elements
