@@ -98,7 +98,6 @@ function go() {
 Requesting the page is now a lot faster, because the dynamic content is not rendered to the page on the first pass. We can now use JavaScript to perform the second pass. There are many ways this can be achieved, but here is an example in a nutshell:
 
 ```javascript
-<script>
 // Fetch the current page again, but this time with the X-MPR header:
 fetch(location.href, {
 	headers: {
@@ -109,7 +108,6 @@ fetch(location.href, {
 		return response.text();
 	}
 }).then(completeMPR);
-</script>
 
 // The completeMPR function will receive the HTML
 // of the full page. We can then use the DOM to swap
