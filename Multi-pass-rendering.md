@@ -14,11 +14,46 @@ Introducing multi-pass rendering to our application, along with a few webserver 
 
 ***
 
+## What is multi pass rendering?
+
+A web site or web application consists of multiple web pages; the definition of a web page is the whole HTML document that is sent to the browser, in response to the original request. Requests are made by browsers to URLs, so we can assume a web page is the outcome of visiting a URL.
+
+A typical PHP application has the following lifecycle:
+
+1. The browser makes a request to a URL on the server.
+2. The server passes the request to PHP.
+3. PHP processes the request to create a response.
+4. The response is **rendered** back to the browser as HTML.
+
+For complex applications, point 3 above is where all the time is spent connecting to databases, interrogating data and reacting to user input. All of these operations have to be performed before the browser gets any response. When the browser is waiting for a response, this produces bad user experience.
+
+Performing all processing in one operation, or one "pass", is described above, but it is possible to break off the slow operations of the application and perform them after we have given the user some sort of response.
+
+Multi-pass rendering (MPR) can look like this:
+
+1. The browser makes a request to a URL on the server.
+2. The server **responds instantly** with a pre-rendered version of the page.
+3. The browser makes a MPR request to the same URL on the server.
+4. The server passes the MPR request to PHP.
+5. PHP processes the request to create a response.
+6. The response is rendered back to the browser.
+7. The browser updates the areas on the page that have dynamic content.
+
+This request-response flow defers the slow operations to be performed after the user has received _something_. What exactly the user receives as the first pass is down to the design of the application, but typically this would consist of a static web page with placeholders for dynamic data.
+
+Depending on what operations are being deferred, there could be multiple calls to point 3 above. Different areas of the page can be processed asynchronously, hence why this technique is called "multi" pass rendering, and not "two" pass rendering.
+
 ## Breaking down the request-response lifecycle
 
-// Important to respect the web stack we are building on. Extra important to get working code before introducing new concepts. Must be able to build applications using standard PHP, adding the techniques after a fully-tested application is delivered.
+When developing any application, it's important to understand and respect the web stack that we are building on. It's even more important to be able to get to a fully working application that can be fully tested, before introducing any new concepts that enhance speed or polish of the application.
 
-// Determine data's state. URLs are used as the entry point to each state of an application. From one URL, it should be clear what elements of the response require dynamic content.
+The first step is to determine the data's state. On the web, we have the privilege to have the concept of URLs to describe some of the application's state. URLs should be seen as the entrypoint to each state of an application. From one particular URL, it should be clear what elements of the response require dynamic content.
+
+Once the dynamic areas of a response have been identified, we can made the informed decisions to isolate their functionality, ready for implementing MPR.
+
+WebEngine promotes a static-first approach to developing pages. It is required to have the view of the page in an HTML page first, with the logic of the page in its own PHP file. See [[Page View]] and [[Page Logic]] for more information.
+
+Once the static HTML is made, and we know where in the HTML represents dynamic content, we can develop the application's logic in PHP. The entry point of Page Logic is the [`go()` function][go]. 
 
 // Static templates. WebEngine promotes this static-first approach.
 
@@ -41,3 +76,4 @@ Introducing multi-pass rendering to our application, along with a few webserver 
 // TODO.
 
 [ttfb]: https://en.wikipedia.org/wiki/Time_to_first_byte
+[go]: Page-Logic#the-go-function
