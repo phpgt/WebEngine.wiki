@@ -39,3 +39,5 @@ Introducing multi-pass rendering to our application, along with a few webserver 
 ## Live example
 
 // TODO.
+
+[ttfb]: https://en.wikipedia.org/wiki/Time_to_first_byte
