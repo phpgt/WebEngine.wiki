@@ -57,9 +57,14 @@ Once the static HTML is made, and we know where in the HTML represents dynamic c
 
 ```php
 function go() {
+	$this->outputSocialMedia(
+		$this->document->getElementById("social-links")
+	);
 	$this->handleUserInput();
-	$this->outputData($this->document->forms, $this->database->querySelector("customer"));
-	$this->outputSocialMedia($this->document->getElementById("social-links"));
+	$this->outputData(
+		$this->document->forms, 
+		$this->database->querySelector("customer")
+	);
 }
 ```
 
@@ -73,22 +78,59 @@ We configure PHP to not render any dynamic logic without a multi-pass rendering 
 
 ```php
 function go() {
-	if(
-	$this->handleUserInput();
-	$this->outputData($this->document->forms, $this->database->querySelector("customer"));
-	$this->outputSocialMedia($this->document->getElementById("social-links"));
+// The outputSocialMedia function does not affect state - it is the same for all page renders.
+	$this->outputSocialMedia(
+		$this->document->getElementById("social-links")
+	);
+
+// Only the following two functions produce dynamic content, so we can choose to only
+// execute them when the X-MPR header is present.
+	if($this->headers->contains("X-MPR")) {
+		$this->handleUserInput();
+		$this->outputData(
+			$this->document->forms, 
+			$this->database->querySelector("customer")
+		);
+	}
 }
 ```
 
-// In PHP, do not render dynamic logic without multi-pass rendering (X-MPR) header present. This leaves static pages untouched.
+Requesting the page is now a lot faster, because the dynamic content is not rendered to the page on the first pass. We can now use JavaScript to perform the second pass. There are many ways this can be achieved, but here is an example in a nutshell:
 
-// Configure web server to serve pages statically. Use JavaScript to call page dynamically with MPR header.
+```javascript
+<script>
+// Fetch the current page again, but this time with the X-MPR header:
+fetch(location.href, {
+	headers: {
+		X-MPR: (new Date()).getTime()
+	}
+}).then(function(response) {
+	if(response.ok) {
+		return response.text();
+	}
+}).then(completeMPR);
+</script>
+
+// The completeMPR function will receive the HTML
+// of the full page. We can then use the DOM to swap
+// out the elements that have changed.
+function completeMPR(html) {
+	// ... out of scope for this howto ...
+	// See the example application for a full working example.
+}
+```
+
+### Web server
+
+// Configure web server to serve pages statically.
+
+### Content delivery network (CDN)
+
+### Progressive web app (PWA)
+
+### User experience considerations
 
 // Add loading indicators only after threshold of time is hit. Perception to user is instant loading. Perception to browser is close-to-zero time-to-first-byte.
-
-// Introduce CDN, ignore MPR header.
-
-// Introduce SPA, ignore MPR header.
 
 ## Live example
 
