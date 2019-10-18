@@ -43,6 +43,12 @@ This request-response flow defers the slow operations to be performed after the 
 
 Depending on what operations are being deferred, there could be multiple calls to point 3 above. Different areas of the page can be processed asynchronously, hence why this technique is called "multi" pass rendering, and not "two" pass rendering.
 
+## Maintaining a distinct logic authority
+
+// TODO.
+
+Read more in the [[Distinct logic authority]] section.
+
 ## Breaking down the request-response lifecycle
 
 When developing any application, it's important to understand and respect the web stack that we are building on. It's even more important to be able to get to a fully working application that can be fully tested, before introducing any new concepts that enhance speed or polish of the application.
@@ -128,7 +134,9 @@ function completeMPR(html) {
 
 ### User experience considerations
 
-// Add loading indicators only after threshold of time is hit. Perception to user is instant loading. Perception to browser is close-to-zero time-to-first-byte.
+// Add loading indicators (only after threshold of time is hit, due to already fast speeds).
+// Perception to user is instant loading. 
+// Perception to browser is close-to-zero time-to-first-byte.
 
 ## Live example
 
