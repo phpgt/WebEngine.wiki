@@ -3,7 +3,7 @@ Web application performance is an extremely important metric to take into accoun
 Multi-pass rendering is a technique that provides developers three main benefits:
 
 1. Develop web applications with the ease and familiarity of writing PHP, using a typical [[request-response lifecycle]].
-2. Introduction of techniques in a layered approach built on top of a tried and tested web model, as to not introduce multiple points of failure.
+2. Build fully functioned, **fully tested** applications _before_ adding any extra logic to enhance performance.
 3. Obtain the fastest possible [time to first byte][ttfb] - **a dynamic PHP application can serve pages just as fast as a static site can when using multi-pass rendering**.
 
 > **"What are we trying to achieve, and why?"** Asking these two questions at the start of a project provides us with all of the solutions that are required in _any_ technical system. However, failing to ask them will lead to the implementation of many irreversible choices. 
