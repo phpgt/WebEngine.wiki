@@ -8,7 +8,7 @@ Multi-pass rendering is a technique that provides developers three main benefits
 
 > **"What are we trying to achieve, and why?"** Asking these two questions at the start of a project provides us with all of the solutions that are required in _any_ technical system. However, failing to ask them will lead to the implementation of many irreversible choices. 
 
-Without introducing any special techniques, PHP applications produce web pages by performing all calculations to produce the page's content **before** rendering any response to the browser. This introduces a delay on the rendering of the web page. In fact, as soon as _any_ server-side language such as PHP is used to output a page, we delay the output of the page, even when the page's content doesn't often change. 
+Without introducing any special techniques, PHP applications produce web pages by performing all calculations to produce the page's content **before** rendering any response to the browser. This introduces a slight delay on the rendering of the web page. In fact, as soon as _any_ server-side language such as PHP is used to output a page, we slightly delay the output of the page, even when the page's content doesn't often change. 
 
 Introducing multi-pass rendering to our application, along with a few webserver tricks, can produce applications with unparalleled response times. In this section, we'll discuss the considerations we need to make at the start of an application's technical design, and follow through to show a fully working, non-trivial example application that can be used as a reference point for producing your own applications, or directly comparing other performance techniques.
 
