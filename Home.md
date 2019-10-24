@@ -3,8 +3,6 @@ Introduction
 
 Web frameworks offer many features, but often come with steep learning curves or imposing rules. The motivation behind WebEngine is the belief that what a framework can offer can be achieved by **eliminating code rather than adding more**. 
 
-It's possible to use any of the [PHP.Gt repositories][phpgt-repos] in your own PHP projects, but WebEngine is a combination of all the repositories within one self-contained toolkit, ready to go with very minimal setup.
-
 The core concept behind WebEngine is that **applications start static first**, the simplest application consisting of a single file at `page/index.html` ([[Hello World tutorial]]).
 
 A clean separation of concerns is promoted, as described in [[application architecture]], so that the business logic, page logic and any client side code can be written and maintained separately.
@@ -16,12 +14,12 @@ When a page is ready to be made dynamic, PHP files can be added with the same na
 Main features
 -------------
 
-+ [[Binding data to the DOM]] - Declaratively bind data to the page view.
++ [[Binding data to the DOM]] - Declaratively bind data to the page view, server-side.
 + [[Security]] - Provides automatically [[encrypted user input]] and secures against [[CSRF]].
 + [[Database]] - Organise and template database queries.
 + [[Protected Globals]] - Replaces superglobals with object-oriented alternatives.
 + [[Build system]] - Copies and compiles client-side code automatically without needing to run tasks or "watch" directories.
-+ [[gt commands]] - Create, serve, test and deploy your application from the command line.
++ [[gt commands]] - Create, serve, test, etc. from the command line.
 + [[Blueprints]] - Start coding new applications from the blueprint of example applications.
 
 Separation of concerns
@@ -34,8 +32,8 @@ Separate areas of concern:
 + [[Page View]] - the representation of a page or template, in HTML.
 + [[Page Logic]] - the business logic that makes Views dynamic, in PHP.
 + [[Database]] - the database queries, in SQL.
-+ [[Service View and Logic]] - the same concept as Page View/Logic, but for building JSON/XML webservice requests rather than HTML pages.
-+ [[Class]] - the separate areas of functionality that build up your application's logic, in PHP.
++ [[API View and Logic]] - the same concept as Page View/Logic, but for building JSON/XML APIs rather than HTML pages.
++ [[Class]] - the separate areas of functionality that build up your application's business logic.
 + [[Client side assets]] - the source code for pages' JavaScript and CSS (or preprocessors).
 
 Getting started
