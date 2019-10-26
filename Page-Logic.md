@@ -12,7 +12,11 @@ Like with Page Views, routing of Logic files is automatic and matches the URI.
 File and class names
 --------------------
 
-// TODO: Explain "web mapping" https://github.com/PhpGt/StyleGuide/blob/master/directories-files-namespaces/path-mapping.md#web-mapping-example
+Application business logic can be autoloaded from Composer packages or the [[Class]] project directory, both using [PSR-4][psr-4], but Page Logic behaves slightly differently. 
+
+For Page Logic, rather than having class names and file paths mapped to PSR-4 namespaces, they are mapped to the URI that triggers them.
+
+
 
 
 The `go` function
@@ -37,3 +41,4 @@ Properties exposed to Page Logic
 // TODO: List of all properties (document, database, etc.)
 
 [mvc]: Application-architecture#model-view-controller-mvc
+[psr-4]: https://www.php-fig.org/psr/psr-4/
