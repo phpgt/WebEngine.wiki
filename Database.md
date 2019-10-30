@@ -41,7 +41,7 @@ You can connect to an existing database, or use database migrations to create a 
 
 ## Performing queries
 
-A reference to the Database object can only be obtained from a [Logic class][logic-class], via `$this->database`. This allows developer, to control which areas of the codebase have access to the database. Using `QueryCollection`s further enhances your organisation and control over data, by only allowing certain areas of the codebase to have access to certain areas of the database. See the section on QueryConnections below for more information.
+A reference to the Database object can only be obtained from a [Logic class][logic-class], via `$this->database`. This allows the developer to control which areas of the codebase have access to the database. Using the `QueryCollection` object further enhances the organisation and control over data, by only allowing certain areas of the codebase to have access to certain areas of the database. See the section on QueryConnections below for more information.
 
 All query files should be located within the base `query/` directory, unless configured elsewhere. For example `query/getArticleById.sql` can be called from a Logic class like this: 
 
@@ -61,7 +61,7 @@ public function go() {
 + `fetch` - returns a `Row` object, or `null` if there is no row returned by the database when executing the provided query.
 + `fetchAll` - returns a `ResultSet` object, which is a representation of zero or more `Row` objects that match the provided query, traversed as an `iterable`.
 
-If our query only returns one column, it is possible to return the individual column in a type safe way using the following functions:
+If your query only returns one column, it is possible to return the individual column in a type safe way using the following functions:
 
 + `fetchBool`
 + `fetchString`
