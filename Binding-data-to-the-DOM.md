@@ -82,7 +82,7 @@ Provided by [DomTemplate](https://github.com/PhpGt/DomTemplate), there are vario
 
 + `bindKeyValue(string $key, $value)` - injects `$value` anywhere in the DOM subtree where `$key` is used as the `data-bind` attribute. `$value` must be classed as "Bindable Value" (see below).
 + `bindData($data)` - Calls `bindKeyValue` for every key-value of `$data`. The `$data` variable must be classed as "Bindable Data" (see below).
-+ `bindValue($value)` - Implicitly bind a value to an Element, so the key is not required in the HTML. See section on implicit binding below. $value must be classed as "Bindable Value" (see below).
++ `bindValue($value)` - Implicitly bind a value to an Element, so the key is not required in the HTML. See [section on implicit binding below](#bindvaluestring-value-implicit-binding-on-a-single-element). $value must be classed as "Bindable Value" (see below).
 + `bindList(iterable $list)` - Clone a template element for every iteration in the `$list`, binding the sub-children with data from each iteration.
 + `bindNestedList(iterable $list)` - Works in the same way as `bindList`, but allows multiple child-lists per cloned Element.
 
