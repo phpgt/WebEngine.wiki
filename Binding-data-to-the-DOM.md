@@ -8,7 +8,7 @@ However, manipulating the DOM directly can lead to tightly coupled code, meaning
 
 Any element that you wish to output dynamic data to can have the `data-bind` attribute added to it. The syntax of this attribute is the following:
 
-`data-bind:x=y`, where `x` is the property of the element to bind to, and `y` is the key of the data to bind with.
+`data-bind:x=y`, where `x` is the name of the element's attribute to bind to, and `y` is the key of the data to bind with.
 
 For example, with the following HTML source:
 
@@ -23,12 +23,9 @@ and the following PHP logic:
 
 ```php
 public function outputTitleAndContent() {
-	$data = [
-		"title" => "How to bind data",
-		"content" => "It's quite simple really",
-	];
-
-	$this->document->getElementById("output")->bindData($data);
+	$outputTo = $this->document->getElementById("output");
+	$outputTo->bindKeyValue("title", "How to bind data");
+	$outputTo->bindKeyValue("content", "It's quite simple really");
 }
 ```
 
@@ -43,7 +40,7 @@ will produce the following HTML output:
 
 Binding data can be performed on placeholder elements as above, but can also be used to output multiple template elements for each row of a dataset, as described in the next section.
 
-### Properties and keys of `data-bind`
+### Attributes and keys of `data-bind`
 
 The use of `text` and `html` as the `data-bind` output property maps directly to the `innerText` and `innerHTML` property of the element, and are shortened due to [HTML's specification limiting attribute names to be lowercase only][html-lowercase-attributes].
 
@@ -59,35 +56,33 @@ All other properties provided to the `data-bind` attribute will be set as elemen
 
 It's possible to use the value of another attribute on the element as the data key. This is achieved by prefixing the attribute' name within the `data-bind` attribute with the `@` character. This is useful to prevent repetitive code when there is a direct link between one attribute's value and the data. A common usage for this is when the `id` attribute of an element is also the key of the data you wish to bind.
 
-Example:
+Example HTML:
 
 ```html
 <dl>
 	<dt>Employee ID</dt>
-	<dd id="emp-id" data-bind:text="@id">000</dd>
+	<dd id="empId" data-bind:text="@id">000</dd>
 	<dt>Employee name</dt>
-	<dd id="emp-name" data-bind:text="@id">Name</dd>
+	<dd id="empName" data-bind:text="@id">Name</dd>
 </dl>
 ```
 
-The `data-bind` attribute of the `dd` elements in the example above will set their key to the value of the `id` attributes, indicated by the `@` prefix. The text of the `dd` elements will be set to the value of the `emp-id` and `emp-name` keys in this case.
+The `data-bind` attribute of the `dd` elements in the example above will set their key to the _value_ of the `id` attributes, indicated by the `@` prefix. The text of the `dd` elements will be set to the value of the `empId` and `empName` keys in this case.
 
-Example data:
+Example PHP:
 
 ```php
-$element->bindData([
-	"emp-id" => 123,
-	"emp-name" => "Mr. Example",
-]);
+$element->bindKeyValue("empId", 123);
+$element->bindKeyValue("empName", "Mrs. Example");
 ```
 
 ## Bind functions
 
-Provided by DOMTemplate, there are various bind functions made available on DOM Elements. You can call these methods on any Element, including the Document itself.
+Provided by [DomTemplate](https://github.com/PhpGt/DomTemplate), there are various bind functions made available on all DOM Elements. You can call these methods on any Element, including the Document itself.
 
-+ `bindKeyValue(string $key, string $value)` - injects `$value` anywhere in the DOM subtree where `$key` is used as the `data-bind` attribute.
-+ `bindData($data)` - Calls `bindKeyValue` for every key/property exposed on `$data`. The `$data` variable can be either an associative array, an object with public properties, or an object that implements `BindDataGetter` or `BindDataMapper`.
-+ `bindValue(string $value)` - Implicitly bind a value to an Element, so the key is not required in the HTML
++ `bindKeyValue(string $key, $value)` - injects `$value` anywhere in the DOM subtree where `$key` is used as the `data-bind` attribute. `$value` must be classed as "Bindable Value" (see below).
++ `bindData($data)` - Calls `bindKeyValue` for every key-value of `$data`. The `$data` variable must be classed as "Bindable Data" (see below).
++ `bindValue($value)` - Implicitly bind a value to an Element, so the key is not required in the HTML. See section on implicit binding below. $value must be classed as "Bindable Value" (see below).
 + `bindList(iterable $list)` - Clone a template element for every iteration in the `$list`, binding the sub-children with data from each iteration.
 + `bindNestedList(iterable $list)` - Works in the same way as `bindList`, but allows multiple child-lists per cloned Element.
 
