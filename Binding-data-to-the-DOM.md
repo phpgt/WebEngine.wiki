@@ -86,6 +86,12 @@ Provided by [DomTemplate](https://github.com/PhpGt/DomTemplate), there are vario
 + `bindList(iterable $list)` - Clone a template element for every iteration in the `$list`, binding the sub-children with data from each iteration.
 + `bindNestedList(iterable $list)` - Works in the same way as `bindList`, but allows multiple child-lists per cloned Element.
 
+### Definitions
+
+A "Bindable Value" is a variable that represents a single value, such as: a `string`, `int` or `float` scalar, any object with a `__toString` function.
+
+"Bindable Data" is a variable that represents a set of key-value pairs: either an associative `array`, any `object` with public properties or an object that implements `BindDataMapper` or `BindObject`.
+
 ## `bindKeyValue` function
 
 This is the simplest of the bind functions. It is available on any element, including the document itself. Calling the function will bind the value to the DOM with a matching key as many times as it appears within the tree.
