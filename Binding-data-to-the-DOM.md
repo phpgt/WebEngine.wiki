@@ -124,6 +124,8 @@ This functionality allows for default data to be added to the actual HTML. Witho
 
 Binding per key-value pair can get repetitive. The `bindData` function allows binding a whole dataset at once. The dataset can be an associative array, an object with public properties exposed, or an object that implements the `BindDataGetter` or `BindDataMapper` interfaces.
 
+This is especially useful when dealing with data structures obtained from a source such as a relational database.
+
 ### Binding an associative array
 
 The ease of working with associative arrays is one of the main powers of getting stuff done in PHP. Pass an associative array to the `bindData` function, and every key-value-pair will be passed to the `bindKeyValue` function in one operation.
