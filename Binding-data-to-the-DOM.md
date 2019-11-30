@@ -50,7 +50,7 @@ The following properties are handled specially:
 + `html` - sets the element's `innerHTML`
 + `value` - sets the element's `nodeValue`, which has different behaviour for different types of element (setting a value on a `<select>` element will select the matching option)
 
-All other properties provided to the `data-bind` attribute will be set as element attributes. For example, `data-bind:src="imageSrc"`, `data-bind:alt="altText"`, etc. Other `data-*` attributes can be set. For example: `<div data-bind:data-example="keyname"></div>` will add a `data-example` attribute with the value of the `keyname` key.
+All other properties provided to the `data-bind` attribute will be set as element attributes. For example, `data-bind:src="imageSrc"`, `data-bind:alt="altText"`, etc. Other `data-*` attributes can be set. For example: `<div data-bind:data-example="keyname"></div>` will add a `data-example` attribute with the value matching the `keyname` key.
 
 #### Using another attribute value as the data's key
 
