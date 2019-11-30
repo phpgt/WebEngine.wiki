@@ -205,13 +205,12 @@ class Customer extends Entity implements BindDataMapper {
 }
 ```
 
-
-The `BindDataGetter` interface doesn't specify any particular functions to implement, but instead it tells the data binder to handle the object differently. When an element defines a bind key, such as `<span data-bind:text="fullName">Person Name</span>`, the data binder looks for a function called `bindFullName()` on the object, and calls it to get the data value to bind.
+Alternatively, the `BindObject` interface doesn't specify any particular functions to implement, but instead it tells the data binder to handle the object differently. When a bound element defines a bind key, such as `<span data-bind:text="fullName">Person Name</span>`, the data binder looks for a function called `bindFullName()` on the object, and calls it to get the data value to bind.
 
 Example PHP showing `BindDataGetter` usage:
 
 ```php
-class Customer extends Model implements BindDataGetter {
+class Customer extends Entity implements BindObject {
 	private $id;
 	private $forename;
 	private $surname;
@@ -245,11 +244,9 @@ A complete example of this can be seen in the [[Address book tutorial]].
 
 ## `bindValue(string $value)` (implicit binding on a single Element)
 
-When a data-bind property is not provided, this is called implicit binding, and looks like this: `<span data-bind:text>Example</span>`.
+When a data-bind property is not provided, this is called implicit binding. Implicit binding can be used to bind a [Bindable Value][definitions] to any elements that have a `data-bind` attribute without a property, like this: `<span data-bind:text>Example</span>`.
 
-This function only works if there is only one Element with the `data-bind` attribute in the tree where you are binding. 
-
-Using this function directly is not recommended, as it will tightly couple the logic with the view, just as it would when setting `innerText` directly, as described in previous sections. Instead, this function is intended to be used by the `bindList` function, allowing simple elements that represent individual items in a list to be bound using simple syntax. See below for more details.
+This is only useful when binding single values to simple HTML structures, or when using the `bindList` function (see below).
 
 ## `bindList` function
 
