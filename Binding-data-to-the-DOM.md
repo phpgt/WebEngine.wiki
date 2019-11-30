@@ -159,7 +159,7 @@ $element = $document->querySelector("div.output");
 $element->bindData($object);
 ```
 
-The above example has exactly the same effect as the example using an associative array, but the object in this case could be a class from within your application containing other functionality. 
+The above example has exactly the same effect as the example using an associative array, but the object in this case could be a "Model" or "Entity" class from within your application containing other functionality.
 
 It is possible to use magic methods to define custom behaviour when getting the property value of an object, but magic methods often lead to less readable code that is more difficult to maintain. If custom behaviour is required, the `BindDataGetter` or `BindDataMapper` interfaces can help keep code clean and readable.
 
