@@ -250,9 +250,9 @@ This is only useful when binding single values to simple HTML structures, or whe
 
 ## `bindList` function
 
-The `bindList` function is used to **output a freshly cloned template element _per_ row of data**. The single parameter passed to the function should be an iterable object such as an array.
+The `bindList` function is used to **output a freshly cloned template element _per_ row of data**. The single parameter passed to the function should be an iterable object such as an array. This functionality relies on the [[DOM Templates]] functionality.
 
-Each item within the iteratable should return a bindable object - the same type of object that can be passed to `bindData` (see above for details).
+Each item within the iteratable should return [Bindable Data][definitions] - the same type of object that can be passed to `bindData` (see above for details).
 
 Within the source HTML, to indicate that a particular element should be used to represent a single row of data, apply the `data-template` attribute on the element without any value.
 
@@ -321,9 +321,9 @@ Output HTML after binding:
 </ul>
 ```
 
-### Nested lists (implicit binding)
+## `bindNestedList` function
 
-When the data contains nested lists such as multidimensional arrays, this can also be handled with the `bindList` function. When a value within the data is also an iterable object such as an array, the function will be called recursively, allowing multiple nested HTML elements within the same structure to have the `data-template` attribute.
+When the data contains nested lists such as multidimensional arrays, this can be handled with the `bindNestedList` function. When a value within the iterable data is also an iterable object, the function will be called recursively, allowing multiple nested HTML elements within the same structure to have the `data-template` attribute.
 
 When this function is called, if the key of the data is a string (such as in an associative array), the key will be implicitly bound to the current Element. This allows for associative array-like objects to be used to reduce the repetition of outputting fairly complex HTML structures.
 
@@ -403,7 +403,7 @@ $musicList = [
 	]
 ];
 
-$document->bindList($musicList);
+$document->bindNestedList($musicList);
 ```
 
 An extract of the output HTML is as follows:
@@ -444,12 +444,12 @@ An extract of the output HTML is as follows:
 
 Using the `data-bind` attribute is limited to setting the property value of an element with the data provided to one of the `bind` functions. Properties can't be concatenated or spliced using this method.
 
-Using placeholders in attribute values makes it possible to bind data _within_ the pre-written attributes. This is useful when a long or complicated value simply requires a single value replacing, such as a link containing an ID. To enable placeholder binding, add the `data-bind-parameters` attribute to the element with the placeholder(s).
+Using placeholders in attribute values makes it possible to bind data _within_ the pre-written attributes. This is useful when a long or complicated value simply requires a single value replacing, such as a link containing an ID. To enable attribute binding, add the `data-bind-attributes` attribute to the element with the placeholder(s).
 
 Example:
 
 ```html
-<a id="user-profile" href="/user/{id}/profile" data-bind-parameters>User profile</a>
+<a id="user-profile" href="/user/{id}/profile" data-bind-attributes>User profile</a>
 ```
 
 ```php
