@@ -90,7 +90,7 @@ Provided by [DomTemplate](https://github.com/PhpGt/DomTemplate), there are vario
 
 A "Bindable Value" is a variable that represents a single value, such as: a `string`, `int` or `float` scalar, or any object with a `__toString` function.
 
-"Bindable Data" is a variable that represents a set of key-value pairs: either an associative `array`, any `object` with public properties or an object that implements `BindDataMapper` or `BindObject`.
+"Bindable Data" is a variable that represents a set of key-value pairs: either an associative `array`, any `object` with public properties or an object that implements [`BindObject` or `BindDataMapper`](#binding-an-object-that-implements-bindobject-or-binddatamapper).
 
 ## `bindKeyValue` function
 
