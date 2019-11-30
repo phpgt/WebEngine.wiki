@@ -90,7 +90,7 @@ Provided by [DomTemplate](https://github.com/PhpGt/DomTemplate), there are vario
 
 A "Bindable Value" is a variable that represents a single value, such as: a `string`, `int` or `float` scalar, or any object with a `__toString` function.
 
-"Bindable Data" is a variable that represents a set of key-value pairs: either an associative `array`, any `object` with public properties or an object that implements [`BindObject` or `BindDataMapper`](#binding-an-object-that-implements-bindobject-or-binddatamapper).
+"Bindable Data" is a variable that represents a set of key-value pairs: either an associative `array`, any `object` with public properties or an object that implements [`BindObject` or `BindDataMapper`][bind-object-bind-data-mapper].
 
 ## `bindKeyValue` function
 
@@ -122,7 +122,7 @@ This functionality allows for default data to be added to the actual HTML. Witho
 
 ## `bindData` function
 
-Binding per key-value pair can get repetitive. The `bindData` function allows binding a whole dataset at once. The dataset can be an associative array, an object with public properties exposed, or an object that implements the `BindDataGetter` or `BindDataMapper` interfaces.
+Binding per key-value pair can get repetitive. The `bindData` function allows binding a whole dataset at once. The dataset can be an associative array, an object with public properties exposed, or an object that implements the [`BindObject` or `BindDataMapper` interfaces][bind-object-bind-data-mapper].
 
 This is especially useful when dealing with data structures obtained from a source such as a relational database.
 
@@ -161,7 +161,7 @@ $element->bindData($object);
 
 The above example has exactly the same effect as the example using an associative array, but the object in this case could be a "Model" or "Entity" class from within your application containing other functionality.
 
-It is possible to use magic methods to define custom behaviour when getting the property value of an object, but magic methods often lead to less readable code that is more difficult to maintain. If custom behaviour is required, the `BindDataGetter` or `BindDataMapper` interfaces can help keep code clean and readable.
+In PHP, it is possible to use magic methods to define custom behaviour when getting the property value of an object, but magic methods often lead to less readable code that is more difficult to maintain. If custom behaviour is required, the [`BindObject` or `BindDataMapper` interfaces][bind-object-bind-data-mapper] can help keep code clean and readable.
 
 ### Binding an object that implements `BindObject` or `BindDataMapper`
 
@@ -476,3 +476,4 @@ For a background on the dynamic page mechanism used throughout WebEngine, see th
 To learn more about the underlying templating functionality, see [[DOM Templates]].
 
 [html-lowercase-attributes]: https://html.spec.whatwg.org/multipage/dom.html#custom-data-attribute
+[bind-object-bind-data-mapper]: #binding-an-object-that-implements-bindobject-or-binddatamapper
