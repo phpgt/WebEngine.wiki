@@ -167,14 +167,14 @@ In PHP, it is possible to use magic methods to define custom behaviour when gett
 
 Passing an object with public properties to `bindData` is only really useful when the object is a data object, A.K.A. [plain old PHP object (POPO)](https://stackoverflow.com/questions/41188002/what-does-the-term-plain-old-php-object-popo-exactly-mean).
 
-A common programming design pattern is to use "Model" or "Entity" objects to represent data from a database and provide custom business logic. These objects will typically expose functionality specific to the area of the system they represent, and by implementing either the `BindDataGetter` or `BindDataMapper` interfaces, those same objects can also be used to bind data to the page.
+A common programming design pattern is to use "Model" or "Entity" objects to represent data from a database and provide custom business logic. These objects will typically expose functionality specific to the area of the system they represent, and by implementing either the `BindObject` or `BindDataMapper` interfaces, those same objects can also be used to bind data to the page.
 
-The `BindDataMapper` interface specifies a single function to implement, `bindDataMap`, which must return an iterable object such as an associative array that describes the key-value-pairs required to bind the object's data to the document. The return value of the `bindDataMap` function is passed directly back into to the `bindData` function of the bind element, so can be of any type that is allowed in this context.
+The `BindDataMapper` interface specifies a single function to implement, `bindDataMap`, which must return the key-value-pairs required to bind the object's data to the document, such as an associative array, or any other type of [Bindable Data][definitions]. The return value of the `bindDataMap` function is passed directly back into to the `bindData` function of the bind element.
 
 Example PHP showing `BindDataMapper` usage:
 
 ```php
-class Customer extends Model implements BindDataMapper {
+class Customer extends Entity implements BindDataMapper {
 	private $id;
 	private $forename;
 	private $surname;
@@ -193,12 +193,13 @@ class Customer extends Model implements BindDataMapper {
 	}
 
 // The interface requires the implementation of bindDataMap function,
-// which must return the bindable data in an associative array:
+// which must return the bindable data as key-value-pairs:
 
-	public function bindDataMap():array {
+	public function bindDataMap() {
 		return [
+			"id" => $this->getId(),
 			"fullName" => $this->forename . " " . $this->surname,
-			"customerCode" => $this->id . substr($this->surname, 0, 2);
+			"customerCode" => $this->id . substr($this->surname, 0, 2),
 		];
 	}
 }
@@ -477,3 +478,4 @@ To learn more about the underlying templating functionality, see [[DOM Templates
 
 [html-lowercase-attributes]: https://html.spec.whatwg.org/multipage/dom.html#custom-data-attribute
 [bind-object-bind-data-mapper]: #binding-an-object-that-implements-bindobject-or-binddatamapper
+[definitions]: #definitions
