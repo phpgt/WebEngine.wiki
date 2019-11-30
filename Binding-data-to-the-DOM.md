@@ -48,7 +48,7 @@ The following properties are handled specially:
 
 + `text` - sets the element's `innerText` (synonym of `textContent`)
 + `html` - sets the element's `innerHTML`
-+ `value` - sets the element's `nodeValue`, which has different behaviour for different types of element (setting a value on `<select>` or `<input type='radio' />` elements will select the matching option)
++ `value` - sets the element's `nodeValue`, which has different behaviour for different types of element (setting a value on a `<select>` element will select the matching option)
 
 All other properties provided to the `data-bind` attribute will be set as element attributes. For example, `data-bind:src="imageSrc"`, `data-bind:alt="altText"`, etc. Other `data-*` attributes can be set. For example: `<div data-bind:data-example="keyname"></div>` will add a `data-example` attribute with the value of the `keyname` key.
 
