@@ -1,10 +1,10 @@
 > Document data binding is provided as part of the DOM template repository, which is separately maintained at https://github.com/PhpGt/DomTemplate
 
-## Binding data to placeholder elements
-
 Thanks to the power of having the DOM to hand on the server, it's possible to set the content of HTML elements from PHP without having to echo strings of HTML directly. Using standard [[DOM manipulation]], you can achieve this by setting Element properties such as `innerText` or `value`, for example.
 
 However, manipulating the DOM directly can lead to tightly coupled code, meaning that your PHP code may break if the HTML is altered at a later date. A better way to bind data to an element is to use the `data-bind` attribute on the element in the HTML, as described in this section.
+
+## Binding data to placeholder elements
 
 Any element that you wish to output dynamic data to can have the `data-bind` attribute added to it. The syntax of this attribute is the following:
 
