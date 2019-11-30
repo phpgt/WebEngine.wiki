@@ -159,7 +159,7 @@ The above example has exactly the same effect as the example using an associativ
 
 It is possible to use magic methods to define custom behaviour when getting the property value of an object, but magic methods often lead to less readable code that is more difficult to maintain. If custom behaviour is required, the `BindDataGetter` or `BindDataMapper` interfaces can help keep code clean and readable.
 
-### Binding an object that implements `BindDataGetter` or `BindDataMapper`
+### Binding an object that implements `BindObject` or `BindDataMapper`
 
 Passing an object with public properties to `bindData` is only really useful when the object is a data object, A.K.A. [plain old PHP object (POPO)](https://stackoverflow.com/questions/41188002/what-does-the-term-plain-old-php-object-popo-exactly-mean).
 
