@@ -101,7 +101,7 @@ The simplest example is binding a single key-value pair to a single element in t
 HTML:
 
 ```html
-<h1>Welcome, <span data-bind:text="name">yourname</span></h1>
+<h1>Welcome, <span data-bind:text="name">user</span>!</h1>
 ```
 
 PHP:
@@ -117,6 +117,8 @@ Rendered output:
 ```
 
 In the above example, notice how the element that is referenced in PHP is the `h1`, but the actual binding is done on the child `span` element. If there are any matching `data-bind` attributes present on _any_ children of the referenced Element, the binding will be made on those elements too. Nothing happens if `bindKeyValue` is called on an Element that doesn't contain any matching `data-bind` elements.
+
+This functionality allows for default data to be added to the actual HTML. Without performing any data binding, the above example will still output "Welcome, user!".
 
 ## `bindData` function
 
