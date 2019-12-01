@@ -492,4 +492,4 @@ To learn more about the underlying templating functionality, see [[DOM Templates
 [html-lowercase-attributes]: https://html.spec.whatwg.org/multipage/dom.html#custom-data-attribute
 [bind-object-bind-data-mapper]: #binding-an-object-that-implements-bindobject-or-binddatamapper
 [definitions]: #definitions
-[binding-bool]: #
+[binding-bool]: #only-binding-truthy-values
