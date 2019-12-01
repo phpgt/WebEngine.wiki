@@ -76,6 +76,22 @@ $element->bindKeyValue("empId", 123);
 $element->bindKeyValue("empName", "Mrs. Example");
 ```
 
+### Only binding truthy values
+
+It is a common requirement to have to output a flag to the DOM. For example, adding a class to an element when a navigation menu is "selected" or a to do item is "completed".
+
+```html
+<ul class="todo-list">
+	<li data-bind:class="completed">
+		<span>Walk the cat</span>
+	</li>
+</ul>
+```
+
+```php
+$document->bindData("selected", true);
+```
+
 ## Bind functions
 
 Provided by [DomTemplate](https://github.com/PhpGt/DomTemplate), there are various bind functions made available on all DOM Elements. You can call these methods on any Element, including the Document itself.
@@ -88,7 +104,7 @@ Provided by [DomTemplate](https://github.com/PhpGt/DomTemplate), there are vario
 
 ### Definitions
 
-A "Bindable Value" is a variable that represents a single value, such as: a `string`, `int` or `float` scalar, or any object with a `__toString` function.
+A "Bindable Value" is a variable that represents a single value, such as: a `string`, `int`, `float` or `bool` scalar, or any object with a `__toString` function ([binding a bool][binding-bool] is handled differently to other types).
 
 "Bindable Data" is a variable that represents a set of key-value pairs: either an associative `array`, any `object` with public properties or an object that implements [`BindObject` or `BindDataMapper`][bind-object-bind-data-mapper].
 
@@ -476,3 +492,4 @@ To learn more about the underlying templating functionality, see [[DOM Templates
 [html-lowercase-attributes]: https://html.spec.whatwg.org/multipage/dom.html#custom-data-attribute
 [bind-object-bind-data-mapper]: #binding-an-object-that-implements-bindobject-or-binddatamapper
 [definitions]: #definitions
+[binding-bool]: #
