@@ -78,18 +78,22 @@ $element->bindKeyValue("empName", "Mrs. Example");
 
 ### Binding boolean values
 
-It is a common requirement to have to output a flag to the DOM. For example, adding a class to an element when a navigation menu is "selected" or a to do item is "completed".
+When a boolean value is passed to a bind function, it behaves slightly differently. The boolean is used to define whether the bind value's key should be output to the element.
+
+This is useful when a flag is required to be output to the DOM. For example, adding a class to an element when a navigation menu is "selected" or a to do item is "completed".
+
+This technique can be used to bind a predefined value to an element only when the bind key is true. When a false value is bound, nothing will be bound to the DOM.
+
+Example adding the "open" class to a <menu> element that already contains classes:
 
 ```html
-<ul class="todo-list">
-	<li data-bind:class="completed">
-		<span>Walk the cat</span>
-	</li>
-</ul>
+<menu class="main-menu positive" data-bind:class="open">
+	...
+</menu>
 ```
 
 ```php
-$document->bindData("selected", true);
+$document->querySelector("menu")->bindKeyValue("open", true);
 ```
 
 ## Bind functions
