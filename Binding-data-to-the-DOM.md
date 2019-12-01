@@ -84,7 +84,7 @@ This is useful when a flag is required to be output to the DOM. For example, add
 
 This technique can be used to bind a predefined value to an element only when the bind key is true. When a false value is bound, nothing will be bound to the DOM.
 
-Example adding the "open" class to a <menu> element that already contains classes:
+Example adding the "open" class to a `<menu>` element that already contains classes:
 
 ```html
 <menu class="main-menu positive" data-bind:class="open">
