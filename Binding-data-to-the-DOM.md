@@ -76,7 +76,7 @@ $element->bindKeyValue("empId", 123);
 $element->bindKeyValue("empName", "Mrs. Example");
 ```
 
-### Only binding truthy values
+### Binding boolean values
 
 It is a common requirement to have to output a flag to the DOM. For example, adding a class to an element when a navigation menu is "selected" or a to do item is "completed".
 
@@ -492,4 +492,4 @@ To learn more about the underlying templating functionality, see [[DOM Templates
 [html-lowercase-attributes]: https://html.spec.whatwg.org/multipage/dom.html#custom-data-attribute
 [bind-object-bind-data-mapper]: #binding-an-object-that-implements-bindobject-or-binddatamapper
 [definitions]: #definitions
-[binding-bool]: #only-binding-truthy-values
+[binding-bool]: #binding-boolean-values
