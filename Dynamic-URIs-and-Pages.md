@@ -6,7 +6,7 @@ The Page View can be made dynamic by adding a [[Page Logic]] file at `page/blog/
 
 Each part of the dynamic URI that is prefixed with an `@` symbol can be retrieved by the `dynamicPath` property of the PageLogic class. For example, in the URI `/blog/2009/08/04/example-blog-title`, `$this->dynamicPath->get("year")` would return `2009`, and `$this->dynamicPath->get("title")` would return `"example-blog-title"`.
 
-As with all Page Logic classes, the class namespace must relate to the path of the file so that it can be autoloaded correctly. For dynamic URIs, the following namespace and class name must be used:
+As with all Page Logic classes, the class namespace must relate to the path of the file so that it can be autoloaded correctly. For dynamic URIs, the following namespace and class naming convention must be used:
 
 ```php
 namespace App\Page\_DynamicDirectory;
