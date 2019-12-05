@@ -1,9 +1,9 @@
-// TODO: Useful to have site-wide headers and footers.
+For all pages of an application there is always going to be some shared HTML at the top and bottom of the page. It's beneficial to keep this code consistent between page views, and not to repeat the same HTML across multiple source pages. The parts of the [[Page View]] that are the same for all pages can be put into special files named `_header.html` and `_footer.html`, and will be automatically applied to all views in the same directory or deeper.
 
 Overriding headers and footers in directories
 ---------------------------------------------
 
-It is possible to override the header and/or footer for nested directories by placing another header/footer file in a lower directory, such as `page/admin/_header.html`. In this example, all page requests to `/admin` and deeper (such as `/admin/settings`, `/admin/users`) will have the new header applied.
+It is possible to override the header and/or footer for nested directories by placing another header/footer file in a lower directory, such as `page/admin/_header.html`. In this example, all page requests to `/admin` and deeper (such as `/admin/settings`, `/admin/users`) will have the new header applied, however it's always a good idea to keep the headers and footers as consistent as possible across all views of the application.
 
 Disabling headers and footers per file
 --------------------------------------
