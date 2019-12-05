@@ -58,7 +58,7 @@ A component **must have a hyphen in its name**. This requirement is [defined by 
 
 After a component has been loaded and its custom tag has been replaced, the root element(s) of the component will have their component name added to the class attribute, prefixed with `c-`.
 
-For example, the `<main-menu>` component mentioned above will be replaced with the `<ul>` contained within the component's html source. The replacement element will have the class `c-main-menu` added, allowing you to reference it with the `.c-main-menu` CSS selector.
+For example, the `<main-menu>` component mentioned above will be replaced with the `<ul>` contained within the component's html source. The replacement element will have the class `c-main-menu` added, allowing you to reference it with the `.c-main-menu` CSS selector using [[DOM manipulation]].
 
 If the component consists of multiple root elements, all root elements will receive the class.
 
