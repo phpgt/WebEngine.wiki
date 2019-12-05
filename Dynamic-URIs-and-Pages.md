@@ -21,7 +21,7 @@ For the blog example above, we would have the following Page Logic class:
 namespace App\Page\Blog\_Year\_Month\_Day;
 
 class _TitlePage extends \Gt\Logic\Page {
-	public function go() {
+	function go() {
 		$year = $this->dynamicPath->get("year");
 		$month = $this->dynamicPath->get("month");
 		$day = $this->dynamicPath->get("day");
