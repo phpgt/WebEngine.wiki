@@ -129,6 +129,8 @@ The code in your application's Logic classes has full access to the user input, 
 
 // `when` only calls callback when provided input is present
 
+// `or` functionality...
+
 ## Handling multiple input
 
 // Square brackets - MultipleInputDatum
