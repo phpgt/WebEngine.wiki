@@ -17,7 +17,7 @@ A complex URI `https://henry:s3cr3t@www.example.com:8301/colour/red?sort=price&f
 + `8301` - the **port**
 + `/colour/red` - the **path**
 + `sort=price&filter=new` - the **query** or querystring
-+ `option` - the **fragment**
++ `options` - the **fragment**
 
 Throughout PHP.Gt, wherever a URI is referenced, an object that implements [PSR-7's `UriInterface`][psr7] is used. From within WebEngine Page Logic, the current URI can be obtained with `$this->server->getRequestUri()`. This allows the use of the following PSR-7 functions:
 
@@ -38,18 +38,18 @@ A common technique to match incoming requests with the correct areas of code is 
 
 In WebEngine applications, routing is done by following a naming convention: the URI path that is requested is used to identify which page view and logic to load. For example, a request to `https://www.example.com/about` has a URI path of `/about`, which means that the HTML source for the request will be defined in your application source `page/about.html`, and the optional page logic will be defined in `page/about.php`.
 
-All requests should have a page view to respond with, which can utilise [[DOM templates]] to remove repetition, and can have an optional logic class to make the page dynamic.
+Having a separate view file for every possible request will only get you so far. When necessary, it is possible to use [[dynamic URIs and pages]] to break out parts of the path into variables that can be read by PHP.
 
-Continue reading about [[Page view]] and [[Page logic]].
+Continue reading about [[Page view]] and [[Page logic]], and how further repetition can be removed by utilising [[DOM templates]] and [[Headers and footers]]
 
 ## Accessing the current URI in a WebEngine application
 
 In WebEngine applications, all [superglobals are protected][globals], which means the `$_SERVER` superglobal is not available. Instead, the values of `$_SERVER` are exposed through the [`Server` class][server-class] (part of PHP.Gt/Http) and encapsulated within your [Page Logic][page-logic].
 
-From within any [Page Logic class][page-logic], you can obtain the current requested URI using the `getRequestUri` function of the `Server` object, as follows:
+From within any [Page Logic class][page-logic], you can obtain the current requested URI using the `getRequestUri()` function of the `Server` object, as follows:
 
 ```php
-public function checkCurrentURI() {
+function go() {
 	$uri = $this->server->getRequestUri();
 	$host = $uri->getHost();
 	$path = $uri->getPath();
