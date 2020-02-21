@@ -27,7 +27,7 @@ Without a package manager, installation instructions are provided on [Composer's
 
 ### 2. Globally require PHP.Gt's installer
 
-Once Composer is installed on your system, run the command `composer require -g phpgt/installer` to download the installer repository to Composer's own directory (rather than the default behaviour of using the current directory).
+Once Composer is installed on your system, run the command `composer global require phpgt/installer` to download the installer repository to Composer's own directory (rather than the default behaviour of using the current directory).
 
 ### 3. Adding Composer's bin directory to your PATH
 
