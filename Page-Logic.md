@@ -40,5 +40,10 @@ Properties exposed to Page Logic
 
 // TODO: List of all properties (document, database, etc.)
 
+Automatic Logic Properties
+--------------------------
+
+// TODO: Similar to concept of autowiring in Symfony.
+
 [mvc]: Application-architecture#model-view-controller-mvc
 [psr-4]: https://www.php-fig.org/psr/psr-4/
