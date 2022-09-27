@@ -6,8 +6,8 @@ Introduction
 + [[gt commands]]
 + [[Blueprints]]
 
-Tutorials
-=========
+[[Tutorials]]
+=============
 
 + [Hello, World!](hello-world-tutorial)
 + [Hello, You!](hello-you-tutorial)
