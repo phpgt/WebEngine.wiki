@@ -3,7 +3,7 @@ Introduction
 
 Web frameworks offer many features, but often come with steep learning curves or imposing rules. The motivation behind WebEngine is the belief that what a framework can offer can be achieved by **eliminating code rather than adding more**. 
 
-The core concept behind WebEngine is that **applications start static first**, the simplest application consisting of a single file at `page/index.html` ([[Hello World tutorial]]).
+The core concept behind WebEngine is that **applications start static first**, the simplest application consisting of a single file at `page/index.html` ([see the [Hello World tutorial]]).
 
 A clean separation of concerns is promoted, as described in [[application architecture]], so that the business logic, page logic and any client side code can be written and maintained separately.
 
