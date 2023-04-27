@@ -5,6 +5,7 @@ Introduction
 + [[Installation]]
 + [[gt commands]]
 + [[Blueprints]]
++ [[PHP.Gt overview]]
 
 [[Tutorials]]
 =============
