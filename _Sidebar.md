@@ -1,6 +1,7 @@
 Introduction
 ============
 
++ [[WebEngine's core principals]]
 + [[Quick start]]
 + [[Installation]]
 + [[gt commands]]
