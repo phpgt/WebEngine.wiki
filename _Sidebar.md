@@ -49,6 +49,9 @@ Further reading
 
 + [[Distinct Logic Authority]]
 + [[SPA vs MPA]]
++ [[Speed & benchmarks]]
++ [[Caching]]
++ [[Service workers]]
 + [[Updating parts of a page dynamically]]
 + [[Multi-pass rendering]]
 + [[Repository-Entity Pattern]]
