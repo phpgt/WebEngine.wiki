@@ -8,7 +8,7 @@ WebEngine is designed to work with existing web technologies, rather than invent
 
 # 2. Optimise for humans
 
-People use WebEngine because it aligns with their personal values of what it means to be a developer, not because it's the fastest, securest, lightweightest, etc.
+People use WebEngine because it aligns with their personal values of what it means to be a developer, not just because it's the fastest, securest, lightweightest, etc.
 
 A good developer experience breeds a good user experience. 
 
