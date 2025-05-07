@@ -39,6 +39,8 @@ It's a good idea to pick a directory on your computer to put all your coding pro
 Let's assume you want to use the `~/Code/Tutorials` directory to use for your test projects like this. In your terminal, go to that directory and execute the following command:
 
 ```
+mkdir -p ~/code/tutorials
+cd ~/code/tutorials
 gt create first-webengine-app
 ```
 
