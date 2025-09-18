@@ -1,15 +1,17 @@
 Introduction
 ============
 
-Web frameworks offer many features, but often come with steep learning curves or imposing rules. The motivation behind WebEngine is the belief that what a framework can offer can be achieved by **eliminating code rather than adding more**. 
+WebEngine is an ergonomic toolkit for building web applications. It follows a static-first approach: development begins using plain HTML files, with PHP introduced only when needed. Dynamic behaviour is handled through server-side DOM manipulation, mirroring well-known client-side techniques.
+
+Web frameworks offer many features, but often come with steep learning curves or imposing rules. The motivation behind this project is the belief that what a framework can offer can be achieved by **eliminating code rather than adding more**.
 
 The core concept behind WebEngine is that **applications start static first**, the simplest application consisting of a single file at `page/index.html` (see the [[Hello World tutorial]]).
 
 A clean separation of concerns is promoted, as described in [[application architecture]], so that the business logic, page logic and any client side code can be written and maintained separately.
 
-When a page is ready to be made dynamic, PHP files can be added with the same name as their HTML counterparts; `index.html` is powered by `index.php`, `about.html` is powered by `about.php`, etc. Read more about the relationship between [[Page View]] and [[Page Logic]]. Dynamic pages are made possible by [[binding data to the DOM]].
+When a page is ready to be made dynamic, PHP files can be added with the same name as their HTML counterparts; `index.html` is powered by `index.php`, `about.html` is powered by `about.php`, etc. Read more about the relationship between [[Page View]] and [[Page Logic]]. Dynamic pages are made possible by [[binding data to the DOM]], and dynamic URLs are made possible by [[the router]].
 
-> **Important** - The documentation here is written for WebEngine V3 which is currently in pre-release stage. As each repository of PHP.Gt reaches stable release, its functionality will be included in WebEngine, but currently there may be gaps in functionality. Please see the releases section for updates when everything reaches stable release.
+WebEngine is designed to step aside quickly once the initial request is routed. The framework calls your page's `go()` function and uses the [[Service Loader]] to handle any object context, leaving you free to focus on application logic written in plain PHP classes. Because the framework avoids tying your code to its own structures, moving the same logic into another environment or framework requires little adaptation.
 
 Main features
 -------------
