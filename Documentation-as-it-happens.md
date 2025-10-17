@@ -31,7 +31,8 @@ The Redirect class automatically discovers and loads the single redirect file us
 
 - INI
   - Flat (no sections): each line `oldURI=newURI` uses the default status 307.
-  - Sectioned: use numeric status code sections, e.g.:
+  - Sectioned: use numeric status code sections.
+  - Section names must be numeric between 301 and 308 inclusive; any non-numeric section causes a `RedirectException`.
 
 ```ini
 [301]
@@ -39,8 +40,6 @@ The Redirect class automatically discovers and loads the single redirect file us
 [303]
 /see-other=/somewhere
 ```
-
-  - Section names must be numeric between 301 and 308 inclusive; any non-numeric section causes a `RedirectException`.
 
 - CSV
   - Columns: `oldURI,newURI[,status]`
