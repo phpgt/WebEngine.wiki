@@ -38,6 +38,7 @@ The Redirect class automatically discovers and loads the single redirect file us
 /moved=/new-location
 [303]
 /see-other=/somewhere
+```
 
   - Section names must be numeric between 301 and 308 inclusive; any non-numeric section causes a `RedirectException`.
 
