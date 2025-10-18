@@ -1,3 +1,6 @@
+> The documentation is being revised. While it's being worked on, notes are being kept in [[Documentation WIP]].
+
+
 Introduction
 ============
 
