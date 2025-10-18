@@ -3,6 +3,10 @@ This is a notepad that I'm scratching down all the documentation points that nee
 - `init.php` is a special file that you can put into the root of your project to execute before every request. Use it to set up the PHP environment before anything else is executed.
 - `redirect.csv` - the first of the "control files" that can control the way the execution happens.
 
+<details>
+
+<summary>Redirect control</summary>
+
 # Redirect control
 
 This component lets you define site-wide redirects in a single file in your project root, applied before the page lifecycle begins. It is designed to be simple to maintain, friendly for editors, and safe by default.
@@ -80,3 +84,26 @@ Non-numeric INI sections and non-numeric third columns in CSV/TSV throw a `Redir
 - `Redirect` determines the loader from the file extension (INI, CSV, TSV) and populates an internal `RedirectMap`.
 - Literal rules and regex rules are both supported. Matching prefers literal rules first; if no literal match is found, regex rules are evaluated in a deterministic order.
 - Only a single redirect file may exist; if none is found, `getRedirectUri` returns null and execute does nothing.
+
+</details>
+
+<details>
+
+<summary>Debug timer</summary>
+
+# Debug timer
+
+The debug timer is for measuring elapsed time within the request lifecycle.
+
+Behavior:
+
+- On construction, records the start time.
+- Call stop() to record the end time.
+- Call getDelta() to retrieve the elapsed time in seconds (float).
+
+Testability:
+
+- Accepts an optional Closure $timeGetter to supply the current time.
+- By default, this calls microtime(true).
+
+</details>
