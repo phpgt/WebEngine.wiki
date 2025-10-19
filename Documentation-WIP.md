@@ -131,3 +131,31 @@ When Composer's autoloader is properly configured and generated via "composer du
 Composer's autoloader is preferred for its performance optimisations and efficient class map caching. This fallback autoloader ensures developers can still work on the project during initial setup or when Composer isn't fully configured - exactly when maintaining momentum is most crucial in a project.
 
 </details>
+
+<details>
+
+<summary>Setup/teardown scripts</summary>
+
+# Setup and Teardown Scripts
+
+This framework supports optional `setup.php` and `teardown.php` scripts that can be placed in the root of your project directory. These scripts execute as plain PHP files during the application lifecycle, providing hooks for environment configuration, debugging, or any custom initialisation/cleanup tasks.
+
+## Overview
+
+- `setup.php` - Executes before the main application dispatch process
+- `teardown.php` - Executes after the application has finished processing
+
+Both scripts are optional and will only execute if they exist in your project root.
+
+## Use Cases
+
+These scripts are useful for:
+
+- Environment Configuration - Set up environment-specific variables or configurations
+- Debugging - Add debug statements, profiling, or logging initialisation
+- Development Tools - Register custom error handlers or development-only middleware
+- Resource Initialisation - Pre-load caches, warm up connections, or perform health checks
+- Cleanup Tasks - Close connections, flush logs, or perform garbage collection
+- Testing Setup - Configure test-specific services or mock dependencies
+
+</details>
