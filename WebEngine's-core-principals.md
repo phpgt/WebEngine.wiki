@@ -12,7 +12,7 @@ People choose a web framework because it aligns with their personal values of wh
 
 A good developer experience breeds a good user experience. 
 
-WebEngine development is designed to insight joy, and with that, everyone is happy.
+WebEngine development is designed to incite joy, and with that, everyone is happy.
 
 # 3. Start static: HTML is excellent
 
