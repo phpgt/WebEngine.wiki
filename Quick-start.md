@@ -6,17 +6,17 @@ For alternative installation instructions, see the [[installation]] page.
 Automated installer
 -------------------
 
-The automated installer will get your computer set up automatically and enable the `gt` commands in your terminal. It will explain what it is doing before each step. To run it, paste this into your Bash terminal:
+The automated installer will get your computer set up automatically and enable the `gt` commands in your terminal. It will explain what it is doing before each step. To run it, paste this into your terminal:
 
 ```
-curl https://install.php.gt | bash
+curl https://install.php.gt | sh
 ```
 
-> Important! Never run the automated installer on a production server. Piping a command from the internet into your bash prompt could be used by a malicious user as a vector of attack. Even on a development computer it is a good idea to inspect the install script before executing. You can do this in three steps:
+> Important! Never run the automated installer on a production server. Piping a command from the internet into your shell could be used by a malicious user as a vector of attack. Even on a development computer it is a good idea to inspect the install script before executing. You can do this in three steps:
 >
 > 1) wget https://install.php.gt -O install.sh
 > 2) less install.sh
-> 3) bash install.sh
+> 3) sh install.sh
 
 Once you can type `gt` to get a list of available commands, you're ready to go.
 
