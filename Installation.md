@@ -3,14 +3,14 @@ The recommended installation technique is to use Composer to globally install PH
 The automated installer will get your computer set up automatically and enable the `gt` commands in your terminal. It will explain what it is doing before each step. To run it, paste this into your Bash terminal:
 
 ```
-curl https://install.php.gt | bash
+curl https://install.php.gt | sh
 ```
 
-> Important! Never run the automated installer on a production server. Piping a command from the internet into your bash prompt could be used by a malicious user as a vector of attack. Even on a development computer it is a good idea to inspect the install script before executing. You can do this in three steps:
+> Important! Never run the automated installer on a production server. Piping a command from the internet into your shell could be used by a malicious user as a vector of attack. Even on a development computer it is a good idea to inspect the install script before executing. You can do this in three steps:
 >
 > 1) wget https://install.php.gt -O install.sh
 > 2) less install.sh
-> 3) bash install.sh
+> 3) sh install.sh
 
 This technique may not be possible or preferable to all developers, so this section will explain different approaches to installing the WebEngine development environment.
 
