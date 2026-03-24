@@ -1,10 +1,7 @@
-> The documentation is being revised. While it's being worked on, notes are being kept in [[Documentation WIP]].
-
-
 Introduction
 ============
 
-WebEngine is an ergonomic toolkit for building web applications. It follows a static-first approach: development begins using plain HTML files, with PHP introduced only when needed. Dynamic behaviour is handled through server-side DOM manipulation, mirroring well-known client-side techniques.
+WebEngine is an ergonomic toolkit for building web applications using HTML and PHP. It follows a static-first approach: page development begins using plain HTML files, with PHP introduced only when needed. Dynamic behaviour is handled through server-side DOM manipulation, mirroring well-known client-side techniques.
 
 Web frameworks offer many features, but often come with steep learning curves or imposing rules. The motivation behind this project is the belief that what a framework can offer can be achieved by **eliminating code rather than adding more**.
 
@@ -51,8 +48,8 @@ The core concepts to know are detailed in the "User guide", starting with [the r
 Help & Support
 ==============
 
-Use [Stack Overflow](https://stackoverflow.com/questions/tagged/webengine) to get help with technical issues. Tag your question with `webengine` and a developer will be alerted to answer your question as soon as possible.
+Use [GitHub Discussions](https://github.com/orgs/phpgt/discussions/categories/help-questions) to get help with technical issues. A developer will be alerted to answer your question as soon as possible.
 
-Report bugs and suggest features on the [Github issue tracker](https://github.com/PhpGt/WebEngine/issues).
+Report bugs and suggest features on the [GitHub issue tracker](https://github.com/PhpGt/WebEngine/issues).
 
 [phpgt-repos]: https://github.com/PhpGt
