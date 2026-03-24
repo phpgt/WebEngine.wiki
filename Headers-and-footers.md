@@ -5,6 +5,13 @@ Overriding headers and footers in directories
 
 It is possible to override the header and/or footer for nested directories by placing another header/footer file in a lower directory, such as `page/admin/_header.html`. In this example, all page requests to `/admin` and deeper (such as `/admin/settings`, `/admin/users`) will have the new header applied, however it's always a good idea to keep the headers and footers as consistent as possible across all views of the application.
 
+Headers, footers and partials
+-----------------------------
+
+Header and footer view files cannot be used at the same time as partial page templates.
+
+If a page uses partial inheritance, for example by declaring an `extends` directive for a partial in the configured partial directory, then the page must not also be assembled from `_header.html` or `_footer.html` files. WebEngine will throw an exception to prevent mixing the two templating approaches in the same response.
+
 Disabling headers and footers per file
 --------------------------------------
 

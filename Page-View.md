@@ -30,6 +30,8 @@ The use of header and footer view files is a special templating technique and pr
 
 Any HTML content that is stored within `page/_header.html` and `page/_footer.html` is prefixed/suffixed to the page response, for every page that is requested at the same-or-lower directory level of the header/footer file.
 
+Header/footer templates are mutually exclusive with partial page templates. A page should use one approach or the other, not both within the same response.
+
 Learn more in the [[Headers and footers]] section.
 
 Dynamic paths
