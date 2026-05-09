@@ -1,5 +1,19 @@
-Blueprints are small WebEngine applications that have the basics built already, such as rudimentary page layout and functionality for a blog/shop/gallery/etc. They allow you to base new projects on them, to get started with development as quickly as possible.
+- Explain starter projects or templates for new applications.
+- Explain how they reduce repetitive setup work or just get you started.
 
-A list of blueprints can be found at https://php.gt/blueprints, which takes its source from the Github organisation https://github.com/WebEngineBlueprints
+## When to use blueprints
 
-To create a new application with a specified blueprint, use `gt create DIRECTORY --blueprint BLUEPRINT`.
+- Prototyping.
+- Team-standard project setup.
+- Starting from a proven application shape.
+
+## Blueprint directory
+
+- List out the basic blueprints (the same as the tutorials covered).
+- Link to the live list of blueprints.
+- Explain how this can be done using `gt create`.
+- Explain that blueprints accelerate setup but should not hide the fundamentals.
+
+*****
+
+Let's check out the [[application architecture]] page to build readable and maintainable projects.

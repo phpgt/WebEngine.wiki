@@ -1,9 +1,26 @@
-All repositories within PHP.Gt adhere to the PHP.Gt/StyleGuide.
+- Explain that WebEngine relies heavily on obvious file and naming conventions.
+- Explain that style choices directly affect navigability.
+- Explain that there is a coding styleguide that PHP.GT projects follow, linking to it. State that it isn't necessary to follow this, but it's important to be consistent.
 
-This guide describes the preferred PHP coding style within core PHP.Gt repositories and as a basis for other projects' style guides.
+## Naming and path mapping
 
-Individual developers and teams are likely to have their own strong views on certain coding styles, so this set of documents should be seen as a guide, not a rulebook. That being said, everything that is documented here is the preference of core developers, so please consider the points within before submitting pull requests.
+- Cover page files, logic files, classes, queries, and assets.
+- Explain the value of names that reflect either namespaces or URLs clearly.
 
-The intent of this document is to help guide the style of code contributions to maintain a consistent style throughout repositories, and to define and justify the decisions made within. For a more mainstream and widely adopted styleguide, please see PHP Framework Interop Group's PSR-2.
+## Page logic style
 
-Check it out: https://php.gt/StyleGuide
+- Encourage small, readable handlers.
+- Encourage explicit action names and clear binding steps.
+
+## Application class style
+
+- Encourage framework-light classes.
+- Encourage cohesive responsibilities and clear interfaces.
+
+## HTML and template style
+
+- Encourage semantic markup and deliberate use of binding attributes.
+
+*****
+
+Running, testing, and deploying applications requires a [[PHP environment setup]].

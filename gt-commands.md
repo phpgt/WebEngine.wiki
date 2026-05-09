@@ -1,16 +1,23 @@
-The PHP.Gt command line interface makes it easy to perform common tasks when starting new projects or deploying them to servers.
+- Act as the command reference for the CLI.
+- Link back to the conceptual “gt command overview” page.
 
-All commands are made through the `gt` command:
+## Command reference structure
 
-+ `gt create ProjectDirectory Namespace [Blueprint]` - create a new application in the `ProjectDirectory` directory, using the `Namespace` provided, based on the [optional blueprint](blueprints). Default blueprint is "Hello-World".
-+ `gt run` - serve the application and run a build watcher on client side files. This command is a combination of `gt serve` and `gt build`. Configured through [config.ini](configuration).
-+ `gt test [--type UNIT|ACCEPTANCE]` - run all unit/acceptance tests, returning with an exit code of 0 on success.
-+ `gt serve [--port PORT]` - serve the application. Default port is 8080.
-+ `gt build [--watch]` - build the client side assets, optionally watching the directory. Configured through [build.json](build-system).
-+ `gt cron [--watch]` - start any scripts that are scheduled to run now, or keep the script running once per minute using the --watch flag. Configured through [crontab](cron tasks).
+- One section per command.
+- Syntax summary.
+- Important options.
+- Typical use cases.
 
-Commands that are planned for future release:
+## Core commands
 
-+ `gt deploy ENVIRONMENT` - deploy code to the specified environment, as configured through config.ini.
-+ `gt auth` - setup new authentication tokens.
-+ `gt cms URL` - link to a content management system.
+- `gt create`
+- `gt run`
+- `gt serve`
+- `gt build`
+- `gt test`
+- `gt cron`
+- `gt deploy` - work in progress
+
+*****
+
+Check out the [[configuration reference]] page next.

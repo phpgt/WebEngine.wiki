@@ -1,37 +1,24 @@
-> The Build repository is separately maintained at https://github.com/PhpGt/Build
+- Explain the role of copying, compiling, and preparing client-side assets.
+- Clarify that WebEngine keeps this integrated without taking over the whole toolchain.
+- Explain what the `www` directory is and why files need copying in the first place.
 
-WebEngine's responsibility is purely within your application's server-side PHP code, but it plays well with client-side technologies such as EcmaScript and Sass.
+## What the build system handles
 
-As standard, WebEngine comes with the `gt build` command, as described in the [[gt commands]] section, which provides a system for defining and running client-side build processes automatically, using tools already installed by your favourite client-side dependency manager.
+- Client-side assets.
+- Stylesheets and preprocessors.
+- JavaScript compilation or transformation.
+- Static asset copying.
 
-However, if you prefer to use a particular build system, you can do without affecting WebEngine at all.
+## Transparent building
 
-## What does the build system do?
+- Explain how `gt run` and `gt build` relate, and how they are automatic and should be transparent to the developer.
+- Explain the difference between one-off builds and watch mode.
 
-The PHP.Gt/Build system is only concerned with executing pre-defined build commands on client-side files, and does not aim to manage client-side tooling dependencies. The idea is that as a developer you can handle that yourself, or use an already understood client-side dependency manager to handle this for you.
+## Organising Client-Side Assets
 
-// Runs in a separate process to WebEngine
+- Explain where source assets live versus what is served publicly.
+- Encourage keeping authored files separate from built output.
 
-// Can be run with `--watch` flag to execute every time a file changes, which is useful for local development.
+*****
 
-## Configuration with build.json
-
-// Layout of the json file
-
-// Source file patterns to check -> command to run
-
-// Default provided for you by WebEngine
-
-// Allows the use of existing tooling setups with minimal configuration.
-
-## Default capabilities
-
-// ES6 compilation
-
-// Sass compilation
-
-// Asset syncing
-
-## Adding new capabilities
-
-// TODO: Add example of HAML->HTML or something like that.
+- Link forward to “Hello You”.

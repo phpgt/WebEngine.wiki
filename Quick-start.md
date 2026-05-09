@@ -1,40 +1,34 @@
-Install
-=======
+- Explain that this page gets a developer from zero to a running app quickly.
+- Keep it focused on the fastest useful path.
 
-For alternative installation instructions, see the [[installation]] page.
+## Install `gt`
 
-Automated installer
--------------------
+- Explain how to install `gt` quickly.
+- Link to the Installation page for a deeper guide.
+- Understand what `gt` does.
 
-The automated installer will get your computer set up automatically and enable the `gt` commands in your terminal. It will explain what it is doing before each step. To run it, paste this into your terminal:
+## Create a New Project
 
-```
-curl https://install.php.gt | sh
-```
+- Show the minimum `gt create` flow.
+- Explain the role of project name, namespace, and optional blueprint.
 
-> Important! Never run the automated installer on a production server. Piping a command from the internet into your shell could be used by a malicious user as a vector of attack. Even on a development computer it is a good idea to inspect the install script before executing. You can do this in three steps:
->
-> 1) wget https://install.php.gt -O install.sh
-> 2) less install.sh
-> 3) sh install.sh
+### Manually create a project without `gt create`
 
-Once you can type `gt` to get a list of available commands, you're ready to go.
+- Show how to set up an empty PHP project.
+- Use composer to require WebEngine.
+- Set up namespaces and the bare bootstrap files in the fresh project.
 
-Create new project
-==================
+## Run the Project
 
-To start a new project, use the `gt create` command. Syntax for this command is `gt create DIRECTORY [--blueprint BLUEPRINT] [--namespace NAMESPACE]`. The create command will create a new project in the directory specified, and use the optionally supplied blueprint name to base the project from. Specifying no blueprint will create an empty WebEngine application.
+- Show the minimum `gt run` flow.
+- Explain what services it starts locally.
+- Show how to run a project without `gt`.
 
-For example: `gt create MyBlog --blueprint blog` will create a new WebEngine application within the `MyBlog` directory, based off of the `blog` blueprint. A list of blueprints is available here: https://www.php.gt/blueprints .
+## Make the First Change
 
-Read more about [[Blueprints]].
+- Point the reader at the first HTML file to edit.
+- Explain how refreshing the browser reflects static-first development.
 
-Run your project
-----------------
+*****
 
-When you have a project created, the `gt run` command runs a local server available at http://localhost:8080 by default. The run command concurrently runs the client-side build scripts and cron scripts, which are necessary for serving your application locally with full functionality.
-
-Read more in the [[running your application]] section.
-
-[composer]: https://getcomposer.org
-[composer-intro]: https://getcomposer.org/doc/00-intro.md
+Check out the [[gt command overview]], or move on to building our first page in [[Hello World tutorial]].

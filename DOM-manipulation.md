@@ -1,24 +1,23 @@
-> The DOM repository is separately maintained at https://github.com/PhpGt/Dom
+- Explain that WebEngine renders by working with a real document model.
+- Connect this to browser-like mental models for server-side rendering.
 
-// What is DOM?
+## Direct DOM manipulation vs. binding
 
-// Accessing the DOM from PHP.
+- Explain when direct node access is appropriate.
+- Explain when declarative binding is cleaner.
 
-// Warning about tightly coupling logic to views.
+## Typical DOM tasks
 
-// Data binding feature of DomTemplate is recommended, but it's useful to understand the underlying tools first.
+- Finding elements.
+- Updating text and attributes.
+- Inserting or removing nodes.
+- Applying classes and state.
 
-Important data types
---------------------
+## Practical guidance
 
-// Document, HTMLDocument, Node, Element, NodeList, etc. and their DomTemplate extension.
+- Prefer binding for common content output.
+- Use direct DOM manipulation for structural changes or one-off interactions.
 
-Node traversal
---------------
+*****
 
-// TODO.
-
-Node manipulation
------------------
-
-// TODO.
+See how [[binding data to the DOM]] can keep dynamic pages clean and maintainable.

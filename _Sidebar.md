@@ -1,67 +1,80 @@
-Introduction
-============
+# Overview
 
-+ [[WebEngine's core principals]]
-+ [[Quick start]]
-+ [[Installation]]
-+ [[gt commands]]
-+ [[Blueprints]]
-+ [[PHP.Gt overview]]
+- [[Home]]
+- [[What is WebEngine?|What is WebEngine]]
+- [[Core principals]]
+- [[Installation]]
+- [[Quick start]]
+- [[gt command overview]]
 
-[[Tutorials]]
-=============
+# Build your first app
 
-+ [Hello, World!](hello-world-tutorial)
-+ [Hello, You!](hello-you-tutorial)
-+ [Todo list](todo-list-tutorial)
-+ [Address book](address-book-tutorial)
+- [[Hello World tutorial]]
+- [[Project layout]]
+- [[Run an application]]
+- [[Request-response lifecycle]]
 
-User guide
-==========
+# Pages, routes, and views
 
-+ [[Request-response lifecycle]]
-+ [[Running your application]]
-+ [[Project layout]]
-+ [[Application architecture]]
-+ [[Web servers]]
-+ [[URIs]]
-+ [[Page view]]
-+ [[Dynamic URIs and pages]]
-+ [[Headers and footers]]
-+ [[Page logic]]
-+ [[Protected globals]]
-+ [[User input]]
-+ [[Cookies]]
-+ [[Sessions]]
-+ [[DOM manipulation]]
-+ [[Custom HTML components]]
-+ [[DOM templates]]
-+ [[Binding data to the DOM]]
-+ [[Database]]
-+ [[Client side assets]]
-+ [[API Webservices]]
-+ [[Security]]
-+ [[Configuration]]
-+ [[Build system]]
-+ [[Coding styleguide]]
+- [[File-based routing]]
+- [[Page views]]
+- [[Page logic]]
+- [[Dynamic URIs]]
+- [[Headers and footers]]
+- [[Custom HTML components]]
+- [[Page partials]]
+- [[Binding data to the DOM]]
+- [[DOM manipulation]]
 
-Further reading
-===============
+# Adding server-side behaviour
 
-+ [[Distinct Logic Authority]]
-+ [[SPA vs MPA]]
-+ [[Speed & benchmarks]]
-+ [[Caching]]
-+ [[Service workers]]
-+ [[Updating parts of a page dynamically]]
-+ [[Multi-pass rendering]]
-+ [[Repository-Entity Pattern]]
+- [[User input]]
+- [[Cookies]]
+- [[Sessions]]
+- [[Protected globals]]
+- [[API responses]]
+- [[Configuration]]
 
-Setup guides
-============
+# Working with data and services
 
-+ [[PHP environment setup]]
-+ [[Database setup]]
-+ [[Sass compilation]]
-+ [[ES6 compilation]]
-+ [[Adding gt to your PATH]]
+- [[Databases]]
+- [[Service Container]]
+- [[Application classes]]
+- [[Build system]]
+
+# Production applications
+
+- [[Hello You tutorial]]
+- [[Todo list tutorial]]
+- [[Address book tutorial]]
+- [[Blueprints]]
+- [[Application architecture]]
+- [[Coding styleguide]]
+
+# Running, testing, and deploying
+
+- [[PHP environment setup]]
+- [[Web servers]]
+- [[Database setup]]
+- [[Asset compilation]]
+- [[Testing WebEngine applications]]
+- [[Production checklist]]
+- [[Security]]
+
+# Reference
+
+- [[gt commands]]
+- [[Configuration reference]]
+- [[Routing reference]]
+- [[Page logic conventions]]
+- [[View and binding reference]]
+- [[Error handling]]
+- [[Project structure reference]]
+
+# Further reading
+
+- [[Distinct Logic Authority]]
+- [[SPA vs MPA]]
+- [[Fluid user experience]]
+- [[Speed and benchmarks]]
+- [[Repository / Entity pattern]]
