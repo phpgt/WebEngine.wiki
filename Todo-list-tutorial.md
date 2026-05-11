@@ -1,26 +1,35 @@
-- Every programming language or framework needs to have a todo list example project.
-- We will build a small but real application with persistence.
-- It will introduce repeated lists, actions, and persistent state.
+Almost every language or framework ends up with a to-do list tutorial somewhere. The reason is simple: it exercises just enough of the stack to be useful without becoming overwhelming.
+
+Here, the to-do list introduces form handling, state, repeated output, and a little application structure.
 
 ## What we'll build
 
-- Form handling.
-- Session-backed state.
-- List rendering.
-- Small-scale application structure.
+This version keeps persistence simple by storing the list in the session. That lets us focus on the WebEngine workflow before adding a real database.
+
+The tutorial introduces:
+
+- form handling
+- session-backed state
+- list rendering
+- a small model represented by application classes
 
 ## Build stages
 
-- Add a form to create items.
-- Store items in the session.
-- Use application classes to represent the model.
-- Render the list from stored data.
-- Mark items complete or remove them.
+The normal flow is:
+
+1. add a form to create items
+2. store the items in the session
+3. represent them with application classes
+4. render the list back into the page
+5. add actions to mark complete or remove items
+
+This is usually the point where the value of thin page logic becomes very clear, because the page needs to coordinate several actions while still staying readable.
 
 ## Taking it further
 
-- How could a database be used?
-- How could multiple users manage their own todo lists concurrently?
+Once the session-backed version works, it is worth asking what changes if the list must be shared between multiple users or survive beyond one browser session. That naturally leads into a database-backed version, which is where the [[address book tutorial]] goes next.
+
+If you want to approach the same tutorial with tests first, there is also a [[todo list TDD tutorial]].
 
 *****
 

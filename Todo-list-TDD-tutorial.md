@@ -1,28 +1,39 @@
-- Doing the [[todo list tutorial]] again, but this time tests are written first.
-- The implementation will be skipped over, because it's already shown in the original tutorial.
+This tutorial revisits the [[todo list tutorial]], but approaches it from test-first development. The implementation details are largely the same, so the focus here is on the order of work rather than on introducing different features.
 
 ## Getting started with TDD
 
-- Good rule: do not write any code until there's a failing test ready for it.
-- Then, write the smallest amount of code possible to satisfy the test.
-- Then repeat - trying to cover all edge cases.
-- When complete, the software will be bulletproof, new features will be easy to add without regressing functionality.
+A simple rule is: do not write application code until there is a failing test ready for it.
+
+The rhythm is usually:
+
+1. write a small failing test
+2. write the smallest amount of code that makes it pass
+3. repeat
+
+That process tends to keep the design small and makes it much harder for behaviour to appear in the application without being covered by a test.
 
 ## First steps
 
-- No need to test that a `TodoItem` class can be constructed, or that its properties are the correct value - that's pointless.
-- First test: the todo list should be empty by default - easy to test.
-- Next: requesting a todo item by ID should be null.
-- Next: after creating a todo item, it should be in the todo list.
-- Next: after creating a todo item, it should be retrievable. Then it should be editable, and the next retrieved todo item should have the changed content.
-- Next: toggle complete status.
-- Next: delete items.
-- Next: entire functionality complete, but this time functionality is provable.
+The first tests should prove useful behaviour, not language features. There is usually no value in testing that a class can simply be constructed.
+
+A more useful sequence is:
+
+- the to-do list is empty by default
+- requesting an item by ID returns `null`
+- creating an item stores it in the list
+- retrieving an item returns the expected data
+- editing an item updates the stored result
+- toggling complete status changes the right value
+- deleting an item removes it cleanly
+
+By the end, the same feature set exists as in the original tutorial, but the behaviour is now proved step by step.
 
 ## Behavioural tests
 
-- Introduce Behat browser testing.
+Once the application classes are covered by PHPUnit, browser-level behaviour can be exercised with Behat so the page interactions are tested as well.
+
+That gives us both kinds of confidence: the business behaviour works, and the user can actually drive it through the browser.
 
 *****
 
-Move on to the next tutorial: [[[[address book tutorial]]]].
+Move on to the next tutorial: [[address book tutorial]].

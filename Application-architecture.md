@@ -1,5 +1,4 @@
-- Explain that file layout and execution flow affect maintainability from the start.
-- Position architecture as a practical concern, not an academic one.
+File layout and execution flow affect maintainability from the very start of a project. In practice, architecture is not an academic concern here. It is simply the question of whether the next developer can find the right file, understand the request flow, and change the application without breaking unrelated things.
 
 ## Software Architecture Pyramid
 
@@ -33,30 +32,35 @@ It's too easy to cheat the layers of an application's architecture if developmen
 
 ## WebEngine example
 
-- Include links out to the separate pages of this wiki where appropriate.
-- Tests. It comes first in the list because [[test-driven development|Testing WebEngine applications]] transforms projects into success.
-- Views.
-- Page logic.
-- Application classes.
-- Entities and domain objects.
-- Data access.
-- Infrastructure and framework glue.
+In a WebEngine application, the pyramid can be read top-down like this:
+
+- [[Testing WebEngine applications]] because the best time to prove behaviour is while the system is still small enough to reason about clearly
+- [[Page Views]] because the shape of the response should usually exist before the implementation grows around it
+- [[Page Logic]] because each request still needs an entry point
+- [[Application classes]] because business behaviour should move out of the page file as soon as it becomes reusable or non-trivial
+- domain entities and value objects where the application's own concepts live
+- [[Databases]] and other infrastructure adapters where persistence and external systems are handled
+- framework glue such as routing, configuration, and the service container
 
 ## Thin page logic
 
-- Explain that page logic should orchestrate rather than own business rules.
-- Show how this keeps pages easy to understand.
+Page logic should orchestrate rather than own business rules. A good page file usually reads like a short story of the request: get the input, call the right service, bind the result, maybe redirect.
+
+That keeps pages easy to understand because the request-specific flow is visible without dragging all the application behaviour into one file.
 
 ## Keeping boundaries clean
 
-- Explain what should and should not cross between layers.
-- Encourage application code that can survive framework changes.
+Try to keep each layer from leaking into the others. Views should not need to know how the database works. Page logic should not need to know the SQL. Application classes should not need to know which page called them.
+
+This does not need to be perfect from day one, but it is a useful direction to keep moving in. Application code that can survive framework changes is usually also application code that is easier to test and easier to explain.
 
 ## Hypermedia
 
-- Explain what the terms means (HTML over HTTP)
-- Explain how writing for hypermedia means not relying on JavaScript, and how that makes better architectural decisions
-- Explain how hypermedia-first projects can be given [[fluid user experience]] to keep the simplicity but gain elegance.
+Hypermedia, in this context, simply means HTML over HTTP. The browser requests a URL, the server returns a document, and links and forms move the user through the system.
+
+Writing for hypermedia first does not mean refusing JavaScript. It means making the URL, the document, and the request flow the primary design. That tends to lead to better architectural decisions because each page state has a clear entry point and a clear response.
+
+Once that foundation is in place, the application can still gain a [[fluid user experience]] without giving up the simplicity of ordinary page requests.
 
 *****
 

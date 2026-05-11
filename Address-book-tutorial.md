@@ -1,30 +1,35 @@
-- Build a larger multi-page application that feels closer to production code.
-- Use a database to persist the state.
-- Make it so multiple users can store their own address book.
+The address book tutorial is where the project starts to feel more like a production application. It uses a real database, spans multiple pages, and benefits from a clearer application architecture.
 
 ## What we'll build
 
-- Multi-page structure.
-- Shared layout.
-- Database-driven pages.
-- Better application layering.
-- More deliberate testing and deployment concerns.
+The application will include:
+
+- a multi-page structure
+- shared layout
+- database-driven pages
+- better layering between page logic and application classes
+- stronger testing and deployment concerns
+
+It also adds a lightweight idea of user ownership so different people can keep their own address books.
 
 ## Build steps
 
-- HTML-first: the address book index page.
-- A single record on its own page.
-- Creating and editing records.
-- Organising page logic and application classes.
-- Hooking up the database.
-- Identify the user with a single username identifier.
+A sensible order is:
+
+1. build the index page in HTML first
+2. add the page for a single record
+3. add create and edit flows
+4. move data access and behaviour into application classes
+5. connect the database
+6. associate records with a simple username identity
+
+By this stage the project starts to use most of the ideas in the earlier chapters together.
 
 ## Taking it further
 
-- Validation.
-- Security.
-- Testing.
-- How to convert simple username identifier to real authentication (use Authwave).
+Once the core address book works, natural next steps include stricter validation, stronger security, a better authentication system, and fuller test coverage.
+
+If the simple username identifier becomes too limiting, it can later be replaced by a proper authentication mechanism rather than being baked into every part of the app from the start.
 
 *****
 

@@ -1,29 +1,37 @@
-- Explain lightweight browser-stored values.
-- Distinguish cookies from sessions.
+Cookies are small values stored by the browser and sent back with later requests. They are useful for lightweight browser-side state such as preferences, one-off identifiers, and the session cookie used by server-side sessions.
+
+In WebEngine, cookie handling is wrapped rather than spread through direct calls to `$_COOKIE` and `setcookie()`. The dedicated cookie package is documented at https://www.php.gt/docs/Cookie/Home/.
 
 ## Working with cookies in WebEngine
 
-- Explain the cookie abstraction and response integration.
-- Explain setting, reading, and deleting cookies at a high level.
+The cookie abstraction makes it clearer when cookies are being read, set, or removed. From application code, that means cookie use can be kept explicit rather than hidden in global state.
+
+At a high level, cookie work usually falls into three jobs:
+
+- reading a value that came from the browser
+- setting a value that should be sent back in the response
+- deleting a cookie that is no longer needed
 
 ## Common uses
 
-- Preferences.
-- Remembered UI state.
-- Non-sensitive identifiers.
-- Session cookie
+Good uses for cookies include:
+
+- user preferences such as theme choice
+- remembered UI state
+- non-sensitive identifiers
+- the session cookie that links a browser to server-side session storage
+
+They are not a good place for sensitive application data.
 
 ## Security
 
-- Cover expiry, path, secure flags, and scope at a conceptual level.
+When setting cookies, think about expiry, path, scope, and whether the cookie should only be sent over HTTPS. Those are ordinary HTTP concerns, but they have a direct effect on how safely the browser handles the value.
 
 ## Cookie banners
 
-- Explain how the law in some countries requires a "cookie banner" due to invasive tracking
-- Adding a banner doesn't help anyone: doesn't prevent invasive tracking, and cookies are not the problem
-- The banners persist on nearly every website because companies fear the fines and don't dare question things
-- The banners actually make online privacy worse over time - training users to blindly click accept
-- The solution: don't abuse use trust - only use technologies that your own privacy policy covers (no third party invasive tools owned by billionaire ad companies)
+In some countries, privacy law has led to widespread use of cookie banners. It is worth remembering that the real issue is not the existence of cookies as a browser feature, but how tracking technology is used.
+
+Adding a banner does not make a privacy-invasive design harmless. In fact, constant banner prompts often train users to click through without reading. A more useful approach is to avoid unnecessary tracking in the first place and make sure the technologies used by the site match the privacy policy you are asking users to trust.
 
 *****
 

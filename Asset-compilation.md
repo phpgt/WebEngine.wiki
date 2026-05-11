@@ -1,25 +1,30 @@
-- Explain how source CSS, JavaScript, and static resources become browser-ready assets.
-- Connect this page to the build system chapter.
-- Even non-compiled static assets need copying to the web root.
+Asset compilation is the practical side of the build system. Source CSS, JavaScript, and static resources need to become files the browser can actually request from the web root.
+
+Even assets that are not "compiled" still often need copying into `www/`.
 
 ## What gets compiled or copied
 
-- SCSS or other stylesheet preprocessors.
-- JavaScript source.
-- Images and static resources.
+Typical examples are:
+
+- Sass or other stylesheet preprocessors
+- JavaScript source files
+- images and other static resources
+
+The exact toolchain is up to the project. WebEngine does not force one front-end stack.
 
 ## Development workflow
 
-- Explain how WebEngine doesn't dictate a build tool.
-- Defaults use npm to install sass, esbuild - but this is down to the developer to decide.
-- Explain watch mode versus one-off builds.
-- Explain how build output reaches the public web root.
+WebEngine does not dictate a build tool, though a common default setup uses npm-installed tools such as `sass` and `esbuild`.
+
+During development, watch mode is useful because the build output updates whenever source files change. One-off builds are useful when checking the pipeline or preparing a release.
+
+The important rule is that the finished assets end up in the public web root so the browser can fetch them.
 
 ## Production workflow
 
-- Explain running builds as part of deployment.
-- Encourage deterministic, repeatable asset preparation.
-- Disable source maps for compiled languages in production.
+In production, builds should be deterministic and repeatable. That usually means running the same build process in CI or deployment rather than relying on manual local steps.
+
+It is also normal to disable source maps and other development-only output in production builds.
 
 *****
 

@@ -1,21 +1,31 @@
-- Explain server-side user state across requests.
-- Contrast with cookies and one-off form input.
+Sessions let the server remember short-lived information about one visitor between requests. That is different from a cookie, which is stored in the browser, and different again from one-off form input, which only exists for the current request.
+
+The dedicated session package is documented at https://www.php.gt/docs/Session/Home/.
 
 ## How WebEngine uses sessions
 
-- Explain session setup during the request lifecycle.
-- Explain where session data is accessed from application code.
+WebEngine sets up the session during the request lifecycle and places it in the service container. That means page logic and application code can request the session object directly when needed, rather than reaching into `$_SESSION`.
+
+In most projects, the session can be treated like any other supplied dependency.
 
 ## Common patterns
 
-- Authentication state.
-- Flash messages.
-- Multi-step workflows.
+Typical session uses include:
+
+- authentication state
+- flash messages after redirects
+- multi-step workflows
+
+These are all cases where the browser needs to move from one request to the next while the server still remembers a little context.
 
 ## Storage and configuration
 
-- Mention handlers and configuration at a high level.
-- Explain how to use other handlers such as Redis.
+Session behaviour is configured through the normal WebEngine config files. The default setup is suitable for local development, but other handlers can be used too, including Redis-backed storage where that makes sense for deployment.
+
+The session docs cover storage handlers, flash messages, and session stores in more detail:
+
+- https://www.php.gt/docs/Session/Storage-handlers/
+- https://www.php.gt/docs/Session/Flash-messages/
 
 *****
 

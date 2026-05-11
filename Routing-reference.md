@@ -1,18 +1,26 @@
-- Document routing behaviour as a reference rather than a tutorial.
+This page documents WebEngine's routing behaviour as a reference rather than a tutorial.
 
 ## Routing topics
 
-- Basic file-based routing rules.
-- Index resolution rules.
-- Dynamic path matching.
-- Header and footer inclusion rules.
-- API route behaviour.
+WebEngine routing covers:
+
+- basic file-based route resolution
+- index file resolution
+- dynamic path matching
+- automatic header and footer inclusion
+- API route handling
+
+For the lower-level routing component, see https://www.php.gt/docs/Routing/Home/.
 
 ## Edge cases
 
-- Conflicting file and directory names.
-- Dynamic and static path clashes.
-- Content-type-driven route selection.
+The main cases to watch for are:
+
+- clashing file and directory names
+- clashes between dynamic and static routes
+- content negotiation where one URL may need to serve more than one response type
+
+When a route stops feeling obvious, it is usually worth stepping back and simplifying the path structure rather than adding another special case.
 
 *****
 

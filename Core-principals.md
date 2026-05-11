@@ -26,7 +26,7 @@ Web servers and web browsers are unbelievably efficient at sending content over 
 
 WebEngine is designed to embrace HTML-first development. Allow splitting HTML into different pages and components, and then treat PHP the same: a single file with a [single, obvious responsibility](Distinct-Logic-Authority) is perfect.
 
-- Explain how a fully working page can later gain richer behaviour (progressive enhancement).
+That also means a page does not need to stop being useful just because it starts static. A complete HTML page can be put in front of a user very early, then later gain form handling, data binding, richer interactions, and background updates without being thrown away and rebuilt. In web development this is usually called progressive enhancement, and WebEngine is designed to make that style of growth feel natural.
 
 # 4. No surprises
 
@@ -36,10 +36,11 @@ WebEngine is designed to be as quick to pick up by anyone who's ever seen or hea
 
 # 5. Optimise for humans
 
-- Explain that code layout should help people reason about requests and changes.
-- Explain why obvious file locations matter.
-- Explain the preference for reducing framework-shaped code.
-- Explain how making software more accessible to humans automatically gains the benefits of LLMs and AI models having deep understanding, but helps the humans stay in control of what's being built, no matter what tools they choose to use.
+Code layout should help people reason about requests and changes. When a new developer opens a project, they should be able to answer simple questions quickly: where does `/account/settings` live, which file handles the form submit, where is the SQL, and which class applies the business rule?
+
+That is why obvious file locations matter. If a file maps to a URL, that should be clear from its path. If a class is part of the application domain, it should live in an obvious namespace. If a page depends on a template, component, or query file, those should be easy to find without detective work.
+
+This also explains the preference for reducing framework-shaped code. The more a project reads like ordinary HTML, PHP, SQL, and browser behaviour, the easier it is for people to understand and maintain. Modern tools also benefit from that clarity. IDEs, static analysis tools, and language models all work better when the codebase has an obvious shape, but the point is still to help the humans stay in control of what is being built.
 
 *****
 

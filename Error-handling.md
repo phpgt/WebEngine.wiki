@@ -1,23 +1,32 @@
-- Explain how WebEngine responds when requests fail.
+When a request fails, WebEngine tries to turn that failure into a useful HTTP response rather than leaving PHP to dump raw output at the browser.
 
 ## Error types
 
-- Missing pages.
-- Application exceptions.
-- Validation and user-facing failures.
-- Configuration problems.
+Common error types include:
+
+- missing pages
+- application exceptions
+- validation and user-facing failures
+- configuration problems
+
+Not all of these should be shown to the user in the same way, which is why the framework distinguishes them while handling the request.
 
 ## Error rendering
 
-- Error pages.
-- Fallback error responses.
-- Development versus production behaviour.
+WebEngine can render application-specific error pages where they exist. If that fails too, it falls back to a simpler error response.
+
+Development and production should behave differently here. Development needs detail. Production needs safety and clarity.
 
 ## Logging and diagnosis
 
-- What gets logged.
-- What the developer should check first.
-- How to avoid leaking sensitive error detail in production.
+Errors are logged as part of the request lifecycle. When diagnosing a problem, usually start by checking:
+
+- the request path
+- the matching page files
+- recent configuration changes
+- the application logs
+
+Avoid leaking sensitive stack details to the browser in production responses.
 
 *****
 

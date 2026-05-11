@@ -1,21 +1,31 @@
-- Explain how MPA is the "traditional" way of rendering web applications.
-- Explain the SPA architecture and the benefits it provides.
-- Explain the tradeoffs when using SPA.
-- Explain how WebEngine uses MPA model but can be enhanced with [[fluid user experience]].
+Multi-page applications are the traditional way of building for the web: each meaningful state of the application is represented by a URL, and the browser receives a complete response for that state.
+
+Single-page applications move more of that work into the browser. They often deliver a smooth interface, but they also shift routing, state handling, and view updates into a client-side runtime.
+
+WebEngine uses the multi-page model, but it does not prevent richer browser behaviour being layered on later.
 
 ## Strengths of the multi-page model
 
-- Better alignment with browser behaviour.
-- Simpler state handling.
-- Better first-load characteristics for many applications.
+The multi-page model lines up naturally with how browsers already work:
+
+- links navigate
+- forms submit
+- URLs represent state
+- full responses are normal
+
+That usually means simpler state handling and clearer request flow. It also tends to give better first-load behaviour for many applications because the browser can render a complete document immediately.
 
 ## Where Rich Interactivity Still Fits
 
-- Progressive enhancement.
-- Partial updates. Explain how this is traditionally done with background fetch to API, then page is built up on the client - can lead to state being out-of-sync with the server. 
-- User experience is clunky with MPE, but a [[fluid user experience]] can be added without breaking the rule of [[distinct logic authority]].
-- Explain that WebEngine is not anti-JavaScript.
-- Explain that WebEngine prefers using JavaScript where it adds value rather than rebuilding the whole app around it.
+Rich interactivity still has a place:
+
+- progressive enhancement
+- partial updates
+- background requests where they genuinely help
+
+The common client-side pattern is to fetch data from an API and rebuild the UI in JavaScript, but that can make browser state drift away from server state if we are not careful. WebEngine's approach is to keep the page model clear first, then add richer behaviour on top through [[fluid user experience]] techniques.
+
+It is not an anti-JavaScript position. It is simply a preference for using JavaScript where it adds value rather than making it the centre of every page by default.
 
 *****
 

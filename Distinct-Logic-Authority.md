@@ -1,21 +1,23 @@
-- Explain that each operational state of the application should have one clear entry point.
-- Explain why URLs should represent meaningful application state.
-- Explain how Hypermedia applications (plain HTML over HTTP) promote higer quality code.
+Each operational state of an application should have one clear entry point. In web applications, the URL is the natural place for that to begin.
+
+That idea becomes much easier to follow in hypermedia applications, where HTML over HTTP is still the main model and each page state is represented by an actual requestable location.
 
 ## Traceability
 
-- Immediately obvious which line of code is the entry point to the logic.
-- Improves traceability.
-- Avoids duplicated behaviour spread across the system.
-- Keeps request handling comprehensible.
+Distinct logic authority improves traceability because it is immediately obvious where the request begins. If a button does not work, we can usually:
+
+1. identify the page URL
+2. find the page logic
+3. find the matching action or `go` handler
+4. inspect redirects or response headers if the flow changes
+
+That avoids duplicated behaviour being spread across several hidden entry points.
 
 ## Relationship to WebEngine
 
-- Connect the idea to file-based routing and thin page logic.
-- Show how distinct URLs and distinct logic reinforce each other.
-- Example: debug why a button isn't working - page is on a URL, easily find the page logic, find the function from the button value.
-- Example: any redirects are explained in `X-Location-Sent-From` header.
-- Example: any `go` or `do` functions are explained in `X-Logic-Execution` header.
+WebEngine reinforces this idea through file-based routing and thin page logic. A URL maps to a clear page file, and actions map to clear `do_*` functions.
+
+The framework also leaves useful traces in response headers during development, such as where redirects came from and which logic hooks executed, which makes the request path easier to inspect.
 
 *****
 

@@ -1,25 +1,32 @@
-- Explain that WebEngine relies heavily on obvious file and naming conventions.
-- Explain that style choices directly affect navigability.
-- Explain that there is a coding styleguide that PHP.GT projects follow, linking to it. State that it isn't necessary to follow this, but it's important to be consistent.
+WebEngine relies heavily on obvious file and naming conventions, so style choices directly affect how easy a project is to navigate.
+
+PHP.GT also has its own broader styleguide around path mapping and code layout. You do not have to follow it exactly, but it is worth reading because the framework is designed with those ideas in mind:
+
+- https://github.com/PhpGt/StyleGuide
+
+Whatever conventions you choose, consistency matters more than novelty.
 
 ## Naming and path mapping
 
-- Cover page files, logic files, classes, queries, and assets.
-- Explain the value of names that reflect either namespaces or URLs clearly.
+Page files should map clearly to URLs. Application classes should map clearly to namespaces. Query files, assets, and layout files should all have names that explain their role without requiring cross-referencing.
+
+That is one of the reasons WebEngine uses file-based routing so heavily: the path itself becomes part of the documentation.
 
 ## Page logic style
 
-- Encourage small, readable handlers.
-- Encourage explicit action names and clear binding steps.
+Keep page logic small and readable. Use explicit action names for `do_*` handlers. Keep the request flow easy to scan.
+
+If a page file starts to feel like the centre of the whole application, that is usually a sign that behaviour should move into application classes.
 
 ## Application class style
 
-- Encourage framework-light classes.
-- Encourage cohesive responsibilities and clear interfaces.
+Application classes work best when their responsibilities are cohesive and their dependencies are clear. Prefer small classes that own one kind of behaviour over broad "everything" classes that know too much.
+
+Framework-light classes are also easier to test and easier to move if the project changes direction later.
 
 ## HTML and template style
 
-- Encourage semantic markup and deliberate use of binding attributes.
+Write semantic HTML and use binding attributes deliberately. The page view should still make sense to a reader who has not yet opened the matching PHP file.
 
 *****
 
