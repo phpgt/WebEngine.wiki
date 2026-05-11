@@ -7,15 +7,15 @@ That tiny program still teaches us something useful. It proves the development e
 Start by creating a project:
 
 ```bash
-gt create first-webengine-app
+gt create first-webengine-app --empty
 cd first-webengine-app
 ```
 
-This creates a new directory with the standard WebEngine project layout. At this stage the most important part is the `page/` directory, because that is where the first view will live.
+This creates a new directory and uses Composer to set up WebEngine's dependencies. At this stage, the most important part is the `page/` directory, because that is where the first view will live.
 
 ## Add the First Page
 
-Open `page/index.html` and replace the starter content with:
+Create `page/index.html` and add the hello world HTML:
 
 ```html
 <!doctype html>
@@ -24,7 +24,7 @@ Open `page/index.html` and replace the starter content with:
 
 That file is the page view for the root URL. In other words, a request to `/` maps to `page/index.html`.
 
-## Run and Inspect
+## Run and inspect
 
 Now serve the application:
 
@@ -36,11 +36,11 @@ Then open `http://localhost:8080` in your browser.
 
 You should see the page exactly as written. It is worth using the browser's "view source" feature as well. At this point there is no hidden rendering step and no client-side framework in the middle. The response is simply the HTML page.
 
-## What This Teaches
+## What this teaches
 
-This first step shows an important part of WebEngine's shape: a valid application can begin as a normal HTML file. There is no need to write PHP just to make the framework happy.
+This first step shows an important part of WebEngine's shape: a valid application can begin as a normal HTML file. There's no need to write any PHP just to make the framework happy.
 
-That may seem small, but it affects how the rest of the application grows. We can start with page structure and content first, then add routing, logic, input handling, and data only when those things are actually needed.
+That may seem like a small point, but it affects how the rest of the application grows. We can start with page structure and content first, then add routing, logic, input handling, and data only when those things are actually needed.
 
 *****
 

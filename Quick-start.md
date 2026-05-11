@@ -10,16 +10,15 @@ curl https://install.php.gt | sh
 
 Once that is done, run `gt` on its own. If a command list appears, the tooling is ready.
 
-## Create a New Project
+## Create a new project
 
 To create a new project, choose a directory where you keep your code and run:
 
 ```bash
 gt create my-first-app
-cd my-first-app
 ```
 
-By default this creates a minimal WebEngine project with the standard directory layout and a starter page. You can also choose a namespace and blueprint:
+By default this creates a minimal WebEngine project with the standard directory layout and a starter page. You can also choose a namespace and blueprint via command line arguments, otherwise `gt` will interactively ask you how to proceed.
 
 ```bash
 gt create my-first-app --namespace App --blueprint Hello-World
@@ -37,7 +36,7 @@ cd my-first-app
 composer require phpgt/webengine
 ```
 
-From there you need a `page/` directory, a `www/` document root, and the normal Composer autoloading setup for your own PHP classes. The manual route is completely workable, but `gt create` saves a few early setup steps and makes it easier to start with a known-good project shape.
+From there you can create a file at `page/index.html` with whatever contents you like.
 
 ## Run the Project
 
@@ -55,18 +54,13 @@ If you only want the PHP server, use:
 gt serve
 ```
 
-Without `gt`, the local server can still be started with the server package directly once the dependencies are installed, but for most projects `gt run` is the simplest option.
+Without `gt`, the local server can still be started with PHP's local development server: `php -S 0.0.0.0:8080 vendor/phpgt/webengine/go.php -t www`.
 
-## Make the First Change
+## Viewing in the web browser
 
-Open `page/index.html` and change the starter content to something of your own:
+With some page content inside `page/index.html` and the server running on port 8080, visit http://localhost:8080/ and you should see your page.
 
-```html
-<!doctype html>
-<h1>Hello, World!</h1>
-```
-
-Refresh the browser and the change should appear immediately. That is the static-first approach in its simplest form: begin with plain HTML, check the page in a browser, and only then add PHP when the page needs behaviour.
+That is the static-first approach in its simplest form: begin with plain HTML, check the page in a browser, and add PHP when the page needs dynamic behaviour. The page at `page/index.html` is visiable at http://localhost:8080/ (the filename "index" is assumed), and you can create any other page name such as `page/example.html` that will be visible at http://localhost:8080/example/
 
 *****
 

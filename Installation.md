@@ -14,13 +14,13 @@ less install.sh
 sh install.sh
 ```
 
-WebEngine itself requires a modern PHP installation with the usual extensions for DOM, JSON, and cURL. Composer is used to install the package and manage the rest of the dependencies.
+WebEngine itself requires a modern PHP installation (>=8.5) with the usual extensions for DOM, JSON, and cURL. Composer is used to install the package and manage the rest of the dependencies.
 
 ## Installing the tooling
 
 The installer script aims to put the `gt` command somewhere sensible on your machine and make sure the underlying PHP.GT installer package is available. Once that is done, creating a new WebEngine project becomes a one-line command rather than a manual Composer setup.
 
-If you would rather install things manually, that is fine too. Composer can be used to install `phpgt/installer` globally, which exposes the same `gt` command through Composer's global `vendor/bin` directory. The separate installer docs are at https://www.php.gt/docs/Installer/Home/.
+If you would rather install things manually, that is fine too. Composer can be used to install `phpgt/installer` globally, which exposes the same `gt` command through Composer's global `vendor/bin` directory. The separate installer docs are at https://www.php.gt/docs/Installer/ for more information on manually installing.
 
 WebEngine can also be used without a global `gt` command at all. In that case, create a normal PHP project and require `phpgt/webengine` in the project's own `composer.json`. The [[Quick start]] page shows both approaches.
 
@@ -39,7 +39,7 @@ php -v
 composer --version
 ```
 
-If either command is missing, or points at a different PHP version than you expected, sort that out now before creating a project. It usually saves time later.
+If either command is missing, or points at a different PHP version than you expected, sort that out now before creating a project - it usually saves time later.
 
 *****
 

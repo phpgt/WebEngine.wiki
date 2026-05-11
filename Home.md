@@ -10,7 +10,7 @@ When a page is ready to be made dynamic, PHP files can be added with the same na
 
 ## Who is PHP.GT WebEngine for?
 
-The overall aim throughout GT repositories is to provide an alternative, minimalistic approach to web development. If you're tired of working with the so called "full stack", there might be something of interest to you here.
+The overall aim throughout GT repositories is to provide an alternative, minimalistic approach to web development. If you're tired of working with the so-called "full stack", there might be something of interest to you here.
 
 All GT repositories are designed to be inclusive to novice developers. Each repository is designed to operate independently, allowing developers to leverage individual components without necessarily needing to adopt the entire framework or possess prior knowledge of WebEngine. This modular approach not only enhances flexibility but also promotes a more focused, purpose-driven development experience.
 
@@ -47,4 +47,4 @@ The Reference chapter is written for lookup. When you already know that a featur
 
 *****
 
-Let's ask the question, [[What is WebEngine?|What is WebEngine]].
+Let's ask the question, [[What is WebEngine]]?.
