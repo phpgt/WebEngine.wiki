@@ -8,12 +8,14 @@ WebEngine starts with its own default config and then layers the project's own c
 
 At a high level the load order is:
 
-1. WebEngine defaults
+1. WebEngine defaults (`vendor/phpgt/webengine/config.default.ini`)
 2. project `config.ini`
-3. environment-specific config files such as development or production overrides
+3. environment-specific config files such as development or production overrides, such as `config.dev.ini` or `config.production.ini`
 4. environment variables
 
 That gives us a predictable starting point while still letting each environment change only the values it actually needs to change.
+
+See the [[configuration reference]] page for a full list of every default value in a WebEngine application.
 
 ## Important Configuration areas
 

@@ -1,3 +1,7 @@
+// TODO: Rename this to Errors and logging (updating references)
+// TODO: Add section to explain how to create custom error pages for 404, 500, etc.
+// TODO: Add section on how to use the logger
+
 When a request fails, WebEngine tries to turn that failure into a useful HTTP response rather than leaving PHP to dump raw output at the browser.
 
 ## Error types
