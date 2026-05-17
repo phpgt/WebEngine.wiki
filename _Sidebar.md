@@ -1,18 +1,18 @@
 # Overview
 
-- [[Home]] WIP
-- [[What is WebEngine?|What is WebEngine]] WIP
-- [[Core principals]] WIP
-- [[Installation]] WIP
-- [[Quick start]] WIP
-- [[gt command overview]] WIP
+- [[Home]]
+- [[What is WebEngine?|What is WebEngine]]
+- [[Core principals]]
+- [[Installation]]
+- [[Quick start]]
+- [[gt command overview]]
 
 # Build your first app
 
-- [[Hello World tutorial]] WIP
-- [[Project layout]] WIP
-- [[Run an application]] WIP
-- [[Request-response lifecycle]] WIP
+- [[Hello World tutorial]]
+- [[Project layout]]
+- [[Run an application]]
+- [[Request-response lifecycle]]
 
 # Pages, routes, and views
 
@@ -55,6 +55,7 @@
 
 - [[PHP environment setup]] WIP
 - [[Web servers]] WIP
+- [[Background cron tasks]] WIP
 - [[Database setup]] WIP
 - [[Asset compilation]] WIP
 - [[Testing WebEngine applications]] WIP
@@ -68,6 +69,7 @@
 - [[Routing reference]] WIP
 - [[Page logic conventions]] WIP
 - [[View and binding reference]] WIP
+- [[Development diagnostics]] WIP
 - [[Error handling]] WIP
 - [[Project structure reference]] WIP
 

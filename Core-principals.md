@@ -40,7 +40,7 @@ Code layout should help people reason about requests and changes. When a new dev
 
 That is why obvious file locations matter. If a file maps to a URL, that should be clear from its path. If a class is part of the application domain, it should live in an obvious namespace. If a page depends on a template, component, or query file, those should be easy to find without detective work.
 
-This also explains the preference for reducing framework-shaped code. The more a project reads like ordinary HTML, PHP, SQL, and browser behaviour, the easier it is for people to understand and maintain. Modern tools also benefit from that clarity. IDEs, static analysis tools, and language models all work better when the codebase has an obvious shape, but the point is still to help the humans stay in control of what is being built.
+This also explains the preference for reducing framework-shaped code. The more a project reads like ordinary HTML, PHP, SQL, and browser behaviour, the easier it is for people to understand and maintain. Modern tools also benefit from that clarity. IDEs, static analysis tools, and large language models (AI) all work better when the codebase has an obvious shape, but the point is still to **help the humans stay in control** of what is being built.
 
 *****
 

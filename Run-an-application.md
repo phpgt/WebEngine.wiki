@@ -1,32 +1,36 @@
-## Local Development Flow
+## Local development flow
 
 `gt serve` starts the PHP development server, but in real applications there's more to running than just running a server.
 
-`gt run` is the normal development command because it starts the local server and also takes care of the other background tasks a project may need, such as asset building and cron jobs. In a tiny project there may be no visible difference yet, but in a fuller application `gt run` usually gives the most accurate local setup.
+`gt run` is the commonly-used development command because it starts the local server and also takes care of the other background tasks a project may need, such as asset building and cron jobs. In a tiny project there may be no visible difference yet, but in a fuller application `gt run` is what we'll use to get the project running in a web browser.
 
 Use `gt serve` when you only want to test the PHP page handling layer and do not need those supporting background processes. Use `gt build` separately when you want to compile or copy client-side assets without also starting the server.
 
 ## Background jobs
 
-When `gt run` starts, the public files served by the browser still come from `www/`, while page requests that are not static files are passed through WebEngine's `go.php` entry point.
+When `gt run` starts, the public files served by the browser still come from `www/`, while page requests that are not static files are passed through WebEngine's `go.php` entry point, to be routed to our application's source code.
 
 That means two kinds of work are happening locally:
 
-- ordinary static file serving from `www/`
-- dynamic page rendering through WebEngine
+- ordinary static file serving from `www/` (served directly from [[web servers]]).
+- dynamic page rendering through WebEngine.
 
-On top of that, the build system may be watching your asset source files, and the cron runner may be watching for scheduled tasks. Those jobs are not part of every project, but it is useful to understand early that "running the app" often means running more than one process.
+On top of that, the build system may be watching your asset source files for [[asset compilation]], and the cron runner may be watching for scheduled tasks. Those jobs are not part of every project, but it is useful to understand early that "running the app" often means running more than one process.
 
-## Common Development Tasks
+## Background tasks using `crontab`
 
-Changing the port is usually a matter of passing the appropriate option to the server command or configuring it in the local toolchain. Restarting the app is often as simple as stopping `gt run` and starting it again.
+If your project needs scheduled tasks during development, add a `crontab` file in the project root. That file describes which commands should run and when they are due.
 
-When something is not working, first decide whether the problem is:
+The important idea is that these jobs are part of the application, not part of the web request itself. Typical examples include:
 
-- a static asset issue, such as a CSS or JavaScript file not being built into `www/`
-- a page handling issue, such as a missing route, logic error, or configuration problem
+- refreshing cached data
+- sending queued emails
+- importing data from another system
+- cleaning up expired files or sessions
 
-That simple split often saves time when debugging.
+When you use `gt run`, the cron watcher can run alongside the web server and asset pipeline. When you want to work with scheduled tasks directly, use `gt cron`.
+
+See [[Background cron tasks]] for the project-side setup, and [[gt commands#`gt cron`]] for the command reference.
 
 *****
 
