@@ -42,7 +42,7 @@ See [[protected globals]].
 - `globals_whitelist_cookies` - default unset - which `$_COOKIE` variables to leave available globally.
 - `force_trailing_slash` default `true` - true to end requests with a slash, false to end requests without a slash, e.g. `www.example.com/test/` vs `www.example.com/test`.
 
-// TODO: Once `Error-handling` has TODOs done, link to the specific heading for error pages with a "See [[link here]]." link, as with above.
+See [[Errors and logging#Custom error pages]].
 
 - `error_page_dir` - default `page/_error` - the directory name to use to contain error pages.
 

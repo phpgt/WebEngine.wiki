@@ -33,4 +33,4 @@ For the underlying binding system, see:
 
 *****
 
-Next, move on to [[error handling]].
+Next, move on to [[Errors and logging]].
