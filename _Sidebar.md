@@ -16,9 +16,9 @@
 
 # Pages, routes, and views
 
-- [[File-based routing]] WIP
-- [[Page views]] WIP
-- [[Page logic]] WIP
+- [[File-based routing]]
+- [[Page views]]
+- [[Page logic]]
 - [[Dynamic URIs]] WIP
 - [[Headers and footers]] WIP
 - [[Custom HTML components]] WIP
