@@ -22,7 +22,7 @@
 - [[Dynamic URIs]]
 - [[Headers and footers]]
 - [[Custom HTML components]]
-- [[Page partials]] WIP
+- [[Page partials]]
 - [[Binding data to the DOM]] WIP
 - [[DOM manipulation]] WIP
 
