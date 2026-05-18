@@ -21,7 +21,7 @@
 - [[Page logic]]
 - [[Dynamic URIs]]
 - [[Headers and footers]]
-- [[Custom HTML components]] WIP
+- [[Custom HTML components]]
 - [[Page partials]] WIP
 - [[Binding data to the DOM]] WIP
 - [[DOM manipulation]] WIP
