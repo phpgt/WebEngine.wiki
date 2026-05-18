@@ -23,8 +23,8 @@
 - [[Headers and footers]]
 - [[Custom HTML components]]
 - [[Page partials]]
-- [[Binding data to the DOM]] WIP
-- [[DOM manipulation]] WIP
+- [[Binding data to the DOM]]
+- [[DOM manipulation]]
 
 # Adding server-side behaviour
 

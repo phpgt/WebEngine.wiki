@@ -6,9 +6,9 @@ Unlike headers and footers, partials are not automatically applied to every page
 
 Partials help when repeated sections of markup would otherwise be copied between several pages. They also help keep large page views manageable, especially when several pages share a common skeleton but differ in content.
 
-// TODO: This next sentence is redundant, but I do think there needs to be more information written as to why partials are useful.
+The practical benefit is that the outer page shape can live in one place while each page supplies only the content that makes it unique. That reduces duplication, makes layout changes less error-prone, and keeps individual page files shorter and easier to review.
 
-In other words, they are useful for layout composition.
+This becomes especially useful once a section of the site needs its own layout rules. For example, a public marketing page, an authenticated account area, and an admin area may all share some common structure while still needing different wrappers. Partials let those relationships stay visible in HTML instead of being hidden inside PHP logic.
 
 ## Partial file structure
 
