@@ -1,6 +1,6 @@
 The service container is the part of WebEngine that constructs and shares dependencies for the current request. Instead of manually building every object in page logic, we can ask for the service we need and let the container provide it.
 
-The standalone service container package is documented in more detail at https://www.php.gt/docs/ServiceContainer/Home/.
+The standalone service container package is documented in more detail at https://www.php.gt/docs/ServiceContainer/.
 
 Lazy loading is an important part of this. A service does not need to be constructed until something actually asks for it. That keeps the request lighter, especially when many pages only use a small subset of the available services.
 
@@ -14,23 +14,91 @@ WebEngine's default service loader provides the services that most pages are lik
 - database-related services
 - binding-related services for the HTML document
 
-This is why a page logic function can simply ask for something like `Input`, `Session`, or `Database` and expect it to be there already.
+This is how a page logic function can simply ask for something like `Input`, `Session`, or `Database` and expect it to be there already.
 
-## Service loading strategy
+## Project-specific service loader
 
-The default service loader covers the framework's normal wiring, but an application can also provide its own service loader class. That is where project-specific services can be registered.
+The default service loader covers the framework's normal wiring, but an application can also provide its own service loader class. That is where project-specific services can be registered, to make them available across all page logic functions.
 
-The container then keeps a single instance of each service for the request. If two different parts of the code ask for the same dependency, they receive the same shared object rather than two unrelated copies.
+The container keeps a single instance of each service for the request. If two different parts of the code ask for the same dependency, they receive the same shared object rather than two instances of the same class.
+
+The default location for the project's service loader is `class/ServiceLoader.php`, but can be moved elsewhere in the [[configuration]]. An example class:
+
+```php
+namespace App;
+
+use GT\WebEngine\Service\DefaultServiceLoader;
+use GT\Database\Database;
+use GT\Session\Session;
+
+class ServiceLoader extends DefaultServiceLoader {
+	// The return type of the function will be used by the loader to pick
+	// which function provides each type of object.
+	public function loadUserRepository():UserRepository {
+		// Any dependencies can be loaded from the container:
+		$database = $this->container->get(Database::class);
+		$session = $this->container->get(Session::class);
+		
+		// Then the new object can be constructed and returned accordingly:
+		return new UserRepository(
+			$database->queryCollection("user"),
+			$session->getStore("user", true),
+		);
+	}
+}
+```
 
 ## Good uses for the container
 
 Good uses include:
 
+- object instances that are linked to the URI
 - shared infrastructure services
 - helpers built from configuration
 - repositories, factories, and other application-level services
 
 These are exactly the kinds of things that page logic should not have to construct repeatedly by hand.
+
+### Object instances linked to a URI
+
+A common technique for using the Service Container is providing a pre-constructed object of [[application classes]] that's linked to the current URI or state. For example, in a shop website that encodes the shop item's slug in the URI, rather than constructing the `Product` class manually in the page logic, it could request the `Product` as a `go` function parameter, allowing the service loader to construct the product from the application's known state:
+
+Example URI: `/shop/computers/lenovo/thinkpad-x1`
+
+Example page logic:
+
+`page/shop/@category/@brand/@productSlug.php`:
+
+```php
+// The Product type is nullable, meaning that the current URI might not match a Product in the database.
+function go(Binder $binder, ?Product $product):void {
+	if(!$product) {
+		// Throw 404 if there's no matching product from the Service Loader.
+		throw new HttpNotFound();
+	}
+	
+	// If the product is found, it can be bound to the page.
+	$binder->bindData($product);
+}
+```
+
+Example service loader:
+
+```php
+use App\Shop\Product;
+
+class ServiceLoader extends DefaultServiceLoader {
+	// The return type is nullable, meaning there might not always be a matching object.
+	function loadProductFromUri():?Product {
+		$dynamicPath = $this->container->get(DynamicPath::class);
+		$productRepository = $this->container->get(ProductRepository::class);
+		
+		return $productRepository->getBySlug($dynamicPath->get("productSlug"));
+	}
+}
+```
+
+The code example above shows how a commonly-used object can be pre-constructed from the service loader, according to application state, to prevent repetative code throughout the page logic functions. 
 
 ## Pitfalls
 

@@ -37,10 +37,10 @@
 
 # Working with data and services
 
-- [[Databases]] WIP
-- [[Service Container]] WIP
-- [[Application classes]] WIP
-- [[Build system]] WIP
+- [[Databases]]
+- [[Service Container]]
+- [[Application classes]]
+- [[Build system]]
 
 # Production applications
 
