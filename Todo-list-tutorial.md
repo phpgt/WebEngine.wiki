@@ -4,18 +4,18 @@ Here, the to-do list introduces form handling, state, repeated output, and a lit
 
 ## What we'll build
 
-This version keeps persistence simple by storing the list in the session. That lets us focus on the WebEngine workflow before adding a real database.
+This version keeps persistence simple by storing the list in a local database using SQLite. That lets us focus on the WebEngine workflow without the complexities of adding a remote data source, but while being representative of a real world application.
 
 The tutorial introduces:
 
 - form handling
-- session-backed state
+- database-backed state
 - list rendering
-- a small model represented by application classes
+- a small model represented by [[application classes]]
 
 ## Build stages
 
-The normal flow is:
+The order of the tutorial is:
 
 1. add a form to create items
 2. handle the button clicks
@@ -686,10 +686,10 @@ function go(TodoList $todoList, Binder $binder, HTMLDocument $document):void {
 
 ## Taking it further
 
-Once the session-backed version works, it is worth asking what changes if the list must be shared between multiple users or survive beyond one browser session. That naturally leads into a database-backed version, which is where the [[address book tutorial]] goes next.
+Once the database-backed version works, it is worth asking what changes are required if the list is to be shared between multiple users. We'll cover these questions in the [[address book tutorial]] next.
 
 If you want to approach the same tutorial with tests first, there is also a [[todo list TDD tutorial]].
 
 *****
 
-We'll build on the code introduced in the todo list to build a full database-backed application in the [[address book tutorial]]. There's also an extension of this tutorial that adds testing from the start in [[todo list TDD tutorial]].
+We'll build on the code introduced in the todo list to build a full multi-user database-driven application in the [[address book tutorial]]. There's also an extension of this tutorial that adds testing from the start in [[todo list TDD tutorial]].
