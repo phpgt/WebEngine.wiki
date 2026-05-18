@@ -1,10 +1,10 @@
 Cookies are small values stored by the browser and sent back with later requests. They are useful for lightweight browser-side state such as preferences, one-off identifiers, and the session cookie used by server-side sessions.
 
-In WebEngine, cookie handling is wrapped rather than spread through direct calls to `$_COOKIE` and `setcookie()`. The dedicated cookie package is documented at https://www.php.gt/docs/Cookie/Home/.
+In WebEngine, cookie handling is wrapped rather than spread through direct calls to `$_COOKIE` and `setcookie()`. The dedicated cookie package is documented at https://www.php.gt/docs/Cookie/.
 
 ## Working with cookies in WebEngine
 
-The cookie abstraction makes it clearer when cookies are being read, set, or removed. From application code, that means cookie use can be kept explicit rather than hidden in global state.
+The cookie abstraction makes it clearer when cookies are being read, set, or removed. From application code, that means cookie use can be kept explicit rather than handled in global state.
 
 At a high level, cookie work usually falls into three jobs:
 
@@ -19,9 +19,10 @@ Good uses for cookies include:
 - user preferences such as theme choice
 - remembered UI state
 - non-sensitive identifiers
-- the session cookie that links a browser to server-side session storage
+- the session cookie that links a browser to server-side session storage (handled automatically)
 
-They are not a good place for sensitive application data.
+> [!WARNING]
+> Never store sensitive application data in a cookie - use [[sessions]] instead, so sensitive information never leaves the server.
 
 ## Security
 

@@ -28,12 +28,12 @@
 
 # Adding server-side behaviour
 
-- [[User input]] WIP
-- [[Cookies]] WIP
-- [[Sessions]] WIP
-- [[Protected globals]] WIP
-- [[API responses]] WIP
-- [[Configuration]] WIP
+- [[User input]]
+- [[Cookies]]
+- [[Sessions]]
+- [[Protected globals]]
+- [[API responses]]
+- [[Configuration]]
 
 # Working with data and services
 

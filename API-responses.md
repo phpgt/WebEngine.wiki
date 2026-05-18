@@ -6,6 +6,64 @@ The important difference is not that the application has changed, but that the r
 
 WebEngine keeps those routes within the same overall routing model, so the project does not need a completely different way of thinking about requests just because one endpoint returns data instead of a page.
 
+Compare API logic to page logic:
+
+```php
+use GT\Json\Schema\JSONDocument;
+
+function go(JSONDocument $document):void {
+	$document->set("name.first", "Ada");
+	$document->set("name.last", "Lovelace");
+}
+```
+
+Instead of HTML, API views can be built up completely dynamically from PHP (using the JSONDocument), or it can be based on a `.jsonschema` file to provide defaults and inbuilt schema validation:
+
+```json
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"type": "object",
+	"oneOf": [
+		{
+			"$ref": "#/$defs/request"
+		},
+		{
+			"$ref": "#/$defs/response"
+		}
+	],
+	"$defs": {
+		"request": {
+		},
+		"response": {
+			"type": "object",
+			"required": [
+				"name"
+			],
+			"properties": {
+				"name": {
+					"type": "object",
+					"required": [
+						"first",
+						"last"
+					],
+					
+					"properties": {
+						"first": {
+							"type": "string"	
+						},
+						"last": {
+							"type": "string"
+						}						
+					}
+				}
+			}
+		}
+	}
+}
+```
+
+Unlike with [[page views]], API views don't require a view model - the JSON is optional, allowing an API response to be completely built dynamically in PHP. The JSON is there for when it helps with scalability and maintainability.
+
 ## What API logic looks like
 
 API logic feels very similar to page logic. It still receives the request, can still use the same service container, and can still call the same application classes.
