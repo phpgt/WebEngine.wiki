@@ -1,4 +1,4 @@
-"Hello World" is useful for orientation, but it doesn't show much of the real WebEngine workflow. This tutorial turns that first static page into a personalised response so we can see the full round trip from browser to PHP and back again.
+The [[Hello World tutorial]] is useful for orientation, but it doesn't show much of the real-world WebEngine workflow. This tutorial turns that first static page into a personalised response so we can see the full round trip from browser to PHP and back again.
 
 ## What we'll build
 
@@ -29,9 +29,9 @@ Start by adding a form to the page view. The HTML can stay simple:
 </form>
 ```
 
-This HTML has a `h1` for outputting the greeting. Notice that the default value can be written directly into the HTML, so before the user has told us their name, we can still output the default "Hello, World!" message. Also notice the `data-bind:text` attribute. This means that PHP will be able to change the text content of the element by passing it a matching `name` value.
+This HTML has an `h1` for outputting the greeting. Notice that the default value can be written directly into the HTML, so before the user has told us their name, we can still output the default "Hello, you!" message. Also notice the `data-bind:text` attribute. This means that PHP will be able to change the text content of the element by passing it a matching `name` value.
 
-In the form, there's a label for the name input, and a button to perform the greeting. The button has a `name` attribute with the value `do`, which triggers a significant feature of WebEngine: do buttons can trigger the execution of do functions - see below. 
+In the form, there's a label for the name input, and a button to perform the greeting. The button has a `name` attribute with the value `do`, which triggers a significant feature of WebEngine: _do buttons_ can trigger the execution of _do functions_ - see below. 
 
 Alongside the `index.html`, create an `index.php` with the do function:
 
@@ -53,7 +53,7 @@ function do_greet(Input $input, Binder $binder):void {
 }
 ```
 
-The Binder has different methods for binding data to the document - with `bindData` it's possible to pass any structured key-value-pair. Because there's a `name` key within the user input, it can be used directly. Either way of binding is fine - both are shown here for teaching purposes.
+The Binder has different methods for binding data to the document - with `bindData` it's possible to pass any structured key-value-pair. Because there's a `name` key within the user input, the Input object can be used directly. Either way of binding is fine - both are shown here for teaching purposes.
 
 The page now has a complete request loop:
 
