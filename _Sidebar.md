@@ -20,7 +20,7 @@
 - [[Page views]]
 - [[Page logic]]
 - [[Dynamic URIs]]
-- [[Headers and footers]] WIP
+- [[Headers and footers]]
 - [[Custom HTML components]] WIP
 - [[Page partials]] WIP
 - [[Binding data to the DOM]] WIP
