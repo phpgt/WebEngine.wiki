@@ -688,7 +688,7 @@ function go(TodoList $todoList, Binder $binder, HTMLDocument $document):void {
 
 Once the database-backed version works, it is worth asking what changes are required if the list is to be shared between multiple users. We'll cover these questions in the [[address book tutorial]] next.
 
-If you want to approach the same tutorial with tests first, there is also a [[todo list TDD tutorial]].
+If you want to approach the same tutorial with tests first, there's also a [[todo list TDD tutorial]].
 
 *****
 
