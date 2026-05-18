@@ -19,7 +19,7 @@
 - [[File-based routing]]
 - [[Page views]]
 - [[Page logic]]
-- [[Dynamic URIs]] WIP
+- [[Dynamic URIs]]
 - [[Headers and footers]] WIP
 - [[Custom HTML components]] WIP
 - [[Page partials]] WIP
