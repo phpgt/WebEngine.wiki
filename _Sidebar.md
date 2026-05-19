@@ -57,7 +57,7 @@
 - [[Web servers]] WIP
 - [[Background cron tasks]] WIP
 - [[Database setup]] WIP
-- [[Asset compilation]] WIP
+- [[Client-side compilation]] WIP
 - [[Testing WebEngine applications]] WIP
 - [[Production checklist]] WIP
 - [[Security]] WIP

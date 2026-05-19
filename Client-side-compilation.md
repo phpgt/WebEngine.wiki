@@ -1,4 +1,4 @@
-Asset compilation is the practical side of the build system. Source CSS, JavaScript, and static resources need to become files the browser can actually request from the web root.
+Client-side compilation is the practical side of the build system. Source CSS, JavaScript, and static resources need to become files the browser can actually request from the web root.
 
 Even assets that are not "compiled" still often need copying into `www/`.
 
