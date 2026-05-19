@@ -24,4 +24,4 @@ Those are not separate concerns forever. It is worth thinking about them while t
 
 *****
 
-Let's move on to [[asset compilation]].
+Let's move on to [[client-side compilation]].
