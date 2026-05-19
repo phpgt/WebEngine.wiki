@@ -45,7 +45,7 @@
 # Production applications
 
 - [[Hello You tutorial]]
-- [[Todo list tutorial]] WIP
+- [[Todo list tutorial]]
 - [[Address book tutorial]] WIP
 - [[Blueprints]] WIP
 - [[Application architecture]] WIP
