@@ -48,7 +48,7 @@
 - [[Todo list tutorial]]
 - [[Address book tutorial]] WIP
 - [[Blueprints]] WIP
-- [[Application architecture]] WIP
+- [[Application architecture]]
 - [[Coding styleguide]] WIP
 
 # Running, testing, and deploying

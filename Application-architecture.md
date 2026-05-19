@@ -1,3 +1,137 @@
+The most minimal PHP.GT WebEngine application consists of the following source files:
+
+```
+.                     
+├── page          
+|   └── index.html
+└── composer.json    
+```
+
+<details>
+<summary>For context, here's an example large application's source files</summary>
+
+```
+.
+├── data
+├── api
+│   └── v1
+│       ├── example-endpoint.json
+│       ├── example-endpoint.php
+│       ├── user-auth.json
+│       └── user-auth.php
+├── asset
+│   ├── logo.svg
+│   └── pattern.png
+├── class
+│   ├── Input
+│   │   ├── Captcha.php
+│   │   ├── Search.php
+│   │   └── Validation.php
+│   ├── Model
+│   │   ├── Category.php
+│   │   ├── Item.php
+│   │   ├── OutOfStockException.php
+│   │   └── SpecialOffer.php
+│   ├── Payment
+│   │   ├── AbstractPayment.php
+│   │   ├── CreditDebitPayment.php
+│   │   └── PayPalPayment.php
+│   ├── UI
+│       ├── Error.php
+│       ├── Formatter.php
+│       └── Message.php
+├── page
+│   ├── _component
+│   │   ├── cart-popup.html
+│   │   ├── category-item.html
+│   │   ├── checkout-listing.html
+│   │   ├── out-of-stock.html
+│   │   ├── payment-form.html
+│   │   └── shop-item.html
+│   ├── checkout
+│   │   ├── index.html
+│   │   ├── index.php
+│   │   ├── payment.html
+│   │   └── payment.php
+│   ├── shop
+│   │   ├── category
+│   │   │   ├── _common.php
+│   │   │   └── @category.html
+│   │   ├── categories.html
+│   │   ├── categories.php
+│   │   ├── index.html
+│   │   ├── index.php
+│   │   ├── item.html
+│   │   └── item.php
+│   ├── _common.php
+│   ├── _footer.html
+│   ├── _header.html
+│   ├── about.html
+│   ├── contact.html
+│   ├── contact.php
+│   ├── index.html
+│   ├── index.php
+│   └── terms.html
+├── query
+│   ├── _migration
+│   │   ├── 001-create-table-shop-item.sql
+│   │   ├── 002-create-table-shop-category.sql
+│   │   ├── 003-alter-table-shop-item--add-field-currency.sql
+│   │   ├── 004-create-table-purchase.sql
+│   │   └── 005-create-table-payment.sql
+│   └── shop
+│       ├── category
+│       │   └── getAll.sql
+│       └── item
+│           ├── completePurchase.sql
+│           ├── getById.sql
+│           ├── getInCategory.sql
+│           └── startPurchase.sql
+├── script
+│   ├── Async
+│   │   ├── Updater.es6
+│   │   └── UrlHistory.es6
+│   ├── Input
+│   │   ├── Dirty.es6
+│   │   ├── Message.es6
+│   │   └── Validate.es6
+│   └── script.es6
+├── style
+│   ├── animation
+│   │   ├── flash.scss
+│   │   └── popup.scss
+│   ├── base
+│   │   ├── form.scss
+│   │   ├── normalise.scss
+│   │   ├── typography.scss
+│   │   └── variables.scss
+│   ├── component
+│   │   ├── cart-popup.scss
+│   │   ├── category-item.scss
+│   │   ├── checkout-listing.scss
+│   │   ├── out-of-stock.scss
+│   │   ├── payment-form.scss
+│   │   └── shop-item.scss
+│   ├── page
+│   │   └── checkout.scss
+│   └── script.scss
+├── build.ini
+├── composer.json
+├── config.ini
+└── redirects.csv
+```
+
+</details>
+
+## Model View Controller (MVC)
+
+When describing software architecture of any framework, the topic of [MVC](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller) will always come up. MVC is a broad architectural pattern that describes three areas of responsibility that any software application should be split into:
+
+1. Model: a model can be described as how the application stores data, and in what form. For example, a class that represents a record in a database can be classified as a "model" object. This would be the "Entity" in the [[Repository-Entity pattern]].
+2. View: The view represents the output of an application. On the web, a view is is webpage, or the components that build up that page. In WebEngine, the view is represented by the [[page view]].
+3. Controller: A controller is the logic commands that react to user input, bind models to the views, and generally execute the whole business logic of the application. In WebEngine, the controller is represented by the [[page logic]], and passes control to [[application classes]] as soon as possible.
+
+
 File layout and execution flow affect maintainability from the very start of a project. In practice, architecture is not an academic concern here. It is simply the question of whether the next developer can find the right file, understand the request flow, and change the application without breaking unrelated things.
 
 ## Software Architecture Pyramid
