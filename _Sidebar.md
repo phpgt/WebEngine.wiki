@@ -67,7 +67,7 @@
 - [[gt commands]]
 - [[Configuration reference]]
 - [[Routing reference]]
-- [[Page logic conventions]] WIP
+- [[Page logic conventions]]
 - [[View and binding reference]] WIP
 - [[Development diagnostics]] WIP
 - [[Error handling]] WIP
