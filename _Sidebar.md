@@ -64,9 +64,9 @@
 
 # Reference
 
-- [[gt commands]] WIP
-- [[Configuration reference]] WIP
-- [[Routing reference]] WIP
+- [[gt commands]]
+- [[Configuration reference]]
+- [[Routing reference]]
 - [[Page logic conventions]] WIP
 - [[View and binding reference]] WIP
 - [[Development diagnostics]] WIP
