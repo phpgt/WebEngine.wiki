@@ -1,31 +1,32 @@
-Multi-page applications are the traditional way of building for the web: each meaningful state of the application is represented by a URL, and the browser receives a complete response for that state.
+Web development has evolved significantly over the decades, leading to the rise of different architectural paradigms. One of the most popular architectures that emerged in the 2000s is the Single Page Application (SPA).
 
-Single-page applications move more of that work into the browser. They often deliver a smooth interface, but they also shift routing, state handling, and view updates into a client-side runtime.
+## What is a SPA?
 
-WebEngine uses the multi-page model, but it does not prevent richer browser behaviour being layered on later.
+The concept of an SPA is that it's a single page that downloads all of the application code in its first request - generally within an `index.html` - and then heavily relies on JavaScript to hook events to all links and forms, so the browser never actually navigates away from the original page. Instead, the browser re-draws areas of the page only when they need to be updated. This creates a smooth, fast, and modern application, and has become a staple development methodology of many front-end frameworks like React, Angular, Vue, and Svelte. But there are many downsides: firstly all of the benefits of the web as a platform are removed when the platform is reimplemented within a single page. It's fine when there are only links being clicked and forms being submitted, but there's a lot of hidden complexity that is solved for free by the web as a platform: how do you handle keyboard navigation, resizing browser windows, or visually impaired users reading the page with screen reader software?
 
-## Strengths of the multi-page model
+SPAs contradict the core principals of WebEngine: the web is the best platform, so we should take advantage of its many capabilities. It's possible to gain all the benefits that come with an SPA without having to change the way the web was designed to work through a development process called **progressive enhancement**.
 
-The multi-page model lines up naturally with how browsers already work:
+## Modern MPA development
 
-- links navigate
-- forms submit
-- URLs represent state
-- full responses are normal
+A WebEngine application is built as a Multi Page Application (MPA), where each page has its own individual HTML and PHP file - but by using progressive enhancement, MPAs can have gain a [[fluid user experience]] without introducing the complexities and downsides of SPAs.
 
-That usually means simpler state handling and clearer request flow. It also tends to give better first-load behaviour for many applications because the browser can render a complete document immediately.
+This way, the web application can be built using simpler technology, it works for everyone, but provides a richer experience for those with available technology.
 
-## Where Rich Interactivity Still Fits
+MPAs can take advantage of 30 years of tried-and-tested technology, with no need to fix nuances that were solved in the web platform decades ago.
 
-Rich interactivity still has a place:
+### Progressive enhancement
 
-- progressive enhancement
-- partial updates
-- background requests where they genuinely help
+Progressive enhancement is a web development approach that prioritises making a website or application accessible to everyone, regardless of their device, browser or user capabilities. It starts with a basic, functional version of the site using simple, reliable technologies like HTML, PHP and CSS. This ensures that all users can access the core content and functionality as it was developed, without adding lots of extra fragile layers to the application.
 
-The common client-side pattern is to fetch data from an API and rebuild the UI in JavaScript, but that can make browser state drift away from server state if we are not careful. WebEngine's approach is to keep the page model clear first, then add richer behaviour on top through [[fluid user experience]] techniques.
+Then, when the application is working nicely, a small layer of client-side logic can be added to enhance the way links load, or forms submit, for example. This can be coded manually using JavaScript, or read the [[fluid user experience]] to see how this is automatically handled in WebEngine applications.
 
-It is not an anti-JavaScript position. It is simply a preference for using JavaScript where it adds value rather than making it the centre of every page by default.
+### Distinct logic authority
+
+MPAs maintain a clear separation of concerns with a single, predictable entry point for each page. This enhances code readability and maintainability, making it easier for developers to understand and manage the application logic.
+
+In WebEngine applications, this is further enforced by using go and do functions to indicate the entry point of the application logic.
+
+Read more about the [[distinct logic authority]] concept and how it's applied through WebEngine.
 
 *****
 
