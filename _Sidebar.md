@@ -70,7 +70,7 @@
 - [[Page logic conventions]] WIP
 - [[View and binding reference]] WIP
 - [[Development diagnostics]] WIP
-- [[Error handling]] WIP
+- [[Errors and logging]]
 - [[Project structure reference]] WIP
 
 # Further reading

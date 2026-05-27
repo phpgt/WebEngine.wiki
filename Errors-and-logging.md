@@ -9,7 +9,7 @@ Common error types include:
 - validation and user-facing failures
 - configuration problems
 
-Not all of these should be shown to the user in the same way, which is why the framework distinguishes them while handling the request.
+Not all of these should be shown to the user in the same way, which is why WebEngine distinguishes them while handling the request.
 
 ## Error rendering
 
