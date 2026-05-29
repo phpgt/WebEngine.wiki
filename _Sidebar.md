@@ -77,6 +77,6 @@
 
 - [[Distinct Logic Authority]] WIP
 - [[SPA vs MPA]]
-- [[Fluid user experience]] WIP
+- [[Fluid user experience]]
 - [[Speed and benchmarks]] WIP
 - [[Repository / Entity pattern]] WIP
