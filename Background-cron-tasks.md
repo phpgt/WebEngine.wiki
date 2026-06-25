@@ -6,7 +6,7 @@ WebEngine uses the [PHP.GT/Cron](https://www.php.gt/cron) component for this. Th
 
 ## Project layout
 
-A scheduled task normally uses these files:
+Here's an example project with two background cron tasks:
 
 ```text
 .
@@ -25,7 +25,7 @@ The `crontab` file decides when jobs are due. The `cron/` directory contains the
 
 ## The `crontab` file
 
-Create a file named `crontab` in the project root. Example:
+Create a file named `crontab` in the project root. It follows the standard unix crontab format. Example:
 
 ```text
 # Refresh remote content every 15 minutes.
@@ -51,6 +51,8 @@ The first five fields use familiar crontab syntax:
 ```
 
 The command after the schedule is interpreted relative to the project. It can be a `cron/` script, a `go()` cron script with query-string input, a static PHP method, or a shell command.
+
+PHP.GT/Cron also provides a few helper extensions that are not part of every Unix cron implementation. For sub-minute jobs, add an `s` suffix to the first field, such as `*/10s * * * * refresh-news`, to run every 10 seconds. It also supports special `@` schedule names such as `@hourly`, `@daily`, `@weekly`, `@monthly`, `@yearly`, and `@annually`. These helpers are convenient for WebEngine projects, but keep in mind that they are interpreted by PHP.GT/Cron rather than by the system `crontab` command.
 
 ## Cron `go()` scripts
 

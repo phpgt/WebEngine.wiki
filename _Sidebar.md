@@ -55,7 +55,7 @@
 
 - [[PHP environment setup]] WIP
 - [[Web servers]] WIP
-- [[Background cron tasks]] WIP
+- [[Background cron tasks]]
 - [[Database setup]] WIP
 - [[Client-side compilation]] WIP
 - [[Testing WebEngine applications]] WIP
