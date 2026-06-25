@@ -47,7 +47,7 @@
 - [[Hello You tutorial]]
 - [[Todo list tutorial]]
 - [[Address book tutorial]] WIP
-- [[Blueprints]] WIP
+- [[Blueprints]]
 - [[Application architecture]]
 - [[Coding styleguide]] WIP
 
