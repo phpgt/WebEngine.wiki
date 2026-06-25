@@ -142,7 +142,7 @@ The main aim of the Software Architecture Pyramid is to address the challenges f
 
 This architecture pattern is designed so that business logic is not bound to the framework it runs upon. Layers of the pyramid should not be aware of the layers below. The outcome of this pattern is that all logic is abstracted away from a web request's execution path, instead inverting the path of control to the tip of the pyramid down.
 
-[!Software Architecture Pyramid. From bottom to top: Foundation, Base, Framework, Logic, Entity, Unit, View](https://camo.githubusercontent.com/1cc04b85c223821889a03cb72bf9ef097606c1413a2e1e8999efa1273bd60de3/68747470733a2f2f7777772e7068702e67742f61737365742f696d672f646f63732f707972616d69642e706e673f)
+![Software Architecture Pyramid. From bottom to top: Foundation, Base, Framework, Logic, Entity, Unit, View](https://camo.githubusercontent.com/1cc04b85c223821889a03cb72bf9ef097606c1413a2e1e8999efa1273bd60de3/68747470733a2f2f7777772e7068702e67742f61737365742f696d672f646f63732f707972616d69642e706e673f)
 
 From the top to the bottom:
 
