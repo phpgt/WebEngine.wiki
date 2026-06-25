@@ -1,30 +1,16 @@
 Blueprints are starter projects for new WebEngine applications. They save setup time by giving us a project that already has some structure, layout, or example functionality in place.
 
-## When to use blueprints
-
-Blueprints are useful for:
-
-- prototyping
-- team-standard project setup
-- starting from a proven application shape
-
-They are not a replacement for understanding the framework. They are simply a faster starting point.
-
 ## Blueprint directory
 
-The most familiar blueprints often overlap with the tutorial-style examples, such as the simple starter shapes used for early application work.
+The list of official blueprints are available at https://www.php.gt/blueprints/ or in the terminal with the `gt` command.
 
-The live list of available blueprints is published at:
+Type `gt create` in a terminal, and after choosing a name for your new project, it will list out the official blueprints to start from. Choosing a blueprint by selecting its number will clone the blueprint project and set up any config for your instance of the project.
 
-- https://www.php.gt/blueprints
-
-Creating a project from one is done with `gt create`:
+It's possible to specify the blueprint in a single command:
 
 ```bash
 gt create my-app --blueprint blog
 ```
-
-That accelerates the setup, but it is still worth understanding the file layout and page flow underneath.
 
 *****
 
