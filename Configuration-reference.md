@@ -16,6 +16,7 @@ The main sections are:
 - `router`
 - `view`
 - `logger`
+- `sentry`
 - `session`
 - `database`
 - `security`
@@ -67,14 +68,23 @@ See [[Routing reference]].
 - `log_404_to_error_log` - default `false` - when true, 404 responses are additionally written to the error log.
 - `log_redirects` - default `false` - include redirect responses in the log output.
 - `debug_to_javascript` - default `true` - when buffering debug output, expose it to the browser-side JavaScript debug stream.
-- `stderr_level` - default `ERROR` - the minimum log level routed to `stderr` when using split stdout/stderr logging.
-- `type` - default `stdout` - the logger output target. The default writes to standard output.
-- `level` - default `debug` - the minimum log level for the main logger output.
+- `stderr_level` - default `error` - the minimum log level routed to `stderr` when using split stdout/stderr logging. Case-insensitive; the local destination's minimum level still applies.
+- `type` - default `stdout` - comma-separated destinations: `stdout`, `sentry`, or `sentry,stdout`. The local destination retains the stdout/stderr split. The Sentry destination requires the SDK and `sentry.dsn`.
+- `level` - default `debug` - one shared minimum severity, or comma-separated minimum severities matching `type` in order. For example, `type=sentry,stdout` with `level=error,debug` sends errors and above to Sentry and debug and above locally. A level count other than one or the destination count throws `LoggerConfigurationException`. Levels are case-insensitive: `debug`, `info`, `notice`, `warning`, `error`, `critical`, `alert`, `emergency`.
 - `path` - default empty - the file path to log to when using a file-based logger target.
 - `timestamp_format` - default `Y-m-d H:i:s` - PHP date format used when rendering log timestamps.
 - `log_format` - default `{TIMESTAMP}\t{USER}\t{LEVEL}\t{MESSAGE}\t{CONTEXT}` - the template used to format each log line.
 - `separator` - default `\t` - the separator token used by the logger formatter.
 - `newline` - default `\n` - the line ending appended to each log entry.
+
+See [[Errors and logging#Sending logs to Sentry or GlitchTip]] for setup, examples and delivery behaviour.
+
+### Config section: `sentry`
+
+- `dsn` - default empty - the Sentry or GlitchTip project DSN. With the Sentry SDK installed, a nonempty DSN enables automatic exception reporting, independently of logger destinations and severity.
+- `environment` - default empty - an optional environment name, such as `staging` or `production`. Surrounding whitespace is trimmed. Missing or blank values leave the SDK default intact: server-provided `SENTRY_ENVIRONMENT`, otherwise `production`.
+
+See [[Errors and logging#Optional Sentry error reporting]] for installation, captured errors and privacy considerations.
 
 ### Config section: `session`
 
