@@ -1,7 +1,7 @@
 # Overview
 
 - [[Home]]
-- [[What is WebEngine?|What is WebEngine]]
+- [[What is WebEngine?]]
 - [[Core principals]]
 - [[Installation]]
 - [[Quick start]]
@@ -47,7 +47,7 @@
 - [[Hello You tutorial]]
 - [[Todo list tutorial]]
 - [[Address book tutorial]] WIP
-- [[Blueprints]] WIP
+- [[Blueprints]]
 - [[Application architecture]]
 - [[Coding styleguide]] WIP
 
