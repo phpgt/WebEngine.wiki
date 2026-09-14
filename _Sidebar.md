@@ -55,7 +55,7 @@
 
 - [[PHP environment setup]] WIP
 - [[Web servers]] WIP
-- [[Background cron tasks]] WIP
+- [[Background cron tasks]]
 - [[Database setup]] WIP
 - [[Client-side compilation]] WIP
 - [[Testing WebEngine applications]] WIP
@@ -70,13 +70,13 @@
 - [[Page logic conventions]]
 - [[View and binding reference]] WIP
 - [[Development diagnostics]] WIP
-- [[Error handling]] WIP
+- [[Errors and logging]]
 - [[Project structure reference]] WIP
 
 # Further reading
 
 - [[Distinct Logic Authority]] WIP
-- [[SPA vs MPA]] WIP
-- [[Fluid user experience]] WIP
+- [[SPA vs MPA]]
+- [[Fluid user experience]]
 - [[Speed and benchmarks]] WIP
 - [[Repository / Entity pattern]] WIP

@@ -85,8 +85,8 @@ Optional arguments:
 
 - `--watch` or `-w` to continue running cron commands as they become due. Without this flag, cron will only run the commands that are due at the point of executing the command
 - `--validate` to check the syntax of the crontab file without running anything
-- `--explain` to explain each syntax in plain english
 - `--now` or `-n` to run all tasks once now. Useful when using `--watch` for when developing locally
+- `--file` to read a crontab file other than `./crontab`
 
 ### `gt deploy`
 
