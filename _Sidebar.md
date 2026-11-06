@@ -71,6 +71,7 @@
 - [[View and binding reference]] WIP
 - [[Development diagnostics]] WIP
 - [[Errors and logging]]
+- [[Class imports in page logic]]
 - [[Project structure reference]] WIP
 
 # Further reading

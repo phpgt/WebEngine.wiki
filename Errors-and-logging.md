@@ -33,6 +33,28 @@ In development mode, fallback 404 responses include a hint showing the missing e
 
 See [[Configuration reference#Config section: app]] for the `error_page_dir` setting.
 
+### Friendly development context
+
+For recognised errors, WebEngine adds an explanation, a suggested action and a documentation link alongside the original exception. For example, a missing class import in page logic can otherwise appear as a service-container error mentioning a generated `GT\AppLogic` namespace. See [[class imports in page logic]] for the cause and fix.
+
+The built-in HTML fallback shows this guidance above the original exception. JSON fallback responses expose a `context` object containing `message`, `suggestion` and `documentationUrl`, while retaining the existing `error`, `status`, `type` and diagnostic detail fields.
+
+Custom HTML error pages can opt in with these bindings:
+
+```html
+<section data-element="errorContext">
+	<p data-bind:text="errorContext"></p>
+	<p data-bind:text="errorSuggestion"></p>
+	<a data-bind:href="errorDocumentationUrl">Read more in the documentation</a>
+</section>
+<p data-bind:text></p>
+<pre data-bind:text="trace"></pre>
+```
+
+The unnamed text binding retains the original exception message. The optional section is removed during document cleanup when no guidance applies. Guidance is only bound in development mode and is omitted when `app.production` is enabled.
+
+`GT\WebEngine\Debug\ExceptionContextProvider` matches exception types and messages and returns an optional `ExceptionContext`. This keeps diagnostic rules separate from HTML and JSON rendering, providing a common place to add guidance for other developer errors.
+
 ## Logging and diagnosis
 
 Errors are logged as part of the request lifecycle. When diagnosing a problem, usually start by checking:

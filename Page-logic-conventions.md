@@ -18,6 +18,10 @@ If a do button's value contains hyphens, these can be replaced with underscores 
 
 It's also possible to use camel casing on the do function name if preferred. Matching camel case functions will automatically be detected and executed. For example, `<button name="do" value="reset-form">Reset form</button>` can trigger `function do_reset_form()` or `function do_resetForm()`, whichever you prefer. The `do` portion of the function name is always separated by an underscore.
 
+## Class imports
+
+Import application classes with `use` statements in each logic file that uses them. If an error mentions a missing class inside a generated `GT\AppLogic` namespace, see [[class imports in page logic]] for an explanation and examples.
+
 ## Structural conventions
 
 It's a good rule of thumb to keep the page logic as thin as possible by separating orchestration from business rules. What this means is that the page logic should do as little itself as it can, passing control over to [[application classes]] as soon as possible. That means the logic's go/do functions act as an orchestrator, requesting only the parts of the project that are required from the [[service container]], and then getting out of the way quickly.
