@@ -28,7 +28,7 @@ For the underlying config package, see https://www.php.gt/docs/Config/Home/.
 - `namespace` - default `App` - the namespace prefix to use when loading classes within your project. This might be your company's name, for example. 
 - `production` - default `false` - set to true when deployed to a production server.
 - `class_dir` - default `class` - the directory name to use as the PSR-4 root for your [[application classes]]. 
-- `service_loader` - default `ServiceLoader` - one or more comma-separated application service loader class names, relative to `app.namespace`, for extending the [[service container]]. Available classes are registered in order, with later loaders taking precedence for matching services.
+- `service_loader` - default `ServiceLoader` - one or more comma-separated service loader class names (relative to `app.namespace` unless prefixed with `\`), for extending the [[service container]]. Available classes are registered in order, with later loaders taking precedence for matching services.
 - `slow_delta` default `0.25` - the number of seconds a request takes to trigger a "slow" notice.
 - `very_slow_delta` - default `0.50` - the number of seconds a request takes to trigger a "very slow" warning.
 - `render_buffer_size` - default `1024` - number of bytes to flush in chunks to the browser.
