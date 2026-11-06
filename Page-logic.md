@@ -29,6 +29,8 @@ function go(HTMLDocument $document):void {
 }
 ```
 
+Import classes at the top of each logic file with a `use` statement, such as `use GT\Dom\HTMLDocument;` above. This lets us refer to the class by its short name, `HTMLDocument`, in parameters and other code. Without the import, PHP looks for that name inside the logic file's generated namespace. Imports apply only to the file that declares them. See [[class imports in page logic]] for more information and troubleshooting.
+
 The parameters of `go` functions are dynamically injected at runtime. This means you can request any object as a go parameter, and WebEngine will provide you with a matching instance from its [[service container]]. 
 
 Here's a more complex page logic that takes the user input, binds a value to the document, or redirects if the value is not set:
