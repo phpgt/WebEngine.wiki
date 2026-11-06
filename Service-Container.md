@@ -48,6 +48,23 @@ class ServiceLoader extends DefaultServiceLoader {
 }
 ```
 
+## Multiple service loaders
+
+The `app.service_loader` setting also accepts comma-separated class names:
+
+```ini
+[app]
+service_loader=ServiceLoader,ClassLoader
+```
+
+Each name is resolved relative to `app.namespace`, so the default `App` namespace makes these `App\ServiceLoader` and `App\ClassLoader`. This list form lets a project support a class rename incrementally, while the existing single-name setting remains valid.
+
+Available classes are constructed with the configuration and container, then registered from left to right. If several loaders provide the same service type, the later loader takes precedence. This also applies to methods inherited from a parent loader class.
+
+Whitespace and empty entries are ignored. Missing classes are skipped, and repeated names are registered only once, without regard to case. If none of the configured classes exists, WebEngine uses `DefaultServiceLoader` as before.
+
+As with a single application loader, custom loaders replace that fallback. Extend `DefaultServiceLoader` where framework service loaders are needed alongside application-specific services.
+
 ## Good uses for the container
 
 Good uses include:
