@@ -17,6 +17,16 @@ That gives us a predictable starting point while still letting each environment 
 
 See the [[configuration reference]] page for a full list of every default value in a WebEngine application.
 
+## Selecting the environment
+
+Framework defaults do not set `app.production=false`. Select development explicitly with an application-level `config.dev.ini` (or `config.development.ini`); an empty file is sufficient.
+
+Config defaults to production behaviour when there is no development selection. Use only one development, staging or production configuration file. Accepted staging names are `config.stag.ini` and `config.staging.ini`; production accepts `config.prod.ini` and `config.production.ini`. Even two aliases for the same environment are a conflict.
+
+`isProduction()` returns `true` for both staging and production, and `false` only for development. Use `isStaging()` or `isDevelopment()` when the distinction matters. An explicit production flag must agree with the selected environment file.
+
+See [Config's environment selection documentation](https://github.com/phpgt/Config/wiki/Automatically-loading-config#selecting-an-environment) for the full rules. New-application generation of `config.dev.ini` is tracked separately in [WebEngine #747](https://github.com/phpgt/WebEngine/issues/747).
+
 ## Important configuration areas
 
 The most important config areas early on are usually:
