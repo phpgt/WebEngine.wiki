@@ -67,6 +67,14 @@ See [[Routing reference]].
 - `log_static_requests` - default `false` - include requests for static files in the request log.
 - `log_404_to_error_log` - default `false` - when true, 404 responses are additionally written to the error log.
 - `log_redirects` - default `false` - include redirect responses in the log output.
+- `debug_html_components` - default `false` - components with and without matching PHP logic files, and missing component directories.
+- `debug_html_partials` - default `false` - partial expansion completion and missing partial directories.
+- `debug_requests` - default `false` - request lifecycle start and completion, redirect rule matches and exception handling. Completion includes the response status and elapsed time.
+- `debug_routing` - default `false` - path normalisation, redirects prepared during normalisation, the selected router and view, matched view and logic files, and requests with no distinct page match.
+- `debug_logic` - default `false` - logic file loading, function and method invocation, completed calls, component or page lifecycle starts, and response interruptions.
+- `debug_views` - default `false` - view streaming start and completion.
+- `debug_csrf` - default `false` - successful CSRF verification and checks skipped for response type, request method or ignored paths. Token values are not logged.
+- `debug_services` - default `false` - service loader registration, missing loader classes and fallback to the default loader.
 - `debug_to_javascript` - default `true` - when buffering debug output, expose it to the browser-side JavaScript debug stream.
 - `stderr_level` - default `error` - the minimum log level routed to `stderr` when using split stdout/stderr logging. Case-insensitive; the local destination's minimum level still applies.
 - `type` - default `stdout` - comma-separated destinations: `stdout`, `sentry`, or `sentry,stdout`. The local destination retains the stdout/stderr split. The Sentry destination requires the SDK and `sentry.dsn`.
@@ -76,6 +84,8 @@ See [[Routing reference]].
 - `log_format` - default `{TIMESTAMP}\t{USER}\t{LEVEL}\t{MESSAGE}\t{CONTEXT}` - the template used to format each log line.
 - `separator` - default `\t` - the separator token used by the logger formatter.
 - `newline` - default `\n` - the line ending appended to each log entry.
+
+The category switches above control which framework DEBUG messages are generated; the destination's minimum `level` must also allow DEBUG. They do not filter your application's own `Log::debug()` calls. For examples, see [[Development diagnostics#Choosing framework DEBUG logs]].
 
 See [[Errors and logging#Sending logs to Sentry or GlitchTip]] for setup, examples and delivery behaviour.
 

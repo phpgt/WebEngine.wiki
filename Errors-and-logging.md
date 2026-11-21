@@ -119,6 +119,22 @@ By default, WebEngine logs to standard output and sends higher-severity messages
 
 For application failures, 5xx exceptions are logged automatically. Client-side failures are treated more quietly: 404s are only logged when `logger.log_404_to_error_log` is enabled, and other handled client errors are not treated as server errors.
 
+### Opting in to framework DEBUG messages
+
+WebEngine's detailed DEBUG messages are grouped behind individual config switches, all off by default. This lets you investigate one area whilst keeping your own `Log::debug()` messages visible.
+
+For example, to see how WebEngine finds HTML components and their optional PHP logic files:
+
+```ini
+[logger]
+level=debug
+debug_html_components=true
+```
+
+HTML-only components are perfectly normal; their missing-PHP diagnostic stays quiet unless you enable this switch. Other switches cover requests, routing, logic execution, views, partials, CSRF checks and service loaders.
+
+Each destination must also allow DEBUG messages through its minimum level. These switches do not change exception reporting, higher-severity logs or buffered browser output. See [[Development diagnostics#Choosing framework DEBUG logs]] for the full category list and examples.
+
 For the full list of logger defaults, see [[Configuration reference#Config section: logger]].
 
 ## Optional Sentry error reporting
