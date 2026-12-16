@@ -130,6 +130,7 @@ See [[databases]].
 See [[security]].
 
 - `default_headers` - default unset - optional response headers, separated by semicolons. Headers already set by your application take priority. See [[Security#Default response headers]] for an example and CORS guidance.
+- `cors_preflight` - default `false` - handle browser CORS preflights before redirects and routing, using the allow-lists in `default_headers`. See [[Security#CORS preflights]].
 - `csrf_header` - default `X-CSRF` - the header name used to transmit CSRF tokens for refreshing client-side.
 - `csrf_ignore_path` - default empty - a comma-separated list of request paths or path patterns excluded from CSRF checks.
 - `csrf_max_tokens` - default `100` - the maximum number of CSRF tokens retained before older ones are discarded.

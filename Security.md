@@ -39,11 +39,41 @@ Headers set by your response logic or PHP's `header()` take priority, even if th
 
 Separate each header with a semicolon followed by another `Name: value` pair. Semicolons within Content Security Policy (CSP) directives and quoted values are kept. If you repeat a default header, the last value is used. Invalid entries are ignored.
 
-For cross-origin requests (CORS), choose an allowed origin that matches your client. Your application or web server still needs to handle preflight `OPTIONS` requests, allowed methods and allowed headers.
+For cross-origin requests (CORS), choose an allowed origin that matches your client. Enable the optional preflight handling below when browser clients need permission to send methods or headers such as `Authorization`.
 
 Static files served directly by your web server use that server's header settings.
 
 See [[Configuration reference#Config section: security]] for the related settings.
+
+## CORS preflights
+
+Preflight handling is opt-in. Set `cors_preflight=true` and declare the allowed
+origin, methods and request headers in `default_headers`:
+
+```ini
+[security]
+cors_preflight=true
+default_headers="Access-Control-Allow-Origin: https://api.horse; Access-Control-Allow-Methods: GET, POST, OPTIONS; Access-Control-Allow-Headers: Authorization, Content-Type"
+```
+
+An `OPTIONS` request with both `Origin` and `Access-Control-Request-Method` is
+checked before redirects, routing, authentication and schema validation. An
+allowed preflight gets an empty HTTP 204 response; a disallowed origin, method
+or requested header gets an empty HTTP 403 response. It never executes endpoint
+logic or changes application data.
+
+Origins must match the configured value, or `*` when credentials are not enabled.
+Methods and headers must be listed explicitly; header names are compared without
+regard to case. Include `Authorization` explicitly for bearer tokens. Missing
+allow-lists do not grant permission. Preflight responses include `Vary` for the
+origin, requested method and requested headers, preserving existing `Vary` values.
+
+The default is `cors_preflight=false`, preserving existing OPTIONS routing.
+Ordinary OPTIONS requests without the preflight headers also use normal routing.
+The policy is application-wide; a successful preflight does not establish that
+an endpoint exists or authorise the subsequent request. Actual requests retain
+normal routing, trailing-slash redirects, authentication and schema checks. Use
+the canonical URL, such as `/info/`, in browser clients.
 
 ## Common mistakes to avoid
 
