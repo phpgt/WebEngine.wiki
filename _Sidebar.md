@@ -33,6 +33,7 @@
 - [[Sessions]]
 - [[Protected globals]]
 - [[API responses]]
+- [[API schema validation]]
 - [[Configuration]]
 
 # Working with data and services

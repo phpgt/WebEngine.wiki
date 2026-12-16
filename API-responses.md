@@ -17,52 +17,15 @@ function go(JSONDocument $document):void {
 }
 ```
 
-Instead of HTML, API views can be built up completely dynamically from PHP (using the JSONDocument), or it can be based on a `.jsonschema` file to provide defaults and inbuilt schema validation:
+You can build an API response entirely in PHP using `JSONDocument`. A separate schema file is optional.
 
-```json
-{
-	"$schema": "https://json-schema.org/draft/2020-12/schema",
-	"type": "object",
-	"oneOf": [
-		{
-			"$ref": "#/$defs/request"
-		},
-		{
-			"$ref": "#/$defs/response"
-		}
-	],
-	"$defs": {
-		"request": {
-		},
-		"response": {
-			"type": "object",
-			"required": [
-				"name"
-			],
-			"properties": {
-				"name": {
-					"type": "object",
-					"required": [
-						"first",
-						"last"
-					],
-					
-					"properties": {
-						"first": {
-							"type": "string"	
-						},
-						"last": {
-							"type": "string"
-						}						
-					}
-				}
-			}
-		}
-	}
-}
-```
+## Validating requests and responses
 
-Unlike with [[page views]], API views don't require a view model - the JSON is optional, allowing an API response to be completely built dynamically in PHP. The JSON is there for when it helps with scalability and maintainability.
+When you want to check the shape of your API data, place a JSON Schema file beside the endpoint. For example, `api/users.php` can have a matching `api/users.schema.json` file.
+
+WebEngine checks requests before your endpoint logic runs, and checks responses before sending them to the client. You can define rules for individual HTTP methods, share rules across methods, and give error responses their own schema.
+
+See [[API schema validation]] for a complete example, configuration options and guidance on handling validation errors.
 
 ## What API logic looks like
 

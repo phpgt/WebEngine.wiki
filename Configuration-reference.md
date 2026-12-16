@@ -61,6 +61,11 @@ See [[Routing reference]].
 - `component_directory` - default `page/_component` - the directory containing [[custom HTML components]].
 - `partial_directory` - default `page/_partial` - the directory containing [[page partials]].
 
+- `api_schema_required` - default `false` - require a schema file for every JSON API endpoint. Missing schemas return a server error before endpoint logic runs. You can still leave out definitions for particular methods, requests or responses.
+- `api_schema_extension` - default `json,schema.json,jsonschema` - comma-separated suffixes to check beside the matched endpoint, in order. WebEngine uses the first file it finds.
+
+See [[API schema validation]] for examples and the request and response validation rules.
+
 ### Config section: `logger`
 
 - `log_all_requests` - default `true` - log standard requests at the configured logger level.
