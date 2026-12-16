@@ -69,6 +69,38 @@ function do_save_profile():void {
 
 `do` functions behave in the same way as `go` functions, and share the same [[service container]], so the parameters can define the scope of what each function has access to.
 
+### HTTP method restrictions
+
+`go`, `go_before`, and `go_after` handlers run for all request methods by default.
+`do_` handlers default to allowing POST only, equivalent to `#[AllowMethod("POST")]`.
+An explicit `AllowMethod` attribute replaces that default:
+
+```php
+use GT\WebEngine\Logic\{AllowMethod, BlockMethod, AllowGetMethod};
+
+#[AllowMethod("GET", "POST")]
+function do_search():void {
+    // Read-only search logic.
+}
+
+// Shorthand for AllowMethod("GET", "POST"):
+#[AllowGetMethod]
+function do_filter():void {}
+
+#[BlockMethod("DELETE", "PUT")]
+function go():void {}
+```
+
+These attributes work on both functions and class methods, and method names are
+case-insensitive. `BlockMethod` takes precedence over `AllowMethod`. With no explicit
+allow attribute, `do_` handlers still allow only POST, even when `BlockMethod` is
+present. An empty `AllowMethod` allows no methods.
+When a matching `do_` handler is blocked, the Logger records a warning with the
+handler, file, request method, and allowed and blocked methods.
+
+GET requests do not receive CSRF verification. Only allow GET for actions that are
+safe to execute without it.
+
 ### Order of execution
 
 If present, the hooks run in this order:
